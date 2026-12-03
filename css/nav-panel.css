@@ -44,8 +44,8 @@
 .np-panel button { margin: 0; width: auto; font-size: inherit; line-height: inherit; box-shadow: none; }
 
 /* Szeroki ekran: treść obok panelu */
-body.np-wide.np-open:not(.np-peek) #main-content,
-body.np-wide.np-open:not(.np-peek) .app-footer { margin-left: calc(var(--np-width) + 1.5rem); }
+/* Stopka przylega do panelu (jak do listwy po jego zwinięciu), bez szarego paska między nimi */
+body.np-wide.np-open:not(.np-peek) .app-footer { margin-left: var(--np-width); }
 /* Treść ma najwyżej 1200 px i stoi na środku miejsca obok panelu (na dużych ekranach nie przykleja się do lewej) */
 body.np-wide.np-open:not(.np-peek) #main-content {
     margin-left: calc(var(--np-width) + max(1.5rem, (100% - var(--np-width) - 1200px) / 2));

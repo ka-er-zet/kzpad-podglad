@@ -488,5 +488,7 @@ test('układ: na dużym ekranie treść arkusza stoi na środku miejsca obok pan
     });
     assert.ok(Math.abs(gaps.left - gaps.right) <= 2, `równe marginesy (lewy ${gaps.left}, prawy ${gaps.right})`);
     assert.equal(Math.round(gaps.width), 1200, 'treść ma najwyżej 1200 px');
+    const footerGap = await p.evaluate(() => document.querySelector('.app-footer').getBoundingClientRect().left - document.getElementById('np-panel').getBoundingClientRect().right);
+    assert.ok(Math.abs(footerGap) <= 1, `stopka przylega do panelu (przerwa ${footerGap} px)`);
     await p.context().close();
 });
