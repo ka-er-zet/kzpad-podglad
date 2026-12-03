@@ -72,6 +72,9 @@
             </div>`;
     }
 
+    // W osobnym oknie przeglądarki wymagań przycisk niczego nowego nie otwiera, więc nie obiecuje nowego okna
+    const browseLabel = () => (window.name === 'ozpad-wymagania' ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowe okno)');
+
     function item(act, icon, label, extra = '') {
         return `<li><button type="button" class="np-item" data-act="${act}"${extra}><i data-lucide="${icon}" aria-hidden="true"></i><span>${label}</span></button></li>`;
     }
@@ -110,7 +113,7 @@
                 ${group('main', 'Opcje główne', `<ul class="np-list">
                     ${item('new', 'file-plus-2', 'Nowy arkusz oceny')}
                     ${item('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
-                    ${item('browse', 'library-big', 'Przeglądarka wymagań')}
+                    ${item('browse', 'library-big', browseLabel())}
                 </ul>`)}
                 <div id="np-drafts-slot"></div>
                 <div id="np-sheet-slot"></div>
@@ -270,7 +273,7 @@
             <ul class="np-rail-list">
                 ${railBtn('new', 'file-plus-2', 'Nowy arkusz oceny')}
                 ${railBtn('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
-                ${railBtn('browse', 'library-big', 'Przeglądarka wymagań')}
+                ${railBtn('browse', 'library-big', browseLabel())}
             </ul>
             <ul class="np-rail-list" data-rail-group="drafts">
                 ${railBtn('drafts', 'files', 'Kopie robocze', ' aria-controls="np-panel"')}
@@ -573,7 +576,7 @@
             if (v === 'start') showView('start', true);
             else if (v === 'sheet') { if (!goSheet(true)) showView('start', true); }
             else if (v === 'new') { forcedView = null; const ss = document.getElementById('setup-section'); if (ss && !ss.classList.contains('hidden')) { forcedView = 'new'; updateView(); window.scrollTo(0, 0); focusHeading('new'); } else document.getElementById('hero-new-audit').click(); }
-            else if (v === 'browser') document.getElementById('hero-browse-requirements').click();
+            else if (v === 'browser') { if (window.showRequirementsBrowser) window.showRequirementsBrowser(); }
         } finally {
             setTimeout(() => { fromHistory = false; }, 300);
         }

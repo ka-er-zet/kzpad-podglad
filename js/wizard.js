@@ -8,6 +8,22 @@ let wizardSaveBound = false;
 // Lokalny akcesor pomocniczy Wizarda. Ewaluowany przy ładowaniu.
 const W = window.utils || {};
 
+// Przeglądarka wymagań otwiera się w osobnym oknie (index.html#wymagania), żeby arkusz oceny został na ekranie.
+// Adres, z którym wczytano stronę, zapamiętujemy od razu — panel nawigacji podmienia go potem według widoku.
+const BROWSER_WINDOW = 'ozpad-wymagania';
+const START_HASH = location.hash;
+
+/** Osobne okno z przeglądarką, ustawione przy prawej krawędzi ekranu; ponowne wywołanie wraca do tego samego. */
+function openBrowserWindow() {
+    const width = Math.min(960, screen.availWidth);
+    const height = screen.availHeight;
+    const left = (screen.availLeft || 0) + screen.availWidth - width;
+    const win = window.open(location.href.split('#')[0] + '#wymagania', BROWSER_WINDOW,
+        `popup,width=${width},height=${height},left=${left},top=0`);
+    if (win) win.focus();
+    return win;
+}
+
 /**
  * System powiadomień toast — wyświetla nieblokujące komunikaty dla użytkownika.
  * @param {string} message - Treść komunikatu.
@@ -252,6 +268,7 @@ async function init() {
         setupHeaderScrollHandler();
         // Kopia robocza: obsługa niezapisanych zmian i przywracania (pyta użytkownika)
         if (window.Session) Session.init();
+        if (START_HASH === '#wymagania' && window.showRequirementsBrowser) window.showRequirementsBrowser();
     } catch (err) {
         console.error("Błąd podczas inicjalizacji:", err);
     }
@@ -348,8 +365,9 @@ function setupHero() {
     }
 
     if (heroBrowse) {
-        heroBrowse.addEventListener('click', async (e) => {
-            e.preventDefault();
+        // Widok przeglądarki w tym oknie: w jej osobnym oknie, przy adresie #wymagania, w historii
+        // i wtedy, gdy przeglądarka internetowa zablokuje nowe okno.
+        const showBrowserHere = async () => {
             if (window.Session && !(await Session.confirmLeave('Przejście do przeglądarki wymagań zamknie widok arkusza.', 'Przejdź do przeglądarki', 'Zostań w arkuszu'))) return;
             // Ukryj sekcję setup jeśli otwarta
             if (setupSection) setupSection.classList.add('hidden');
@@ -385,7 +403,13 @@ function setupHero() {
                 const browserTitle = document.getElementById('browser-title');
                 if (browserTitle) browserTitle.focus({ preventScroll: true });
             }, 100);
+        };
+        heroBrowse.addEventListener('click', (e) => {
+            e.preventDefault();
+            // przed jakimkolwiek await — inaczej przeglądarka uzna okno za niechciane i je zablokuje
+            if (window.name === BROWSER_WINDOW || !openBrowserWindow()) showBrowserHere();
         });
+        window.showRequirementsBrowser = showBrowserHere;
     }
 }
 
