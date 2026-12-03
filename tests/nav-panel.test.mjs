@@ -493,7 +493,7 @@ test('układ: na dużym ekranie treść arkusza stoi na środku miejsca obok pan
     await p.context().close();
 });
 
-test('przeglądarka wymagań otwiera się w nowym oknie, a arkusz zostaje na ekranie', async () => {
+test('przeglądarka wymagań otwiera się w nowej karcie, a arkusz zostaje bez zmian', async () => {
     const p = await newPage();
     await p.goto(url);
     await generateSheet(p);
@@ -503,11 +503,11 @@ test('przeglądarka wymagań otwiera się w nowym oknie, a arkusz zostaje na ekr
     ]);
     await win.waitForSelector('#browser-section:not(.hidden)');
     await win.waitForFunction(() => document.body.dataset.npView === 'browser');
-    assert.equal(await view(p), 'sheet', 'w pierwszym oknie dalej arkusz');
-    // drugie kliknięcie wraca do tego samego okna
+    assert.equal(await view(p), 'sheet', 'w pierwszej karcie dalej arkusz');
+    // drugie kliknięcie używa tej samej karty
     await p.click('#np-panel [data-act="browse"]');
     await p.waitForTimeout(500);
-    assert.equal(p.context().pages().length, 2, 'nie powstaje kolejne okno');
+    assert.equal(p.context().pages().length, 2, 'nie powstaje kolejna karta');
     assert.deepEqual(p.errors, []);
     await p.context().close();
 });

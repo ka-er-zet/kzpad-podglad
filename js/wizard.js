@@ -8,20 +8,16 @@ let wizardSaveBound = false;
 // Lokalny akcesor pomocniczy Wizarda. Ewaluowany przy ładowaniu.
 const W = window.utils || {};
 
-// Przeglądarka wymagań otwiera się w osobnym oknie (index.html#wymagania), żeby arkusz oceny został na ekranie.
+// Przeglądarka wymagań otwiera się w nowej karcie (index.html#wymagania), żeby arkusz oceny został bez zmian.
 // Adres, z którym wczytano stronę, zapamiętujemy od razu — panel nawigacji podmienia go potem według widoku.
-const BROWSER_WINDOW = 'ozpad-wymagania';
+const BROWSER_TAB = 'ozpad-wymagania';
 const START_HASH = location.hash;
 
-/** Osobne okno z przeglądarką, ustawione przy prawej krawędzi ekranu; ponowne wywołanie wraca do tego samego. */
-function openBrowserWindow() {
-    const width = Math.min(960, screen.availWidth);
-    const height = screen.availHeight;
-    const left = (screen.availLeft || 0) + screen.availWidth - width;
-    const win = window.open(location.href.split('#')[0] + '#wymagania', BROWSER_WINDOW,
-        `popup,width=${width},height=${height},left=${left},top=0`);
-    if (win) win.focus();
-    return win;
+/** Nowa karta z przeglądarką; stała nazwa sprawia, że ponowne wywołanie używa tej samej. */
+function openBrowserTab() {
+    const tab = window.open(location.href.split('#')[0] + '#wymagania', BROWSER_TAB);
+    if (tab) tab.focus();
+    return tab;
 }
 
 /**
@@ -365,8 +361,8 @@ function setupHero() {
     }
 
     if (heroBrowse) {
-        // Widok przeglądarki w tym oknie: w jej osobnym oknie, przy adresie #wymagania, w historii
-        // i wtedy, gdy przeglądarka internetowa zablokuje nowe okno.
+        // Widok przeglądarki na miejscu: w jej własnej karcie, przy adresie #wymagania, w historii
+        // i wtedy, gdy przeglądarka internetowa zablokuje nową kartę.
         const showBrowserHere = async () => {
             if (window.Session && !(await Session.confirmLeave('Przejście do przeglądarki wymagań zamknie widok arkusza.', 'Przejdź do przeglądarki', 'Zostań w arkuszu'))) return;
             // Ukryj sekcję setup jeśli otwarta
@@ -406,8 +402,8 @@ function setupHero() {
         };
         heroBrowse.addEventListener('click', (e) => {
             e.preventDefault();
-            // przed jakimkolwiek await — inaczej przeglądarka uzna okno za niechciane i je zablokuje
-            if (window.name === BROWSER_WINDOW || !openBrowserWindow()) showBrowserHere();
+            // przed jakimkolwiek await — inaczej przeglądarka uzna nową kartę za niechcianą i ją zablokuje
+            if (window.name === BROWSER_TAB || !openBrowserTab()) showBrowserHere();
         });
         window.showRequirementsBrowser = showBrowserHere;
     }

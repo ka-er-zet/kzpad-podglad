@@ -72,8 +72,8 @@
             </div>`;
     }
 
-    // W osobnym oknie przeglądarki wymagań przycisk niczego nowego nie otwiera, więc nie obiecuje nowego okna
-    const browseLabel = () => (window.name === 'ozpad-wymagania' ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowe okno)');
+    // W karcie przeglądarki wymagań przycisk niczego nowego nie otwiera, więc nie obiecuje nowej karty
+    const browseLabel = () => (window.name === 'ozpad-wymagania' ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowa karta)');
 
     function item(act, icon, label, extra = '') {
         return `<li><button type="button" class="np-item" data-act="${act}"${extra}><i data-lucide="${icon}" aria-hidden="true"></i><span>${label}</span></button></li>`;

@@ -52,8 +52,8 @@ export async function saveJson(page) {
 export async function goTo(page, act) {
     const tile = { new: '#hero-new-audit', browse: '#hero-browse-requirements' }[act];
     await page.waitForSelector('#np-panel', { state: 'attached' });
-    // Przeglądarka wymagań otwiera się w nowym oknie; testy widoku w tym samym oknie symulują jego zablokowanie
-    // (samo nowe okno sprawdza osobny test w nav-panel.test.mjs).
+    // Przeglądarka wymagań otwiera się w nowej karcie; testy widoku na miejscu symulują jej zablokowanie
+    // (samą nową kartę sprawdza osobny test w nav-panel.test.mjs).
     if (act === 'browse') await page.evaluate(() => { window.open = () => null; });
     if (tile && await page.locator(tile).isVisible()) { await page.click(tile); return; }
     // listwa ikon (panel zwinięty lub średni ekran): akcja wprost z listwy
