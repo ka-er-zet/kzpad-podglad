@@ -46,7 +46,11 @@
 /* Szeroki ekran: treść obok panelu */
 body.np-wide.np-open:not(.np-peek) #main-content,
 body.np-wide.np-open:not(.np-peek) .app-footer { margin-left: calc(var(--np-width) + 1.5rem); }
-body.np-wide.np-open:not(.np-peek) #main-content { margin-right: 1.5rem; width: auto; max-width: 1200px; }
+/* Treść ma najwyżej 1200 px i stoi na środku miejsca obok panelu (na dużych ekranach nie przykleja się do lewej) */
+body.np-wide.np-open:not(.np-peek) #main-content {
+    margin-left: calc(var(--np-width) + max(1.5rem, (100% - var(--np-width) - 1200px) / 2));
+    margin-right: 1.5rem; width: auto; max-width: 1200px;
+}
 
 /* Wąski lub niski ekran: panel wysuwany nad treścią (modalny) */
 body:not(.np-wide) .np-panel { top: 0; z-index: 130; box-shadow: 0 0 2rem rgba(0,0,0,0.3); width: min(var(--np-width), 88vw); }

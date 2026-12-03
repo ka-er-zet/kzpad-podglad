@@ -475,3 +475,18 @@ test('układ: bez poziomego przewijania przy panelu obok treści, stopka na cał
         await p.context().close();
     }
 });
+
+test('układ: na dużym ekranie treść arkusza stoi na środku miejsca obok panelu', async () => {
+    const p = await newPage({ width: 2200, height: 900 });
+    await p.goto(url);
+    await generateSheet(p);
+    await p.waitForTimeout(500);
+    const gaps = await p.evaluate(() => {
+        const panel = document.getElementById('np-panel').getBoundingClientRect();
+        const main = document.getElementById('main-content').getBoundingClientRect();
+        return { left: main.left - panel.right, right: document.documentElement.clientWidth - main.right, width: main.width };
+    });
+    assert.ok(Math.abs(gaps.left - gaps.right) <= 2, `równe marginesy (lewy ${gaps.left}, prawy ${gaps.right})`);
+    assert.equal(Math.round(gaps.width), 1200, 'treść ma najwyżej 1200 px');
+    await p.context().close();
+});
