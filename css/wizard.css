@@ -2462,13 +2462,12 @@ p.hero-card-title {
    ========================================== */
 
 .checklist-test-item {
-    border: 1px solid var(--form-element-border-color);
-    border-left: 4px solid var(--form-element-border-color);
+    border: 1px solid var(--form-element-border-color);   /* wynik pokazuje plakietka w nagłówku, nie lewy pasek */
     border-radius: 8px;
     margin-bottom: 1rem;
     padding-bottom: 0;
     background: transparent;
-    transition: border-left-color 0.2s ease, border-left-width 0.2s ease, opacity 0.2s ease;
+    transition: opacity 0.2s ease;
     overflow: hidden;
 }
 
@@ -3166,7 +3165,7 @@ dialog .modal-body {
 .interpretation-collapsible:has(.interpretation-toggle[aria-expanded="true"]) .u-interpretation-header { margin-bottom: 1rem; }
 .interpretation-toggle {
     display: inline-flex; align-items: center; gap: 0.6rem;
-    width: auto; margin: 0; padding: 0.25rem 0.5rem 0.25rem 0; border: 0; border-radius: var(--border-radius);
+    width: auto; margin: 0 0 0 -0.4rem; padding: 0.3rem 0.75rem 0.3rem 0.6rem; border: 0; border-radius: var(--border-radius);
     background: none; box-shadow: none; cursor: pointer;
     font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; text-align: left;
 }

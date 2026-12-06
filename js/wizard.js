@@ -2962,7 +2962,7 @@ function renderTestCard(clauseId, testObj, testIndex) {
                 <label><input type="radio" name="test-status-${safeTestId}" value="na"> Nie dotyczy</label>
             </div>
             <label for="test-comment-${safeTestId}">Komentarz do testu</label>
-            <textarea id="test-comment-${safeTestId}" name="test-comment-${safeTestId}" placeholder="Wpisz komentarz..." aria-label="Komentarz do testu: ${title}"></textarea>
+            <textarea id="test-comment-${safeTestId}" name="test-comment-${safeTestId}" aria-label="Komentarz do testu: ${title}"></textarea>
         </fieldset>
     </details>`;
 }
@@ -2973,15 +2973,15 @@ function renderTestCard(clauseId, testObj, testIndex) {
  * To samo disclosureSection() renderuje sekcje w oknach modalnych (klauzula, słownik) – jeden komponent w całej aplikacji.
  * Treść ma hidden="until-found": wyszukiwanie w przeglądarce (Ctrl+F) ją znajduje i rozwija sekcję.
  */
-function disclosureSection({ kind, key, label, sr = '', bodyHtml, level = 4, cls = '', region = true }) {
+function disclosureSection({ kind, key, label, sr = '', bodyHtml, level = 4, cls = '', region = true, open = false }) {
     const hid = `${kind}-header-${key}`;
     const bid = `${kind}-body-${key}`;
     return `
                 <div class="interpretation-area interpretation-collapsible ${cls}"${region ? ` role="region" aria-labelledby="${hid}"` : ''}>
                     <h${level} class="u-interpretation-header" id="${hid}">
-                        <button type="button" class="interpretation-toggle" aria-expanded="false" aria-controls="${bid}">${label}${sr ? `<span class="sr-only"> ${sr}</span>` : ''}</button>
+                        <button type="button" class="interpretation-toggle" aria-expanded="${open}" aria-controls="${bid}">${label}${sr ? `<span class="sr-only"> ${sr}</span>` : ''}</button>
                     </h${level}>
-                    <section class="u-interpretation" id="${bid}" hidden="until-found">${bodyHtml}</section>
+                    <section class="u-interpretation" id="${bid}"${open ? '' : ' hidden="until-found"'}>${bodyHtml}</section>
                 </div>`;
 }
 
@@ -3490,14 +3490,7 @@ document.getElementById('auditForm').onsubmit = (e) => {
 
                 ${cHtml ? collapsibleInterpretation('norm', safeArticleId, 'Powiązane klauzule EN 301 549', item.article, cHtml) : ''}
 
-                ${checklistHtml ? `
-                <div class="interpretation-area" role="region" aria-labelledby="how-to-test-header-${safeArticleId}">
-                    <h4 class="u-interpretation-header" id="how-to-test-header-${safeArticleId}">
-                        Jak sprawdzić?
-                        <span class="sr-only"> dla ${expandLegal(item.article)}</span>
-                    </h4>
-                    <section class="u-interpretation">${checklistHtml}</section>
-                </div>` : ''}
+                ${checklistHtml ? disclosureSection({ kind: 'how-to-test', key: safeArticleId, label: 'Jak sprawdzić?', sr: `dla ${expandLegal(item.article)}`, bodyHtml: checklistHtml, open: true }) : ''}
 
 
                 <section class="assessment-section">

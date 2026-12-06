@@ -16,16 +16,20 @@ test('objaśnienia w arkuszu: domyślnie zwinięte, nagłówek z przyciskiem, ro
     await p.goto(url);
     await generateSheet(p);
 
-    const toggles = p.locator('#resultsArea .interpretation-toggle');
+    // „Jak sprawdzić?” to ta sama sekcja rozwijalna, ale otwarta na start; pozostałe są zwinięte
+    const toggles = p.locator('#resultsArea .interpretation-toggle:not([aria-controls^="how-to-test-body-"])');
+    const howTo = p.locator('#resultsArea .interpretation-toggle[aria-controls^="how-to-test-body-"]');
+    assert.ok(await howTo.count() > 0, 'są sekcje „Jak sprawdzić?”');
+    assert.equal(await howTo.evaluateAll((bs) => bs.every((b) => b.getAttribute('aria-expanded') === 'true' && !document.getElementById(b.getAttribute('aria-controls')).hasAttribute('hidden'))), true, '„Jak sprawdzić?” otwarte na start');
     const n = await toggles.count();
     assert.ok(n > 0, 'są sekcje objaśnień');
-    const state = await p.evaluate(() => [...document.querySelectorAll('#resultsArea .interpretation-toggle')].map((b) => {
+    const state = await p.evaluate(() => [...document.querySelectorAll('#resultsArea .interpretation-toggle:not([aria-controls^="how-to-test-body-"])')].map((b) => {
         const body = document.getElementById(b.getAttribute('aria-controls'));
         return { exp: b.getAttribute('aria-expanded'), hidden: body && body.getAttribute('hidden'), inHeading: b.parentElement.tagName, h: body && body.getBoundingClientRect().height };
     }));
     assert.ok(state.every((s) => s.exp === 'false' && s.hidden === 'until-found' && s.inHeading === 'H4'), 'wszystkie zwinięte, przycisk w nagłówku');
     assert.ok(state.every((s) => s.h < 2), 'zwinięta treść nie zajmuje miejsca');
-    const labels = await p.evaluate(() => [...new Set([...document.querySelectorAll('#resultsArea .interpretation-toggle')].map((b) => b.childNodes[0].textContent.trim()))]);
+    const labels = await p.evaluate(() => [...new Set([...document.querySelectorAll('#resultsArea .interpretation-toggle:not([aria-controls^="how-to-test-body-"])')].map((b) => b.childNodes[0].textContent.trim()))]);
     assert.deepEqual(labels.sort(), ['Jak to rozumieć?', 'Powiązane klauzule EN 301 549', 'Warunki wstępne'], 'trzy rodzaje sekcji');
     // kolejność w karcie: objaśnienia i klauzule normy przed „Jak sprawdzić?”
     const order = await p.evaluate(() => [...document.querySelector('#resultsArea .requirement-row').querySelectorAll('.u-interpretation-header')].map((h) => h.id.split('-header-')[0]));
@@ -45,8 +49,13 @@ test('objaśnienia w arkuszu: domyślnie zwinięte, nagłówek z przyciskiem, ro
     assert.equal(await first.getAttribute('aria-expanded'), 'false', 'klawiatura zwija');
     assert.equal(await p.locator(`#${bodyId}`).getAttribute('hidden'), 'until-found');
 
-    // „Jak sprawdzić?” zostaje rozwinięte jak dotąd (zwijane są w nim pojedyncze testy)
-    assert.equal(await p.locator('#resultsArea [id^="how-to-test-header-"] .interpretation-toggle').count(), 0);
+    // „Jak sprawdzić?” można zwinąć i rozwinąć jak pozostałe
+    const h = howTo.first();
+    await h.scrollIntoViewIfNeeded();
+    await h.click();
+    assert.equal(await h.getAttribute('aria-expanded'), 'false');
+    await h.click();
+    assert.equal(await h.getAttribute('aria-expanded'), 'true');
     assert.deepEqual(errors, []);
     await ctx.close();
 });
