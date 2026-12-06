@@ -184,7 +184,7 @@ test('przeglądarka: fragment treści przy trafieniu tylko w treści, limit 50 w
     await search(p, 'sprawdzić');
     const r = await cards(p);
     assert.equal(r.length, 50);
-    assert.match(await status(p), /^Znaleziono \d+ wyników, wyświetlono 50 najlepiej dopasowanych\.$/);
+    assert.match(await status(p), /^Znaleziono \d+ wynik(?:ów|i), wyświetlono 50 najlepiej dopasowanych\.$/);
 
     const notes = await (async () => { await search(p, 'kontrast'); return cards(p); })();
     const withNote = notes.filter((c) => c.note);

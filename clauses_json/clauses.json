@@ -1355,6 +1355,57 @@
     "form": {},
     "category": "accessibility_requirements"
   },
+  "U.23.3.1": {
+    "id": "U.23.3.1",
+    "title": "U.23.3.1 Dokumentacja techniczna: ogólny opis produktu (Art. 23 ust. 3 pkt 1)",
+    "preconditions": [
+      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3)."
+    ],
+    "procedure": [
+      "Dokumentacja techniczna (Art. 23 ust. 3) nie jest tożsama z deklaracją zgodności (Art. 23 ust. 6 pkt 1 i Art. 24): deklaracja potwierdza wynik oceny zgodności, a dokumentacja jest materiałem, na podstawie którego tę zgodność można ocenić. Okazanie samej deklaracji nie zastępuje dokumentacji.",
+      "Dokumentacja ma zawierać niezbędne informacje pozwalające na ocenę zgodności projektu, produkcji i działania produktu z mającymi zastosowanie wymaganiami dostępności, w tym co najmniej dwa elementy, oceniane osobno: ogólny opis produktu (pkt 1) oraz wykaz norm lub specyfikacji albo opisy rozwiązań (pkt 2).",
+      "Ustawa nie wylicza elementów ogólnego opisu produktu, dlatego ocenia się jego wystarczalność do celu, któremu służy dokumentacja, czyli do oceny zgodności z wymaganiami dostępności. Pomocne jest sprawdzenie, czy opis pozwala:",
+      "1. Jednoznacznie zidentyfikować produkt: nazwa, typ lub model, wersja.",
+      "2. Zrozumieć przeznaczenie produktu i jego podstawowe funkcje.",
+      "3. Ustalić, które wymagania dostępności mają zastosowanie do produktu (np. czy ma interfejs użytkownika, czy wykorzystuje elementy wizualne lub dźwiękowe, czy umożliwia komunikację).",
+      "Są to wskazówki dla oceniającego, a nie wymogi ustawy: o wyniku decyduje, czy opis jest wystarczający do oceny. Przepis nie określa formy dokumentacji: może to być jeden dokument albo zbiór dokumentów."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Weryfikacja ogólnego opisu produktu",
+        "description": "**Działanie:** Zażądaj udostępnienia dokumentacji technicznej badanego produktu (nie jest nią deklaracja zgodności) i odszukaj w niej ogólny opis produktu.\n**Sprawdzenie:** Czy dokumentacja zawiera ogólny opis produktu? Czy opis identyfikuje produkt (nazwa, typ lub model, wersja), pozwala ustalić jego przeznaczenie i podstawowe funkcje oraz to, które wymagania dostępności mają zastosowanie?\n**Interpretacja:** Opis jest WYSTARCZAJĄCY, gdy pozwala to ustalić: wynik POZYTYWNY. Brak dokumentacji, brak opisu, opis niedotyczący badanego produktu albo ogólnikowy (np. sama nazwa handlowa) jest NIEWYSTARCZAJĄCY: wynik NEGATYWNY."
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.23.3.2": {
+    "id": "U.23.3.2",
+    "title": "U.23.3.2 Dokumentacja techniczna: wykaz norm i specyfikacji albo opisy rozwiązań (Art. 23 ust. 3 pkt 2)",
+    "preconditions": [
+      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3)."
+    ],
+    "procedure": [
+      "Przepis przewiduje dwie drogi udokumentowania, jak produkt spełnia wymagania dostępności:",
+      "1. Zastosowanie norm zharmonizowanych lub specyfikacji technicznych (albo ich części): dokumentacja zawiera ich wykaz, np. PN-EN 301 549 V3.2.1. Gdy zastosowano tylko część normy lub specyfikacji, wykaz wskazuje, które to części.",
+      "2. Brak zastosowania takich norm lub specyfikacji (w całości albo dla niektórych wymagań): dokumentacja zawiera opisy rozwiązań przyjętych w celu spełniania odpowiednich wymagań dostępności.",
+      "Wykaz w dokumentacji technicznej ocenia się niezależnie od wykazu w deklaracji zgodności (Art. 24 ust. 2). Rozbieżność między nimi nie jest sama w sobie naruszeniem tego przepisu, ale warto ją odnotować w komentarzu."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Weryfikacja wykazu norm i specyfikacji albo opisów rozwiązań",
+        "description": "**Działanie:** Odszukaj w dokumentacji technicznej wykaz norm zharmonizowanych lub specyfikacji technicznych (albo ich części) stosowanych do produktu. Jeśli normy lub specyfikacje nie zostały zastosowane (w całości albo dla niektórych wymagań), odszukaj opisy rozwiązań przyjętych w celu spełniania odpowiednich wymagań dostępności.\n**Sprawdzenie:** Czy wykaz wskazuje konkretne dokumenty z numerem i wersją lub rokiem wydania (np. PN-EN 301 549 V3.2.1), a przy części normy, które części? Czy tam, gdzie norm nie zastosowano, opisy wskazują, jakich wymagań dotyczą i jakie rozwiązanie je spełnia (np. alternatywa dla komunikatu dźwiękowego)?\n**Interpretacja:** Spełniony jest wykaz albo opisy rozwiązań dla wszystkich mających zastosowanie wymagań: wynik POZYTYWNY. Brak wykazu i opisów, wykaz ogólnikowy („produkt jest zgodny z normami”) albo opisy, z których nie wynika, jak spełniono konkretne wymagania: wynik NEGATYWNY."
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
   "U.23.6.1": {
     "id": "U.23.6.1",
     "title": "U.23.6.1 Deklaracja zgodności (Art. 23 ust. 6 pkt 1)",
