@@ -3383,12 +3383,12 @@ document.getElementById('auditForm').onsubmit = (e) => {
 
     const resultsContent = document.getElementById('resultsContent');
     resultsContent.innerHTML = `
-        <h2 id="selectedProductName" tabindex="-1" style="outline: none;"><span class="selected-product-label">Arkusz dla:</span>${productFullName}</h2>
         <div id="requirementsList"></div>
     `;
     
     const list = document.getElementById('requirementsList');
     const selectedNameDisplay = document.getElementById('selectedProductName');
+    document.getElementById('selectedProductValue').textContent = productFullName;
     
     if (resultsArea) {
         resultsArea.classList.remove('hidden');
@@ -3415,7 +3415,7 @@ document.getElementById('auditForm').onsubmit = (e) => {
         if (isProductDefault || productClausesRaw !== null) {
             const cleanCategory = item.category.trim();
             if (cleanCategory !== currentCategory) {
-                const h3 = document.createElement('h3');
+                const h3 = document.createElement('h2');   // pod h1 z nazwą produktu
                 h3.className = 'category-header';
                 h3.innerHTML = `<span aria-hidden="true">${cleanCategory}</span><span class="sr-only">${expandLegal(cleanCategory)}</span>`;
                 list.appendChild(h3);
@@ -3588,10 +3588,10 @@ document.getElementById('auditForm').onsubmit = (e) => {
             const cHtml = renderRelatedClauses(cClauses);
 
             article.innerHTML = `
-                <h4 class="requirement-id">
+                <h3 class="requirement-id">
                     <span aria-hidden="true">${item.article}</span>
                     <span class="sr-only">${expandLegal(item.article)}</span>
-                </h4>
+                </h3>
                 
                 <p class="requirement-text">${W.parseMarkdown ? W.parseMarkdown(item.requirement) : item.requirement}</p>
                 
