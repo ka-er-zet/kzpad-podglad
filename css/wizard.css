@@ -3259,3 +3259,28 @@ dialog .modal-body {
 .browser-card-match-label {
     font-weight: 600;
 }
+
+
+/* Zwijane sekcje objaśnień w arkuszu: „Warunki wstępne”, „Jak to rozumieć?” (uwaga PFRON 11) */
+.interpretation-collapsible .u-interpretation-header { margin: 0; }
+.interpretation-collapsible:has(.interpretation-toggle[aria-expanded="true"]) .u-interpretation-header { margin-bottom: 1rem; }
+.interpretation-toggle {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    width: auto; margin: 0; padding: 0.25rem 0.5rem 0.25rem 0; border: 0; border-radius: var(--border-radius);
+    background: none; box-shadow: none; cursor: pointer;
+    font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; text-align: left;
+}
+.interpretation-toggle::before {
+    content: ''; display: inline-block; flex-shrink: 0;
+    width: 0.5rem; height: 0.5rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg); transition: transform 0.2s ease;
+}
+.interpretation-toggle[aria-expanded="true"]::before { transform: rotate(45deg); margin-top: -3px; }
+.interpretation-toggle:hover { background: color-mix(in srgb, var(--primary) 6%, transparent); }
+.interpretation-toggle:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .interpretation-toggle::before { transition: none; } }
+/* Pico ukrywa [hidden] przez display:none !important — to blokuje hidden="until-found" (Ctrl+F nie znajdzie treści).
+   Treść zwiniętej sekcji ukrywa content-visibility, jak w natywnym until-found. */
+.interpretation-collapsible > .u-interpretation[hidden="until-found"] { display: block !important; content-visibility: hidden; }
+.interpretation-collapsible:not(:has(.interpretation-toggle[aria-expanded="true"])) { padding-top: 0.5rem; padding-bottom: 0.5rem; }

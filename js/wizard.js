@@ -2968,6 +2968,41 @@ function renderTestCard(clauseId, testObj, testIndex) {
 }
 
 /**
+ * Sekcja objaśnień w arkuszu („Warunki wstępne”, „Jak to rozumieć?”) domyślnie zwinięta (uwaga PFRON 11).
+ * Nagłówek zostaje nagłówkiem (nawigacja nagłówkami w czytniku ekranu), a w nim przycisk z aria-expanded.
+ * Treść ma hidden="until-found": wyszukiwanie w przeglądarce (Ctrl+F) ją znajduje i rozwija sekcję.
+ */
+function collapsibleInterpretation(kind, safeArticleId, label, article, bodyHtml) {
+    const hid = `${kind}-header-${safeArticleId}`;
+    const bid = `${kind}-body-${safeArticleId}`;
+    return `
+                <div class="interpretation-area interpretation-collapsible" role="region" aria-labelledby="${hid}">
+                    <h4 class="u-interpretation-header" id="${hid}">
+                        <button type="button" class="interpretation-toggle" aria-expanded="false" aria-controls="${bid}">${label}<span class="sr-only"> dla ${expandLegal(article)}</span></button>
+                    </h4>
+                    <section class="u-interpretation" id="${bid}" hidden="until-found">${bodyHtml}</section>
+                </div>`;
+}
+
+/** Rozwija / zwija sekcję objaśnień; rozwija ją też trafienie wyszukiwania przeglądarki (zdarzenie beforematch). */
+function setInterpretationOpen(btn, open) {
+    const body = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', String(open));
+    if (!body) return;
+    if (open) body.removeAttribute('hidden');
+    else body.setAttribute('hidden', 'until-found');
+}
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.interpretation-toggle');
+    if (btn) setInterpretationOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('beforematch', (e) => {
+    const body = e.target.closest && e.target.closest('.interpretation-collapsible > .u-interpretation');
+    const btn = body && document.querySelector(`.interpretation-toggle[aria-controls="${body.id}"]`);
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+}, true);
+
+/**
  * Renderuje kartę testu dla przeglądarki klauzul (bez formularza oceny).
  * Używa struktury z renderTestCard, ale bez opcji oceny i pola komentarza.
  */
@@ -3444,23 +3479,9 @@ document.getElementById('auditForm').onsubmit = (e) => {
                 
                 <p class="requirement-text">${W.parseMarkdown ? W.parseMarkdown(item.requirement) : item.requirement}</p>
                 
-                ${preconditionsHtml ? `
-                <div class="interpretation-area" role="region" aria-labelledby="preconditions-header-${safeArticleId}">
-                    <h4 class="u-interpretation-header" id="preconditions-header-${safeArticleId}">
-                        Warunki wstępne
-                        <span class="sr-only"> dla ${expandLegal(item.article)}</span>
-                    </h4>
-                    <section class="u-interpretation">${preconditionsHtml}</section>
-                </div>` : ''}
+                ${preconditionsHtml ? collapsibleInterpretation('preconditions', safeArticleId, 'Warunki wstępne', item.article, preconditionsHtml) : ''}
                 
-                ${procedureHtml ? `
-                <div class="interpretation-area" role="region" aria-labelledby="procedure-header-${safeArticleId}">
-                    <h4 class="u-interpretation-header" id="procedure-header-${safeArticleId}">
-                        Jak to rozumieć?
-                        <span class="sr-only"> dla ${expandLegal(item.article)}</span>
-                    </h4>
-                    <section class="u-interpretation">${procedureHtml}</section>
-                </div>` : ''}
+                ${procedureHtml ? collapsibleInterpretation('procedure', safeArticleId, 'Jak to rozumieć?', item.article, procedureHtml) : ''}
 
                 ${checklistHtml ? `
                 <div class="interpretation-area" role="region" aria-labelledby="how-to-test-header-${safeArticleId}">
