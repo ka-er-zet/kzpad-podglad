@@ -7,4 +7,4 @@
  * Z niej wynikają: nazwa cache'u Service Workera, wykrywanie nowej wersji
  * po stronie przeglądarki i wymuszenie odświeżenia PWA.
  */
-self.APP_VERSION = '1.4.2';
+self.APP_VERSION = '1.5.0';

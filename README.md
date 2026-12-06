@@ -9,7 +9,7 @@
   <img src="img/uke.svg" alt="UKE" height="50"> -->
 </div>
 
-**Wersja:** 1.4.2 (Wrzesień 2026)  
+**Wersja:** 1.5.0 (Grudzień 2026)  
 **Status:** Stabilna / Rozszerzona o Moduł Edycji Danych  
 **Ostatnia aktualizacja dokumentacji:** listopad 2026 (panel nawigacji, kopie robocze, wyszukiwarka wymagań, kontrola rozbieżności ocen)
 

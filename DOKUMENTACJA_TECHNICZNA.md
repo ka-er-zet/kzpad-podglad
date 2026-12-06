@@ -1,6 +1,6 @@
 # Dokumentacja techniczna — OZ-PAD (Konfigurator Arkusza Oceny)
 
-**Wersja:** 1.4.2  
+**Wersja:** 1.5.0  
 **Data:** wrzesień 2026 (dokumentacja uzupełniona w listopadzie 2026: panel nawigacji, kopie robocze, wyszukiwarka, testy)
 
 ---
@@ -210,7 +210,7 @@ Plik `service-worker.js` implementuje strategię **Network First z fallbackiem n
 
 ### Cache
 
-- Nazwa cache: `OZ-PAD-v<wersja>` (np. `OZ-PAD-v1.4.2`) — wersja pochodzi z `js/version.js` (`importScripts`)
+- Nazwa cache: `OZ-PAD-v<wersja>` (np. `OZ-PAD-v1.5.0`) — wersja pochodzi z `js/version.js` (`importScripts`)
 - Przy instalacji SW pre-cachowane są wszystkie zasoby statyczne z listy `ASSETS_TO_CACHE`: HTML, manifest, ikony, CSS (`pico.min.css`, `wizard.css`, `nav-panel.css`), JS (`version`, `utils`, `session`, `minisearch`, `search`, `exporter`, `wizard`, `nav-panel` i biblioteki), obrazy oraz pliki JSON bazy danych. **Nowy plik JS/CSS używany przez `index.html` trzeba dopisać do tej listy**, inaczej nie będzie dostępny offline (a `cache.addAll` przerwie instalację, jeśli któregoś wpisu brakuje).
 - Klucze pamięci podręcznej są bez parametrów zapytania (`?…`), żeby jeden plik miał jedną kopię i działał offline niezależnie od dopisków w adresie. Przy aktywacji SW usuwa kopie z parametrami (pozostałość po starszych wersjach).
 - Przy aktualizacji SW stary cache jest automatycznie usuwany i zastępowany nowym.
