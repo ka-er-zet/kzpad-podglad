@@ -1545,7 +1545,7 @@ function renderProductsForm() {
                         <span class="product-id-badge">${pId}</span>
                         <div class="product-name-wrap">
                             <label for="prod-name-${pId}">Pełna nazwa produktu / usługi</label>
-                            <input type="text" id="prod-name-${pId}" class="product-name-input" value="${pName}" oninput="updateProductName('${pId}', this.value)" placeholder="Wpisz nazwę produktu...">
+                            <input type="text" id="prod-name-${pId}" class="product-name-input" value="${pName}" oninput="updateProductName('${pId}', this.value)">
                         </div>
                         <button class="outline error small product-remove-btn" onclick="removeProduct('${pId}')" aria-label="Usuń produkt: ${pName} (${pId})">
                             <i data-lucide="trash-2" class="icon-xs" aria-hidden="true"></i>
@@ -1595,9 +1595,9 @@ function renderMappingForm(id, data) {
             ${idHintsHTML}
             <input type="text" id="edit-id" value="${id}">
         </label>
-        <label for="edit-legal-id">Identyfikator powiązanej klauzuli ustawowej (U.*)
+        <label for="edit-legal-id">Identyfikator powiązanej klauzuli ustawowej (U.*), np. U.7.1.1.a
             <div class="grid grid-1-maxcontent">
-                <input type="text" id="edit-legal-id" value="${data.legal_id || ''}" placeholder="Np. U.7.1.1.a">
+                <input type="text" id="edit-legal-id" value="${data.legal_id || ''}">
                 <button class="outline picker-action-btn" onclick="openLegalClausePicker()">Wybierz powiązaną klauzulę z listy</button>
             </div>
         </label>
@@ -1631,8 +1631,8 @@ function renderMappingForm(id, data) {
                                     <span class="prod-mapping-label-text">Dotyczy</span>
                                 </label>
                                 <div class="prod-mapping-codes" data-pid="${pId}" style="display: ${isChecked ? '' : 'none'}">
-                                    <label for="input-${pId}" class="prod-mapping-codes-label">Klauzule techniczne (C.*):</label>
-                                    <input type="text" class="prod-mapping-input" id="input-${pId}" data-pid="${pId}" value="${isChecked ? (val || '') : ''}" ${!isChecked ? 'disabled' : ''} placeholder="Np. C.9.1.1.1; C.9.1.1.2">
+                                    <label for="input-${pId}" class="prod-mapping-codes-label">Klauzule techniczne (C.*), oddzielone średnikiem, np. C.9.1.1.1; C.9.1.1.2:</label>
+                                    <input type="text" class="prod-mapping-input" id="input-${pId}" data-pid="${pId}" value="${isChecked ? (val || '') : ''}" ${!isChecked ? 'disabled' : ''}>
                                 </div>
                                 <button class="outline picker-btn" data-pid="${pId}" aria-label="Wybierz powiązane klauzule techniczne dla: ${pName} (${pId})" onclick="openClausePicker('${pId}')" style="display: ${isChecked ? '' : 'none !important'}">Wybierz powiązane klauzule techniczne</button>
                             </div>
@@ -2131,7 +2131,7 @@ function renderSummaryForm(id, data) {
                 <small class="field-hint">
                     <strong>Wskazówka:</strong> Użyj klucza <code>{productName}</code> w treści, aby system automatycznie wstawił nazwę audytowanego produktu.
                 </small>
-                <textarea id="edit-description" rows="8" oninput="autoResize(this)" placeholder="Wprowadź treść podsumowania...">${data.description || ''}</textarea>
+                <textarea id="edit-description" rows="8" oninput="autoResize(this)">${data.description || ''}</textarea>
             </label>
         </div>
         
@@ -2263,12 +2263,10 @@ function renderArrayItem(type, value, index, isLegal = false, allItems = []) {
             <div class="test-item-fields">
                 <label for="arr-${type}-${index}-title">Tytuł testu ${itemNumber}</label>
                 <input id="arr-${type}-${index}-title" type="text" value="${(value.title || '').replace(/"/g, '&quot;')}"
-                       oninput="syncTestArrayValue('${type}', ${index}, 'title', this.value)"
-                       placeholder="Nazwa / tytuł testu">
+                       oninput="syncTestArrayValue('${type}', ${index}, 'title', this.value)">
                 <label for="arr-${type}-${index}-desc">Opis testu ${itemNumber}</label>
                 <textarea id="arr-${type}-${index}-desc" rows="3"
-                          oninput="syncTestArrayValue('${type}', ${index}, 'description', this.value); autoResize(this)"
-                          placeholder="Szczegółowy opis kroku testowego…">${value.description || ''}</textarea>
+                          oninput="syncTestArrayValue('${type}', ${index}, 'description', this.value); autoResize(this)">${value.description || ''}</textarea>
             </div>
             <button class="outline error small btn-tight" onclick="removeArrayItem('${type}', ${index})" aria-label="Usuń test ${itemNumber}"><i data-lucide="trash-2" class="icon-xs" aria-hidden="true"></i></button>
         </div>
