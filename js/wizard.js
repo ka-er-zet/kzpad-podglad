@@ -3541,7 +3541,11 @@ document.getElementById('auditForm').onsubmit = (e) => {
         const top = selectedNameDisplay.getBoundingClientRect().top + window.pageYOffset - headerOffset - 8;
         window.scrollTo({ top, behavior: 'smooth' });
         // Ustaw fokus po przewinęciu; preventScroll zapobiega skokowi
-        setTimeout(() => { selectedNameDisplay.focus({ preventScroll: true }); }, 100);
+        // (nie odbieramy fokusu, jeśli użytkownik w międzyczasie sam go przeniósł, np. zwinął panel)
+        setTimeout(() => {
+            const ae = document.activeElement;
+            if (!ae || ae === document.body || ae.closest('#setup-section')) selectedNameDisplay.focus({ preventScroll: true });
+        }, 100);
         // Wyczyść ogłoszenie po odczytaniu, by można było wyzwolić ponownie
         setTimeout(() => { announcement.textContent = ""; }, 800);
     }, 50);
