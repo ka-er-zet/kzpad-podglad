@@ -468,11 +468,45 @@
         }
     }
 
+    /** Płynne zwijanie/rozwijanie: animacja wysokości, odstępów i przezroczystości (Web Animations),
+        a przycisk, który kliknięto, zostaje w tym samym miejscu panelu (bez „uciekania” spod kursora).
+        Bez animacji (ograniczony ruch, brak WAAPI, panel jeszcze bez klasy np-anim) – natychmiast jak dawniej. */
+    const DISC_MS = 180;
+    function animateDisclosure(body, btn, open) {
+        if (body._discAnim) body._discAnim.finish();   // szybkie klikanie: domknij poprzednią animację
+        if (REDUCED.matches || !body.animate || !document.body.classList.contains('np-anim')) { body.hidden = !open; return; }
+        const scroller = btn.closest('.np-scroll');
+        const top0 = scroller ? btn.getBoundingClientRect().top : 0;
+        const props = ['height', 'paddingTop', 'paddingBottom', 'marginTop', 'marginBottom'];
+        if (open) body.hidden = false;
+        const cs = getComputedStyle(body);
+        const full = {}; props.forEach(k => { full[k] = cs[k]; });
+        const zero = {}; props.forEach(k => { zero[k] = '0px'; });
+        const frames = open ? [{ ...zero, opacity: 0 }, { ...full, opacity: 1 }] : [{ ...full, opacity: 1 }, { ...zero, opacity: 0 }];
+        body.style.overflow = 'hidden';
+        const anim = body.animate(frames, { duration: DISC_MS, easing: FLIP_EASE });
+        body._discAnim = anim;
+        let raf = 0;
+        const keep = () => {
+            if (scroller) { const d = btn.getBoundingClientRect().top - top0; if (Math.abs(d) >= 1) scroller.scrollTop += d; }
+            raf = requestAnimationFrame(keep);
+        };
+        if (scroller) keep();
+        const done = () => {
+            cancelAnimationFrame(raf);
+            if (scroller) { const d = btn.getBoundingClientRect().top - top0; if (Math.abs(d) >= 1) scroller.scrollTop += d; }
+            body.style.overflow = '';
+            if (!open) body.hidden = true;
+            if (body._discAnim === anim) body._discAnim = null;
+        };
+        anim.onfinish = done; anim.oncancel = done;
+    }
+
     function toggleDisclosure(btn, kind) {
         const open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', String(open));
         const body = document.getElementById(btn.getAttribute('aria-controls'));
-        if (body) body.hidden = !open;
+        if (body) animateDisclosure(body, btn, open);
         if (kind === 'group') {
             groupState[btn.closest('[data-group]').dataset.group] = open;
             lsSet(LS_GROUPS, JSON.stringify(groupState));
