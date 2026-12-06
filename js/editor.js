@@ -1755,8 +1755,8 @@ window.openClausePicker = async (productId) => {
             </header>
             
             <div class="field-group">
-                <label for="clause-picker-search-id" class="picker-search-label">Wyszukaj na liście:</label>
-                <input type="search" id="clause-picker-search-id" placeholder="Szukaj klauzuli (ID lub tytuł)..." class="clause-picker-search picker-search">
+                <label for="clause-picker-search-id" class="picker-search-label">Szukaj klauzuli (ID lub tytuł)</label>
+                <input type="search" id="clause-picker-search-id" class="clause-picker-search picker-search">
             </div>
             
             <div class="clause-picker-list">
@@ -1877,8 +1877,8 @@ window.openLegalClausePicker = async () => {
             </header>
             
             <div class="field-group">
-                <label for="legal-picker-search-id" class="picker-search-label">Wyszukaj na liście:</label>
-                <input type="search" id="legal-picker-search-id" placeholder="Szukaj klauzuli (ID lub tytuł)..." class="clause-picker-search picker-search">
+                <label for="legal-picker-search-id" class="picker-search-label">Szukaj klauzuli (ID lub tytuł)</label>
+                <input type="search" id="legal-picker-search-id" class="clause-picker-search picker-search">
             </div>
             
             <div class="clause-picker-list">

@@ -126,6 +126,9 @@ textarea {
     transition: border 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
+/* Pico zaokrągla [type=search] do 5rem; pola wyszukiwania mają mieć ten sam promień co pozostałe pola */
+input[type="search"] { border-radius: 6px !important; }
+
 /* Konkretna stylizacja wyszukiwania paska bocznego — wzorzec wizard.css */
 #sidebar-search {
     border-color: var(--search-icon-color) !important;

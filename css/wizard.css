@@ -234,8 +234,7 @@ hgroup p {
 /* Pico domyślnie ustawia --text-decoration na none; przywróć podkreślenia dla zwykłych
    linków w treści wizarda (dostępność). Wyjątki (linki nawigacyjne, przyciski ikon) bez zmian. */
 #main-content a,
-.u-interpretation a,
-.technical-area a {
+.u-interpretation a {
     --text-decoration: underline;
     -webkit-text-decoration: var(--text-decoration);
     text-decoration: var(--text-decoration);
@@ -262,8 +261,7 @@ dialog#clauseModal a,
 #main-content a[target="_blank"]::after,
 dialog#clauseModal a[target="_blank"]::after,
 .section-content a[target="_blank"]::after,
-.u-interpretation a[target="_blank"]::after,
-.technical-area a[target="_blank"]::after {
+.u-interpretation a[target="_blank"]::after {
     /* usunięto tekstowy fallback; JS wstawi element ikony Lucide */
     content: none;
 }
@@ -525,7 +523,6 @@ html {
 #main-content a:focus-visible,
 #main-content button:focus-visible,
 #main-content .icon-btn:focus-visible,
-#main-content .technical-summary:focus-visible,
 #main-content .product-radio-card:focus-within,
 dialog .icon-btn:focus-visible {
     outline: 3px solid var(--focus-color) !important;
@@ -544,12 +541,6 @@ dialog .icon-btn:focus-visible {
 #main-content select:focus-visible {
     outline: 3px solid var(--focus-color) !important;
     outline-offset: 1px !important;
-}
-
-#main-content .technical-summary:focus,
-#main-content .technical-summary:focus-visible {
-    background: var(--primary-focus);
-    border-radius: 4px;
 }
 
 .header-actions .icon-btn {
@@ -863,81 +854,6 @@ main {
     margin-bottom: 0.5rem;
     line-height: 1.4;
     display: list-item !important;
-}
-
-.technical-area {
-    margin: 2rem 1rem 1rem 1rem;
-    padding-top: 0;
-    border-top: 1px solid var(--card-border-color);
-}
-
-.technical-area p small {
-    font-size: 0.8rem;
-    color: var(--color);
-    opacity: 0.9;
-    font-weight: bold;
-}
-
-/* Stylizacja testów technicznych (EN 301 549) */
-.technical-area details,
-.technical-details {
-    border: none;
-    margin: 0;
-    padding: 0;
-    margin-top: 1.25rem;
-}
-
-.technical-area summary,
-.technical-summary {
-    color: var(--color);
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    margin-left: -0.75rem;
-    /* cofnij, by wyrównać tekst pomimo paddingu */
-    gap: 0.5rem;
-}
-
-.technical-summary:focus .technical-title,
-.technical-summary:focus-visible .technical-title {
-    text-decoration: underline;
-}
-
-.technical-title {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin: 0;
-    line-height: 1.2;
-    /* Zawsze podkreślaj tytuł techniczny */
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-}
-
-/* Upewnij się, że chevron (pseudo-element Pico) jest wycentrowany pionowo */
-.technical-summary::after {
-    float: none !important;
-    margin-bottom: 0 !important;
-    margin-top: 0 !important;
-}
-
-/* Podkreślenie dla interaktywnego podsumowania technicznego */
-.technical-summary:hover .technical-title,
-.technical-summary:focus .technical-title,
-.technical-summary:focus-visible .technical-title,
-.technical-details[open] .technical-title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-}
-
-.technical-section {
-    margin-top: 1.25rem;
 }
 
 .requirement-id {
@@ -1386,8 +1302,7 @@ dialog img,
 /* Tabele mogą być szerokie (z treści normatywnych) — scrollowalne wewnątrz kontenera */
 .requirement-row table,
 .summary-result-card table,
-dialog table,
-.technical-area table {
+dialog table {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -1728,6 +1643,9 @@ textarea {
     color: var(--form-element-color);
 }
 
+/* Pico zaokrągla [type=search] do 5rem; pola wyszukiwania mają mieć ten sam promień co pozostałe pola */
+input[type="search"] { border-radius: 6px !important; }
+
 /* Dopasuj kolor obramowania pola wyszukiwania do koloru ikony wyszukiwania */
 #browser-search {
     border-color: var(--search-icon-color);
@@ -1737,12 +1655,6 @@ textarea {
     border-color: var(--search-icon-color);
     outline: 3px solid rgba(65, 84, 98, 0.15);
     outline-offset: 2px;
-}
-
-/* Zwiększ kontrast dla placeholderów pola wyszukiwania i słownika */
-#browser-search::placeholder,
-#glossarySearch::placeholder {
-    color: var(--color);
 }
 
 input[type="text"]:focus-visible,
@@ -2120,12 +2032,12 @@ h2.hero-card-title {
     gap: 0.5rem;
     background: var(--card-background-color);
     padding: 0.5rem;
-    border-radius: 2rem;
+    border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .view-switcher button {
-    border-radius: 1.5rem;
+    border-radius: 6px;
     margin-bottom: 0;
     white-space: nowrap;
     transition: all 0.2s ease;
@@ -3207,3 +3119,9 @@ dialog .modal-body {
 #clauseModal article > footer button, #glossaryModal article > footer button { margin-bottom: 0; }
 #clauseModal .modal-body, #glossaryModal .modal-body { padding-bottom: 1rem; }
 #clauseModal .clause-modal-visual-title { padding: 0; margin-bottom: 0; }
+/* Okno potwierdzenia: ten sam rytm odstępów co okna klauzuli i słownika (węższe, bo komunikat jest krótki) */
+#app-confirm-dialog article { padding-top: 0; padding-bottom: 0; background-color: var(--card-background-color); }
+#app-confirm-dialog article > header { margin-top: 0; margin-bottom: 0; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+#app-confirm-dialog article > p { padding: 1.5rem 0 1rem; }
+#app-confirm-dialog article > footer { margin-top: 0; margin-bottom: 0; padding-top: 1rem; padding-bottom: 1rem; }
+#app-confirm-dialog article > footer button { margin-bottom: 0; }
