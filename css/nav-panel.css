@@ -243,7 +243,7 @@ body[data-np-view="browser"] #resultsArea { display: none !important; }
 .np-item[aria-current="page"] { box-shadow: inset 2px 0 0 var(--primary); border-radius: 0; font-weight: 600; }
 
 /* Akcje arkusza */
-.np-sheet-actions { margin: 0 0 0.5rem !important; }
+.np-sheet-actions { margin: 0 0 0.5rem !important; padding-bottom: 0.5rem; border-bottom: 1px solid var(--np-line); }
 
 /* Kopia robocza, do której przeszliśmy z panelu */
 #drafts-list > li:focus { outline: 2px solid var(--primary); outline-offset: 4px; }
@@ -302,7 +302,7 @@ body:not(.np-wide) .np-panel-bar {
 @media (max-width: 767px) { .np-kbd { display: none; } }  /* telefon: zwykle bez klawiatury */
 #main-content:focus { outline: none; }
 
-/* ---------- Podsekcja w grupie (Nawigacja po arkuszu w Arkuszu oceny) ---------- */
+/* ---------- Podsekcja w grupie (Wymagania i Podsumowanie w Arkuszu oceny) ---------- */
 .np-panel .np-subgroup { border-bottom: 0; margin: 0.35rem 0 0; padding: 0; }
 .np-panel .np-subgroup .np-group-toggle {
     font-size: var(--np-fs); font-weight: 600; color: var(--np-fg);

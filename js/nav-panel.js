@@ -801,12 +801,7 @@
                 ${item('json', 'save', 'Zapisz plik JSON (Ctrl+S)')}
                 ${item('xlsx-blank', 'file-spreadsheet', 'Pobierz pusty arkusz Excel (do wypełnienia)')}
             </ul>
-            ${group('sheetsum', 'Podsumowanie oceny', `<ul class="np-list np-summary-actions">
-                ${item('summary', 'file-text', 'Generuj podsumowanie')}
-                ${item('xlsx', 'file-spreadsheet', 'Pobierz ocenę z podsumowaniem (Excel)', ' data-needs-summary')}
-                ${item('sum-odt', 'file-text', 'Pobierz podsumowanie (ODT)', ' data-needs-summary')}
-            </ul>`, ' data-nested')}
-            ${group('sheetnav', 'Nawigacja po arkuszu', `
+            ${group('sheetnav', 'Wymagania', `
             <div class="np-filter">
                 <label for="np-filter" class="np-filter-label">Pokaż</label>
                 <select id="np-filter">${FILTERS.map(f => `<option value="${f.value}"${f.value === filter ? ' selected' : ''}>${f.label}</option>`).join('')}</select>
@@ -822,7 +817,12 @@
                         </a>
                     </div>
                 </li>
-            </ol>`, ' data-nested')}`);
+            </ol>`, ' data-nested')}
+            ${group('sheetsum', 'Podsumowanie i eksport', `<ul class="np-list np-summary-actions">
+                ${item('summary', 'file-text', 'Generuj podsumowanie')}
+                ${item('xlsx', 'file-spreadsheet', 'Pobierz ocenę z podsumowaniem (Excel)', ' data-needs-summary')}
+                ${item('sum-odt', 'file-text', 'Pobierz podsumowanie (ODT)', ' data-needs-summary')}
+            </ul>`, ' data-nested')}`);
         const sumEl = document.getElementById('wizard-summary-section');
         if (sumEl) sumEl.tabIndex = -1;
 
