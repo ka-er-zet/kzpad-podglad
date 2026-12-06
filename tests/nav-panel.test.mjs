@@ -548,6 +548,11 @@ test('karta przeglądarki: panel ze spisem kategorii i wymagań, bez akcji arkus
     assert.equal(await p.evaluate(() => document.activeElement.tagName), 'H3', 'fokus na nagłówku karty');
     await p.click('#np-browse-slot [data-bact="cats"]');
     await p.waitForSelector('#np-browse-slot [data-bcat]');
+    // „Szukaj wymagań”: skok do wyszukiwarki i fokus na polu
+    await p.evaluate(() => window.scrollTo(0, 600));
+    await p.click('#np-browse-slot [data-bsearch]');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'browser-search', 'fokus na wyszukiwarce');
+    assert.ok(await p.evaluate(() => document.getElementById('browser-search').getBoundingClientRect().top >= 0), 'wyszukiwarka widoczna po skoku');
     // logo otwiera aplikację w nowej karcie; karta przeglądarki zostaje bez zmian
     const [app] = await Promise.all([ctx.waitForEvent('page'), p.click('#np-panel .np-brand-link')]);
     await app.waitForSelector('#np-panel', { state: 'attached' });

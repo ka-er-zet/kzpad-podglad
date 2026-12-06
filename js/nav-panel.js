@@ -288,6 +288,7 @@
                 ${railBtn('browse', 'library-big', browseLabel())}
             </ul>
             <ul class="np-rail-list" data-rail-group="browse">
+                ${railBtn('bsearch', 'search', 'Wyszukaj wymaganie')}
                 ${railBtn('btoc', 'list-tree', 'Spis przeglądarki wymagań', ' aria-controls="np-panel"')}
             </ul>
             <ul class="np-rail-list" data-rail-group="drafts">
@@ -364,6 +365,7 @@
             if (!WIDE.matches) { openPeek('top', btn); return; }   // średni ekran: panel tylko nad treścią
             setOpen(true, true); const c = panel.querySelector('.np-collapse'); if (c) c.focus(); return;
         }
+        if (k === 'bsearch') { focusBrowseSearch(); return; }
         if (k === 'drafts' || k === 'sheet' || k === 'toc' || k === 'btoc') { openAt(k, btn); return; }
         runAct(k);
     }
@@ -458,6 +460,7 @@
             if (target && target.getAttribute('aria-checked') !== 'true') target.click();
             return;
         }
+        if (e.target.closest('button[data-bsearch]')) { closeIfModal(); focusBrowseSearch(); return; }
         const bb = e.target.closest('button[data-bact]');
         if (bb) {
             const back = document.getElementById('browser-back-to-cats');
@@ -1092,7 +1095,8 @@
         // Spis bez zwijania: to cała zawartość panelu w tej karcie, więc nagłówek jest zwykłym nagłówkiem, nie przyciskiem
         // Lista kategorii: bez nagłówka (przełącznik układu wystarcza). Wewnątrz kategorii: link powrotu, pod nim nagłówek, potem spis.
         const heading = back || searching ? `<h2 class="np-browse-heading" id="np-browse-h"><span class="np-group-title">${title}</span></h2>` : '';
-        slot.innerHTML = sw + `<div class="np-group np-browse-static" data-group="browse"><div class="np-group-body">${back}${heading}<ol class="np-browse-list" ${heading ? 'aria-labelledby="np-browse-h"' : `aria-label="${esc(label)}"`}>${items}</ol></div></div>`;
+        const find = `<ul class="np-list np-browse-find"><li><button type="button" class="np-item" data-bsearch><i data-lucide="search" aria-hidden="true"></i><span>Wyszukaj wymaganie</span></button></li></ul>`;
+        slot.innerHTML = sw + find + `<div class="np-group np-browse-static" data-group="browse"><div class="np-group-body">${back}${heading}<ol class="np-browse-list" ${heading ? 'aria-labelledby="np-browse-h"' : `aria-label="${esc(label)}"`}>${items}</ol></div></div>`;
         browseCur = null;
         icons();
         updateRail();
@@ -1101,12 +1105,27 @@
     }
 
     /** Skok z panelu do karty wymagania w przeglądarce: fokus na jej nagłówku, karta pod nagłówkiem strony. */
+    /** Skok do wyszukiwarki w treści strony (bez animacji, jak reszta skoków); fokus na polu. */
+    function focusBrowseSearch() {
+        const box = $('#browser-search');
+        if (!box) return;
+        const lab = document.querySelector('label[for="browser-search"]');
+        const top = (lab || box).getBoundingClientRect().top + window.pageYOffset - headerBottom() - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        box.focus({ preventScroll: true });
+    }
+
     function jumpToCard(card) {
         const h = $('h3', card) || card;
         if (!h.hasAttribute('tabindex')) h.tabIndex = -1;
         h.focus({ preventScroll: true });
         const top = card.getBoundingClientRect().top + window.pageYOffset - headerBottom() - 16;
-        window.scrollTo({ top: Math.max(0, top), behavior: REDUCED.matches ? 'auto' : 'smooth' });
+        // Jak w arkuszu (scrollToRequirement): skok bez animacji i krótkie podświetlenie karty
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        const bg = card.style.backgroundColor;
+        card.style.transition = 'background-color 0.3s';
+        card.style.backgroundColor = 'var(--primary-focus)';
+        setTimeout(() => { card.style.backgroundColor = bg; setTimeout(() => { card.style.transition = ''; }, 300); }, 2000);
     }
 
     /** Bieżąca karta: ostatnia, której początek jest nad linią odniesienia (fokus ma pierwszeństwo). Bez ogłaszania. */

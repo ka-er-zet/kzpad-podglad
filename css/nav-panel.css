@@ -502,3 +502,10 @@ body.np-browse-mode [data-rail-group="sheet"] { display: none !important; }
 .np-panel .np-browse-static .np-browse-heading { margin-bottom: 0.55rem; padding-bottom: 0.6rem; }
 .np-browse-list .np-browse-link { padding-left: 1.1rem; }
 .np-panel .np-browse-static .np-browse-back { margin-bottom: 0.7rem; }
+.np-panel .np-browse-find { margin: 0.35rem 0 0; padding: 0; }
+.np-panel .np-browse-static .np-browse-back { margin-top: 0; }
+.np-panel .np-browse-find { margin: 0.5rem 0.5rem 0.6rem; padding: 0 0 0.5rem; border-bottom: 1px solid var(--np-line); }
+.np-panel .np-browse-find { margin: 0.5rem 0 0.6rem; }
+.np-panel .np-browse-find .np-item { padding-left: 0; }
+.np-panel .np-browse-find { margin: 0.5rem 0.5rem 0.6rem; }
+.np-panel .np-browse-find .np-item { margin: 0; padding-left: 0.6rem; padding-right: 0.6rem; }
