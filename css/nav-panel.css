@@ -159,7 +159,7 @@ body:not(.np-wide).np-open { overflow: hidden; }
 .np-flag { color: #b3261e; font-size: var(--np-fs-sm); }
 [data-theme="dark"] .np-flag { color: #ff8a80; }
 
-.requirement-row.np-filtered-out, .category-header.np-filtered-out { display: none !important; }
+.requirement-row.np-filtered-out, .category-header.np-filtered-out, .category-description.np-filtered-out { display: none !important; }
 
 @media (forced-colors: active) {
     .np-req-link[aria-current="location"], .np-sec-link[aria-current="location"] { outline: 2px solid Highlight; }

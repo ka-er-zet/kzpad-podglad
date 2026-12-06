@@ -590,3 +590,22 @@ test('link z podsumowania do wymagania ukrytego filtrem wyłącza filtr i przech
     assert.equal(await p.evaluate((id) => document.activeElement.id === id, id), true);
     await ctx.close();
 });
+
+test('filtr: opis kategorii z przełącznikiem artykułu 19 chowa się razem z nagłówkiem', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1400, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(baseUrl(server));
+    await generateSheet(p);
+    await p.evaluate(() => {
+        const r = document.querySelector('.requirement-row');
+        [...r.querySelectorAll('input[name^="status-"]')].find(x => x.value === 'compliant').click();
+    });
+    await p.selectOption('#np-filter', 'compliant');
+    const visibleSwitch = await p.evaluate(() => [...document.querySelectorAll('input[role="switch"]')].some(i => i.offsetParent !== null));
+    assert.equal(visibleSwitch, false, 'przełącznik artykułu 19 nie powinien być widoczny przy aktywnym filtrze bez wyników w tej kategorii');
+    const visibleDescs = await p.evaluate(() => [...document.querySelectorAll('.category-description')].filter(d => d.offsetParent !== null).length);
+    assert.equal(visibleDescs <= 1, true);
+    await p.selectOption('#np-filter', 'all');
+    assert.equal(await p.evaluate(() => [...document.querySelectorAll('input[role="switch"]')].some(i => i.offsetParent !== null)), true);
+    await ctx.close();
+});

@@ -1012,6 +1012,9 @@
             });
             const hide = secShown === 0 && filter !== 'all';
             if (sec.el) sec.el.classList.toggle('np-filtered-out', hide);
+            // Opis kategorii (z przełącznikiem artykułu 19) stoi zaraz pod nagłówkiem i chowa się razem z nim
+            const desc = sec.el && sec.el.nextElementSibling;
+            if (desc && desc.classList.contains('category-description')) desc.classList.toggle('np-filtered-out', hide);
             const secLi = panel.querySelector(`li.np-sec[data-sec="${CSS.escape(sec.id)}"]`);
             if (secLi) secLi.hidden = hide;
         });
