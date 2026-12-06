@@ -59,3 +59,36 @@ test('objaśnienia w arkuszu: domyślnie zwinięte, nagłówek z przyciskiem, ro
     assert.deepEqual(errors, []);
     await ctx.close();
 });
+
+test('przeglądarka wymagań: wszystkie sekcje kart rozwijalne i zwinięte; wg ustawy są powiązane klauzule normy; kryteria jak reszta', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
+    await p.goto(url + '#wymagania');
+    await p.waitForSelector('.browser-category-card');
+    const closed = () => p.evaluate(() => {
+        const bs = [...document.querySelectorAll('#browser-requirements-list .browser-card .interpretation-toggle')];
+        return { n: bs.length, ok: bs.every((b) => b.getAttribute('aria-expanded') === 'false' && b.parentElement.tagName === 'H4' && document.getElementById(b.getAttribute('aria-controls')).getAttribute('hidden') === 'until-found'),
+            plain: document.querySelectorAll('#browser-requirements-list .browser-card h4.u-interpretation-header:not(:has(button)), #browser-requirements-list .browser-criteria').length };
+    });
+    // wg ustawy: Art. 9 (terminale)
+    await p.click('.browser-category-card >> nth=2');
+    await p.waitForSelector('#browser-requirements-list .browser-card');
+    let s = await closed();
+    assert.ok(s.n > 0 && s.ok, 'ustawa: sekcje zwinięte, przycisk w nagłówku');
+    assert.equal(s.plain, 0, 'brak sekcji poza komponentem rozwijalnym');
+    const norm = p.locator('#browser-requirements-list .interpretation-toggle', { hasText: 'Powiązane klauzule EN 301 549' }).first();
+    assert.ok(await norm.count() > 0, 'powiązane klauzule normy w widoku wg ustawy');
+    await norm.click();
+    assert.ok(await p.locator('#browser-requirements-list .clause-tag').first().isVisible(), 'klauzule widoczne po rozwinięciu');
+    // wg normy: kryteria sukcesu jako sekcja rozwijalna
+    await p.click('#btn-view-technical');
+    await p.click('.browser-category-card >> nth=8');
+    await p.waitForSelector('#browser-requirements-list .browser-card');
+    s = await closed();
+    assert.ok(s.n > 0 && s.ok, 'norma: sekcje zwinięte');
+    assert.equal(s.plain, 0);
+    assert.ok(await p.locator('#browser-requirements-list .interpretation-toggle', { hasText: 'Kryteria sukcesu' }).count() > 0, 'kryteria sukcesu jako sekcja');
+    assert.deepEqual(errors, []);
+    await ctx.close();
+});

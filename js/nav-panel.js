@@ -30,6 +30,7 @@
     // Od 768 px (i > 500 px wysokości) zamiast nagłówka z przyciskiem „Menu” jest listwa ikon; panel przypięty tylko na szerokim
     const RAIL = window.matchMedia('(min-width: 768px) and (min-height: 501px)');
     const LOGO_SEL = '#app-logo, .np-brand-link, .np-rail-logo';
+    const BROWSER_TAB = 'ozpad-wymagania';   // nazwa karty przeglądarki wymagań (jak w wizard.js)
     const LS_PANEL = 'oz-pad:panel-collapsed';
     const LS_GROUPS = 'oz-pad:panel-groups';
 
@@ -40,6 +41,8 @@
     let groupState = {}, openSections = new Set();
     const pending = new Set();
 
+    // Karta przeglądarki wymagań (otwarta z aplikacji): panel pokazuje spis przeglądarki zamiast akcji arkusza
+    const browseMode = () => document.body.classList.contains('np-browse-mode');
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -117,6 +120,7 @@
                 </ul>`)}
                 <div id="np-drafts-slot"></div>
                 <div id="np-sheet-slot"></div>
+                <div id="np-browse-slot"></div>
             </div>
             <ul class="np-list np-foot">
                 ${item('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
@@ -140,6 +144,14 @@
         window.addEventListener('scroll', () => schedule(setTop), { passive: true });
         backdrop.addEventListener('click', () => { if (peek) closePeek(true); else setOpen(false, true); });
         panel.addEventListener('click', onPanelClick);
+        // Przełącznik układu w panelu: strzałki przenoszą wybór jak w przełączniku na stronie
+        panel.addEventListener('keydown', (e) => {
+            const r = e.target.closest && e.target.closest('.np-browse-radio');
+            if (!r || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+            e.preventDefault();
+            const other = r.parentElement.querySelector('.np-browse-radio:not([data-bview="' + r.getAttribute('data-bview') + '"])');
+            if (other) other.click();
+        });
         // Logo (nagłówek na telefonie, panel, listwa ikon) otwiera widok startowy bez przeładowania strony:
         // otwarty arkusz zostaje w pamięci, a wraca się do niego z panelu. Kliknięcie z Ctrl/Cmd/Shift lub środkowym
         // przyciskiem działa jak zwykły link (nowa karta z aplikacją).
@@ -270,10 +282,13 @@
             <ul class="np-rail-list">
                 ${railBtn('expand', 'panel-left-open', 'Rozwiń menu (Alt+M)', ' aria-keyshortcuts="Alt+M" aria-controls="np-panel"')}
             </ul>
-            <ul class="np-rail-list">
+            <ul class="np-rail-list" data-rail-group="main">
                 ${railBtn('new', 'file-plus-2', 'Nowy arkusz oceny')}
                 ${railBtn('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
                 ${railBtn('browse', 'library-big', browseLabel())}
+            </ul>
+            <ul class="np-rail-list" data-rail-group="browse">
+                ${railBtn('btoc', 'list-tree', 'Spis przeglądarki wymagań', ' aria-controls="np-panel"')}
             </ul>
             <ul class="np-rail-list" data-rail-group="drafts">
                 ${railBtn('drafts', 'files', 'Kopie robocze', ' aria-controls="np-panel"')}
@@ -349,7 +364,7 @@
             if (!WIDE.matches) { openPeek('top', btn); return; }   // średni ekran: panel tylko nad treścią
             setOpen(true, true); const c = panel.querySelector('.np-collapse'); if (c) c.focus(); return;
         }
-        if (k === 'drafts' || k === 'sheet' || k === 'toc') { openAt(k, btn); return; }
+        if (k === 'drafts' || k === 'sheet' || k === 'toc' || k === 'btoc') { openAt(k, btn); return; }
         runAct(k);
     }
 
@@ -380,7 +395,15 @@
     /** Rozwija odpowiednią grupę panelu, ustawia przewijanie i zwraca element, który dostanie fokus. */
     function panelTarget(where) {
         let target = null;
-        if (where === 'drafts') { expandGroup('drafts'); target = panel.querySelector('[data-draft-index]'); }
+        if (browseMode() && (where === 'top' || where === 'toc')) where = 'btoc';
+        if (where === 'btoc') {
+            expandGroup('browse'); updateBrowseCurrent(true);
+            const vis = (el) => el && el.offsetParent !== null;
+            target = [...panel.querySelectorAll('#np-browse-slot [aria-current]')].find(vis) || panel.querySelector('#np-browse-slot .np-browse-link, #np-browse-slot .np-item');
+            const box = panel.querySelector('.np-scroll');
+            if (target && box) requestAnimationFrame(() => { const lr = target.getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTop += (lr.top - br.top) - br.height / 3; });
+        }
+        else if (where === 'drafts') { expandGroup('drafts'); target = panel.querySelector('[data-draft-index]'); }
         else if (where === 'sheet') { target = expandGroup('sheet'); }
         else if (where === 'top') { const box = panel.querySelector('.np-scroll'); if (box) box.scrollTop = 0; target = panel.querySelector('[aria-current="page"]') || panel.querySelector('.np-scroll .np-item'); }
         else if (where === 'toc') {
@@ -412,6 +435,37 @@
         const st = e.target.closest('.np-sec-toggle');
         if (st) { toggleDisclosure(st, 'sec'); return; }
 
+        const bl = e.target.closest('a[data-btarget]');
+        if (bl) {
+            e.preventDefault();
+            const card = document.getElementById(bl.getAttribute('data-btarget'));
+            closeIfModal();
+            if (card) jumpToCard(card);
+            return;
+        }
+        const bc = e.target.closest('a[data-bcat]');
+        if (bc) {
+            e.preventDefault();
+            const cat = $$('#browser-category-grid .browser-category-card')[+bc.getAttribute('data-bcat')];
+            closeIfModal();
+            if (cat) cat.click();   // przeglądarka sama przenosi fokus na nagłówek kategorii
+            return;
+        }
+        const bv = e.target.closest('button[data-bview]');
+        if (bv) {
+            const v = bv.getAttribute('data-bview');
+            const target = document.getElementById(v === 'legal' ? 'btn-view-legal' : 'btn-view-technical');
+            if (target && target.getAttribute('aria-checked') !== 'true') target.click();
+            return;
+        }
+        const bb = e.target.closest('button[data-bact]');
+        if (bb) {
+            const back = document.getElementById('browser-back-to-cats');
+            closeIfModal();
+            if (back) back.click();
+            focusHeading('browser');
+            return;
+        }
         const link = e.target.closest('a[data-target]');
         if (link) {
             e.preventDefault();
@@ -447,6 +501,8 @@
         if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         closeIfModal();
+        // Karta przeglądarki to osobny moduł: logo otwiera aplikację w nowej karcie, a ta karta zostaje, jak była
+        if (browseMode()) { window.open(a.getAttribute('href') || 'index.html', '_blank', 'noopener'); return; }
         showView('start', true);
     }
 
@@ -550,6 +606,13 @@
     function updateView() {
         const v = computeView();
         document.body.dataset.npView = v;
+        document.body.classList.toggle('np-browse-mode', v === 'browser' && window.name === BROWSER_TAB);
+        schedule(buildBrowse);
+        $$(LOGO_SEL).forEach(a => {
+            if (!a.hasAttribute('aria-label')) return;
+            const base = a.getAttribute('aria-label').replace(/ \(nowa karta\)$/, '');
+            a.setAttribute('aria-label', browseMode() ? base + ' (nowa karta)' : base);
+        });
         const changed = v !== lastView;
         if (changed && lastView !== null && (v === 'new' || v === 'browser')) window.scrollTo(0, 0);
         if (changed) {
@@ -938,6 +1001,7 @@
 
     /** Bieżące wymaganie: aria-current na wymaganiu (gdy sekcja rozwinięta) albo na sekcji (gdy zwinięta). Bez ogłaszania. */
     function updateCurrent(force) {
+        if (browseMode()) { updateBrowseCurrent(force); return; }
         if (!panel || !model.length) return;
         const header = $('.app-header');
         // Linia odniesienia: nieco poniżej nagłówka strony (ćwierć wysokości okna, nie więcej niż 200 px)
@@ -982,6 +1046,96 @@
         }
     }
 
+    // ---------------------------------------------------------------------------------
+    // Karta przeglądarki wymagań: spis bieżącej kategorii (albo kategorii, gdy żadna nie jest otwarta)
+    // ---------------------------------------------------------------------------------
+    let browseCur = null;
+
+    function buildBrowse() {
+        const slot = $('#np-browse-slot');
+        if (!slot) return;
+        if (!browseMode()) { slot.innerHTML = ''; browseCur = null; updateRail(); return; }
+        const list = $('#browser-requirements-list'), grid = $('#browser-category-grid');
+        const searchBox = $('#browser-search');
+        const searching = !!(searchBox && searchBox.value.trim());
+        let title, back = '', items = '', label;
+        if (list && !list.classList.contains('hidden')) {
+            const cards = $$('.browser-card', list);
+            cards.forEach((c, i) => { c.id = c.id || `np-bc-${i}`; const h = $('h3', c); if (h) h.tabIndex = -1; });
+            const cat = $('#browser-current-category');
+            title = searching ? 'Wyniki wyszukiwania' : (cat ? cat.textContent.trim() : 'Wymagania');
+            label = searching ? 'Wyniki wyszukiwania' : `Wymagania: ${title}`;
+            title += ` <span class="np-group-meta">${cards.length}</span>`;
+            if (!searching) back = `<ul class="np-list"><li><button type="button" class="np-item np-browse-back" data-bact="cats"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Wszystkie kategorie</span></button></li></ul>`;
+            // Podtytuł tylko tam, gdzie coś wyróżnia pozycję: powtarzające się w całej liście (np. ten sam opis dla Art. 7 ust. 1) tylko zaśmiecają spis
+            const titles = cards.map(c => (($('h3', c) || {}).textContent || '').trim());
+            const dup = new Set(titles.filter((t, i) => titles.indexOf(t) !== i));
+            items = cards.map((c, i) => {
+                const id = (($('.browser-card-id', c) || {}).textContent || '').trim();
+                const t = dup.has(titles[i]) ? '' : titles[i];
+                return `<li><a class="np-req-link np-browse-link" href="#${esc(c.id)}" data-btarget="${esc(c.id)}"><span class="np-req-art">${esc(id)}</span>${t ? `<span class="np-browse-title">${esc(t)}</span>` : ''}</a></li>`;
+            }).join('');
+        } else {
+            const cats = $$('.browser-category-card', grid);
+            title = 'Kategorie';
+            label = 'Kategorie wymagań';
+            items = cats.map((c, i) => `<li><a class="np-req-link np-browse-link" href="#" data-bcat="${i}"><span class="np-req-art">${esc((($('.browser-category-name', c) || {}).textContent || '').trim())}</span></a></li>`).join('');
+        }
+        // Układ wymagań (wg ustawy / wg normy): to samo, co przełącznik na stronie; stan czytamy z niego
+        const legal = !($('#btn-view-technical') && $('#btn-view-technical').getAttribute('aria-checked') === 'true');
+        const sw = `<div class="np-browse-switch" role="radiogroup" aria-label="Układ wymagań">${[['legal', 'Wg ustawy'], ['technical', 'Wg normy']].map(([v, t]) => {
+            const on = (v === 'legal') === legal;
+            return `<button type="button" role="radio" class="np-browse-radio" data-bview="${v}" aria-checked="${on}" tabindex="${on ? 0 : -1}">${t}</button>`;
+        }).join('')}</div>`;
+        // Przebudowa spisu nie może zabierać fokusu z przełącznika układu (wybór strzałkami, kilka przebudów z rzędu)
+        const ae = document.activeElement, keep = ae && slot.contains(ae) && ae.getAttribute ? ae.getAttribute('data-bview') : null;
+        // Spis bez zwijania: to cała zawartość panelu w tej karcie, więc nagłówek jest zwykłym nagłówkiem, nie przyciskiem
+        // Lista kategorii: bez nagłówka (przełącznik układu wystarcza). Wewnątrz kategorii: link powrotu, pod nim nagłówek, potem spis.
+        const heading = back || searching ? `<h2 class="np-browse-heading" id="np-browse-h"><span class="np-group-title">${title}</span></h2>` : '';
+        slot.innerHTML = sw + `<div class="np-group np-browse-static" data-group="browse"><div class="np-group-body">${back}${heading}<ol class="np-browse-list" ${heading ? 'aria-labelledby="np-browse-h"' : `aria-label="${esc(label)}"`}>${items}</ol></div></div>`;
+        browseCur = null;
+        icons();
+        updateRail();
+        updateBrowseCurrent(true);
+        if (keep) { const b = slot.querySelector(`[data-bview="${keep}"]`); if (b) b.focus(); }
+    }
+
+    /** Skok z panelu do karty wymagania w przeglądarce: fokus na jej nagłówku, karta pod nagłówkiem strony. */
+    function jumpToCard(card) {
+        const h = $('h3', card) || card;
+        if (!h.hasAttribute('tabindex')) h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+        const top = card.getBoundingClientRect().top + window.pageYOffset - headerBottom() - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: REDUCED.matches ? 'auto' : 'smooth' });
+    }
+
+    /** Bieżąca karta: ostatnia, której początek jest nad linią odniesienia (fokus ma pierwszeństwo). Bez ogłaszania. */
+    function updateBrowseCurrent(force) {
+        const slot = $('#np-browse-slot');
+        if (!slot || !browseMode()) return;
+        const list = $('#browser-requirements-list');
+        const cards = list && !list.classList.contains('hidden') ? $$('.browser-card', list) : [];
+        const offset = headerBottom() + Math.min(200, window.innerHeight * 0.25);
+        let cur = null;
+        for (const c of cards) { if (c.getBoundingClientRect().top <= offset) cur = c; else break; }
+        const ae = document.activeElement;
+        const fc = ae && ae.closest && ae.closest('.browser-card');
+        if (fc && fc.id) { const r = fc.getBoundingClientRect(); if (r.bottom > headerBottom() && r.top < window.innerHeight) cur = fc; }
+        const key = cur ? cur.id : null;
+        if (key === browseCur && !force) return;
+        browseCur = key;
+        $$('[aria-current]', slot).forEach(a => a.removeAttribute('aria-current'));
+        if (!key) return;
+        const link = slot.querySelector(`[data-btarget="${CSS.escape(key)}"]`);
+        if (!link) return;
+        link.setAttribute('aria-current', 'location');
+        const box = panel.querySelector('.np-scroll');
+        if (box && isOpen()) {
+            const lr = link.getBoundingClientRect(), br = box.getBoundingClientRect();
+            if (force || lr.top < br.top + 40 || lr.bottom > br.bottom - 40) box.scrollTop += (lr.top - br.top) - br.height / 2;
+        }
+    }
+
     function init() {
         buildShell();
         const ra = $('#resultsArea'), content = $('#resultsContent'), drafts = $('#drafts-list');
@@ -990,6 +1144,10 @@
         ['resultsArea', 'setup-section', 'browser-section'].forEach(id => {
             const el = document.getElementById(id);
             if (el) new MutationObserver(() => { forcedView = null; schedule(updateView); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+        ['browser-category-grid', 'browser-requirements-list'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) new MutationObserver(() => schedule(buildBrowse)).observe(el, { childList: true, attributes: true, attributeFilter: ['class'] });
         });
         updateView();
         window.addEventListener('popstate', onHistory);

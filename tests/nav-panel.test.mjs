@@ -511,3 +511,57 @@ test('przeglądarka wymagań otwiera się w nowej karcie, a arkusz zostaje bez z
     assert.deepEqual(p.errors, []);
     await p.context().close();
 });
+
+// Karta przeglądarki wymagań (okno o nazwie 'ozpad-wymagania'): panel pokazuje spis przeglądarki, bez akcji arkusza
+test('karta przeglądarki: panel ze spisem kategorii i wymagań, bez akcji arkusza; link do aplikacji, motyw, słownik', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { window.name = 'ozpad-wymagania'; });
+    await p.goto(url + '#wymagania');
+    await p.waitForSelector('.browser-category-card');
+    await p.waitForSelector('#np-browse-slot .np-browse-link');
+    await p.waitForFunction(() => document.activeElement && document.activeElement.id === 'browser-title');   // fokus startowy przeglądarki (ustawiany z opóźnieniem)
+    const vis = (sel) => p.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.offsetParent !== null), sel);
+    assert.equal(await vis('#np-panel [data-act="new"]'), false, 'Nowy arkusz ukryty');
+    assert.equal(await vis('#np-panel [data-act="load"]'), false, 'Wczytaj JSON ukryty');
+    assert.equal(await vis('#np-panel [data-act="app"]'), false, 'brak osobnej pozycji „Otwórz aplikację”');
+    assert.equal(await p.locator('#np-browse-slot .np-group-toggle').count(), 0, 'spis bez zwijania');
+    assert.equal(await vis('#np-panel [data-act="glossary"]'), true);
+    assert.equal(await vis('#np-panel [data-act="theme"]'), true);
+    const cats = await p.locator('.browser-category-card').count();
+    assert.equal(await p.locator('#np-browse-slot [data-bcat]').count(), cats, 'spis kategorii = karty kategorii');
+    // przełącznik układu w panelu: wg normy → kategorie C.*, strzałka wraca do ustawy
+    await p.click('#np-browse-slot [data-bview="technical"]');
+    await p.waitForFunction(() => document.querySelector('#btn-view-technical').getAttribute('aria-checked') === 'true');
+    await p.waitForSelector('#np-browse-slot [data-bview="technical"][aria-checked="true"]');
+    assert.match(await p.locator('#np-browse-slot [data-bcat]').first().textContent(), /C\./, 'kategorie normy');
+    assert.equal(await p.evaluate(() => document.activeElement.getAttribute('data-bview')), 'technical', 'fokus zostaje na przełączniku');
+    await p.keyboard.press('ArrowLeft');
+    await p.waitForSelector('#np-browse-slot [data-bview="legal"][aria-checked="true"]');
+    assert.equal(await p.locator('#np-browse-slot [data-bcat]').count(), cats, 'ustawa: te same kategorie');
+    await p.click('#np-browse-slot [data-bcat="2"]');
+    await p.waitForSelector('#browser-requirements-list:not(.hidden) .browser-card');
+    await p.waitForSelector('#np-browse-slot [data-btarget]');
+    const cards = await p.locator('.browser-card').count();
+    assert.equal(await p.locator('#np-browse-slot [data-btarget]').count(), cards, 'spis kategorii = karty wymagań');
+    await p.click('#np-browse-slot [data-btarget]:nth-of-type(1) >> nth=2');
+    assert.equal(await p.evaluate(() => document.activeElement.tagName), 'H3', 'fokus na nagłówku karty');
+    await p.click('#np-browse-slot [data-bact="cats"]');
+    await p.waitForSelector('#np-browse-slot [data-bcat]');
+    // logo otwiera aplikację w nowej karcie; karta przeglądarki zostaje bez zmian
+    const [app] = await Promise.all([ctx.waitForEvent('page'), p.click('#np-panel .np-brand-link')]);
+    await app.waitForSelector('#np-panel', { state: 'attached' });
+    assert.equal(await app.evaluate(() => document.body.classList.contains('np-browse-mode')), false, 'nowa karta: zwykła aplikacja');
+    assert.equal(await p.evaluate(() => document.body.classList.contains('np-browse-mode')), true, 'karta przeglądarki bez zmian');
+    await ctx.close();
+});
+
+test('zwykła karta: panel bez spisu przeglądarki', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(url);
+    await p.waitForSelector('#np-panel', { state: 'attached' });
+    assert.equal(await p.evaluate(() => document.body.classList.contains('np-browse-mode')), false);
+    assert.equal(await p.evaluate(() => { const e = document.querySelector('#np-panel [data-act="new"]'); return !!e && e.offsetParent !== null; }), true);
+    await ctx.close();
+});

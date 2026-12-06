@@ -412,6 +412,12 @@ function setupHero() {
 /**
  * Globalny obiekt przeglądarki wymagań
  */
+// Kategorie wg ustawy mają nazwę „Tytuł (Art. 7)”; wyświetlamy je jak w normie: najpierw numer, potem tytuł („Art. 7 Tytuł”)
+function legalCatLabel(name) {
+    const m = /^(.*?)\s*\((Art\.[^)]*)\)\s*$/.exec(name || '');
+    return m ? `${m[2]} ${m[1]}`.trim() : name;
+}
+
 const Browser = {
     initialized: false,
     view: 'legal', // 'legal' | 'technical' (widok ustawowy lub techniczny)
@@ -541,13 +547,13 @@ const Browser = {
             const card = document.createElement('a');
             card.href = '#';
             card.className = 'browser-category-card';
-            card.setAttribute('aria-label', `Przejdź do kategorii: ${cat.name}`);
+            card.setAttribute('aria-label', `Przejdź do kategorii: ${legalCatLabel(cat.name)}`);
             
             card.innerHTML = `
                 <div class="browser-category-icon" aria-hidden="true">
                     <i data-lucide="${cat.type === 'legal' ? 'scale' : 'book-open'}" aria-hidden="true"></i>
                 </div>
-                <span class="browser-category-name">${cat.name}</span>
+                <span class="browser-category-name">${legalCatLabel(cat.name)}</span>
             `;
 
             card.addEventListener('click', (e) => {
@@ -577,6 +583,8 @@ const Browser = {
             preconditions: dictEntry?.preconditions || [],
             form: dictEntry?.form || null,
             notes: dictEntry?.notes || [],
+            // klauzule normy powiązane z wymaganiem (suma po wszystkich rodzajach produktów)
+            related: [...new Set(Object.values(m.product_mappings || {}).join(';').split(';').map(c => c.trim()).filter(c => c.startsWith('C.') && dictionaryData[c]))],
 
             // info dla createRequirementCard (wyświetlany numer artykułu i tytuł z mappingu)
             overrideId: m.article || (dictEntry && dictEntry.id) || (uId || m.id),
@@ -600,7 +608,7 @@ const Browser = {
         list.innerHTML = '';
 
         // Oznaczenie tytułu strony dla konkretnej wybranej kategorii
-        const categoryLabel = (this.view === 'legal' ? '' : this.currentCategory + ' ') + (chapterNames[this.currentCategory] || this.currentCategory);
+        const categoryLabel = legalCatLabel((this.view === 'legal' ? '' : this.currentCategory + ' ') + (chapterNames[this.currentCategory] || this.currentCategory));
         this.updateTitle(`${categoryLabel} — Przeglądarka wymagań`);
 
         // Renderuj okruszki (breadcrumb)
@@ -617,7 +625,7 @@ const Browser = {
         });
 
         // Wstaw nagłówek H2 z nazwą bieżącej kategorii dla poprawnej hierarchii nagłówków
-        list.innerHTML = '<h2 id="browser-current-category" tabindex="-1" class="browser-current-category">' + (this.currentCategory + ' ' + (chapterNames[this.currentCategory] || '')).trim() + '</h2>';
+        list.innerHTML = '<h2 id="browser-current-category" tabindex="-1" class="browser-current-category">' + legalCatLabel((this.currentCategory + ' ' + (chapterNames[this.currentCategory] || '')).trim()) + '</h2>';
         // Ustaw focus na nagłówku, aby narzędzia dostępności widziały od razu aktualny kontekst
         const catHeading = document.getElementById('browser-current-category');
         if (catHeading) catHeading.focus();
@@ -773,71 +781,24 @@ const Browser = {
         if (req.evaluation) labelsHtml += `<span class="browser-label">Metoda: ${req.evaluation}</span>`;
         if (req.id && req.id.includes('9.')) labelsHtml += `<span class="browser-label">WCAG</span>`;
 
-        // Preconditions
-        let preconditionsHtml = '';
-        if (req.preconditions && req.preconditions.length > 0) {
-            preconditionsHtml = `
-                <div class="interpretation-area">
-                    <h4 class="u-interpretation-header">Warunki wstępne</h4>
-                    <section class="u-interpretation">
-                        ${renderListContent(req.preconditions)}
-                    </section>
-                </div>
-            `;
-        }
-
-        // Procedure
-        let procedureHtml = '';
-        if (req.procedure && req.procedure.length > 0) {
-            // Label "Jak to rozumieć?" dla wszystkich treści prawnych (U. oraz A.)
-            const isLegal = req.id.startsWith('U.') || req.id.startsWith('A') || (req.overrideId && req.overrideId.includes('Art'));
-            const procedureLabel = isLegal ? 'Jak to rozumieć?' : 'Procedura badania:';
-            procedureHtml = `
-                <div class="interpretation-area">
-                    <h4 class="u-interpretation-header">${procedureLabel}</h4>
-                    <section class="u-interpretation">
-                        ${renderListContent(req.procedure)}
-                    </section>
-                </div>
-            `;
-        }
-        
-        // Criteria
-        let criteriaHtml = '';
-        if (req.form && req.form.inputs) {
-            criteriaHtml = `
-                <div class="browser-criteria" style="margin-top: 1rem; padding: 0.75rem; background: rgba(0,0,0,0.03); border: 1px solid var(--muted-border-color); border-radius: 4px;">
-                    <strong style="display: block; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--primary);">Kryteria sukcesu:</strong>
-                    ${req.form.inputs.map(i => `<p style="margin-bottom: 0.25rem; font-size: 0.85rem;"><strong>${i.value.toUpperCase()}:</strong> ${clean(i.label)}</p>`).join('')}
-                </div>
-            `;
-        }
-
-        // Checklist (lista kontrolna)
-        let checklistHtml = '';
-        if (req.checklist && req.checklist.length > 0) {
-            checklistHtml = `
-                <div class="interpretation-area">
-                    <h4 class="u-interpretation-header">Jak sprawdzić?</h4>
-                    <div class="detailed-checklist-container">
-                        ${renderListContent(req.checklist)}
-                    </div>
-                </div>
-            `;
-        }
-
-        // Notes
-        let notesHtml = '';
-        if (req.notes && req.notes.length > 0) {
-            notesHtml = `
-                <div class="interpretation-area">
-                    <h4 class="u-interpretation-header">Uwagi</h4>
-                    <section class="u-interpretation">
-                        ${renderListContent(req.notes)}
-                    </section>
-                </div>
-            `;
-        }
+        // Sekcje karty: ten sam komponent co w arkuszu i oknach modalnych, domyślnie zwinięte
+        const cardKey = 'c' + (this._cardSeq = (this._cardSeq || 0) + 1);
+        // Nazwy regionów muszą być unikalne w całej stronie: dopisek „dla <wymaganie>” (tylko dla czytników ekranu), jak w arkuszu
+        const srFor = `dla ${String(displayId || req.id).replace(/<[^>]*>/g, '').trim()}`;
+        const section = (kind, label, bodyHtml, extraCls = '') => disclosureSection({ kind: 'bc-' + kind, key: cardKey, label, sr: srFor, bodyHtml, cls: extraCls });
+        const isLegal = req.id.startsWith('U.') || req.id.startsWith('A') || (req.overrideId && req.overrideId.includes('Art'));
+        const has = (a) => a && a.length > 0;
+        const criteriaBody = req.form && req.form.inputs
+            ? req.form.inputs.map(i => `<p><strong>${i.value.toUpperCase()}:</strong> ${clean(i.label)}</p>`).join('')
+            : '';
+        const sectionsHtml = [
+            has(req.preconditions) ? section('pre', 'Warunki wstępne', renderListContent(req.preconditions)) : '',
+            has(req.procedure) ? section('proc', isLegal ? 'Jak to rozumieć?' : 'Procedura badania', renderListContent(req.procedure)) : '',
+            has(req.related) ? section('norm', 'Powiązane klauzule EN 301 549', renderRelatedClauses(req.related)) : '',
+            criteriaBody ? section('crit', 'Kryteria sukcesu', criteriaBody) : '',
+            has(req.checklist) ? section('check', 'Jak sprawdzić?', `<div class="detailed-checklist-container">${renderListContent(req.checklist)}</div>`) : '',
+            has(req.notes) ? section('notes', 'Uwagi', renderListContent(req.notes)) : ''
+        ].join('');
 
         // Clean title
         let cleanTitle = req.overrideTitle || (req.title || '').replace(req.id, '').trim();
@@ -870,11 +831,7 @@ const Browser = {
                 </div>
             </div>
             <div class="browser-card-body">
-                ${preconditionsHtml}
-                ${procedureHtml}
-                ${criteriaHtml}
-                ${checklistHtml}
-                ${notesHtml}
+                ${sectionsHtml}
             </div>
         `;
 
@@ -2985,6 +2942,39 @@ function disclosureSection({ kind, key, label, sr = '', bodyHtml, level = 4, cls
                 </div>`;
 }
 
+/**
+ * Powiązane klauzule normy EN 301 549 jako przyciski (grupy wg rozdziałów); kliknięcie otwiera okno klauzuli.
+ * Używane w arkuszu i w przeglądarce wymagań (widok wg ustawy).
+ */
+function renderRelatedClauses(cClauses) {
+    const grouped = {};
+    cClauses.forEach(c => {
+        const prefixMatch = c.match(/^(C\.\d+)/);
+        const prefix = prefixMatch ? prefixMatch[0] : 'Inne';
+        if (!grouped[prefix]) grouped[prefix] = [];
+        grouped[prefix].push(c);
+    });
+    return Object.keys(grouped).sort((a, b) => {
+        const numA = parseInt((a.match(/\d+/) || ['0'])[0]);
+        const numB = parseInt((b.match(/\d+/) || ['0'])[0]);
+        return numA - numB;
+    }).map(prefix => `
+        <section class="clause-group">
+            <h5 class="clause-group-title">${chapterNames[prefix] || prefix}</h5>
+            ${grouped[prefix].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(c => {
+        const clauseData = (dictionaryData && dictionaryData[c]) ? dictionaryData[c] : null;
+        const clauseTitle = clauseData && clauseData.title ? clauseData.title.replace(/&nbsp;|\u00A0/g, ' ') : '';
+        const cleanTitle = stripNumbering(clauseTitle);
+        const ariaLabelSafe = `${c}${cleanTitle ? ' ' + cleanTitle : ''} - otwórz szczegóły klauzuli`.replace(/"/g, '&quot;');
+        return `<button class="clause-tag" data-clause-id="${c}" onclick="showClause('${c}', this)" aria-label="${ariaLabelSafe}">
+            <span class="clause-tag-id">${c}</span>
+            <span class="clause-tag-title">${cleanTitle}</span>
+        </button>`;
+    }).join(' ')}
+        </section>
+    `).join('');
+}
+
 function collapsibleInterpretation(kind, safeArticleId, label, article, bodyHtml) {
     return disclosureSection({ kind, key: safeArticleId, label, sr: `dla ${expandLegal(article)}`, bodyHtml });
 }
@@ -3448,33 +3438,7 @@ document.getElementById('auditForm').onsubmit = (e) => {
                 return renderBlocksFromDictionary(data.preconditions);
             }).join('').trim();
 
-            const grouped = {};
-            cClauses.forEach(c => {
-                const prefixMatch = c.match(/^(C\.\d+)/);
-                const prefix = prefixMatch ? prefixMatch[0] : 'Inne';
-                if (!grouped[prefix]) grouped[prefix] = [];
-                grouped[prefix].push(c);
-            });
-
-            const cHtml = Object.keys(grouped).sort((a, b) => {
-                const numA = parseInt(a.match(/\d+/)[0]);
-                const numB = parseInt(b.match(/\d+/)[0]);
-                return numA - numB;
-            }).map(prefix => `
-                <section class="clause-group">
-                    <h5 class="clause-group-title">${chapterNames[prefix] || prefix}</h5>
-                    ${grouped[prefix].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(c => {
-                const clauseData = (dictionaryData && dictionaryData[c]) ? dictionaryData[c] : null;
-                const clauseTitle = clauseData && clauseData.title ? clauseData.title.replace(/&nbsp;|\u00A0/g, ' ') : '';
-                const cleanTitle = stripNumbering(clauseTitle);
-                const ariaLabelSafe = `${c}${cleanTitle ? ' ' + cleanTitle : ''} - otwórz szczegóły klauzuli`.replace(/"/g, '&quot;');
-                return `<button class="clause-tag" data-clause-id="${c}" onclick="showClause('${c}', this)" aria-label="${ariaLabelSafe}">
-                    <span class="clause-tag-id">${c}</span>
-                    <span class="clause-tag-title">${cleanTitle}</span>
-                </button>`;
-            }).join(' ')}
-                </section>
-            `).join('');
+            const cHtml = renderRelatedClauses(cClauses);
 
             article.innerHTML = `
                 <h4 class="requirement-id">

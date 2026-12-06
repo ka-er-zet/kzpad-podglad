@@ -463,3 +463,42 @@ body.np-railmode.np-peek { overflow: hidden; }
     .np-rail-btn[aria-current] { outline: 2px solid Highlight; }
     .np-ring-fg { stroke: Highlight; }
 }
+
+/* ---------- Karta przeglądarki wymagań: spis kategorii / wymagań zamiast akcji arkusza ---------- */
+body:not(.np-browse-mode) #np-browse-slot,
+body:not(.np-browse-mode) [data-rail-group="browse"] { display: none !important; }
+body.np-browse-mode [data-group="main"],
+body.np-browse-mode #np-drafts-slot,
+body.np-browse-mode #np-sheet-slot,
+body.np-browse-mode [data-rail-group="main"],
+body.np-browse-mode [data-rail-group="drafts"],
+body.np-browse-mode [data-rail-group="sheet"] { display: none !important; }
+.np-browse-list { list-style: none; margin: 0; padding: 0; }
+.np-browse-list li { margin: 0; padding: 0; }
+.np-browse-link { flex-direction: column; gap: 0; }
+.np-browse-title { color: var(--np-muted); font-size: var(--np-fs-sm); overflow-wrap: anywhere; }
+.np-panel .np-req-link[aria-current] .np-browse-title { color: inherit; }
+.np-browse-back { margin-bottom: 0.4rem; }
+.np-browse-title { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.np-browse-switch { display: flex; gap: 0.25rem; margin: 0.75rem 0.5rem 0.25rem; padding: 0.25rem; border: 1px solid var(--np-line); border-radius: 8px; }
+.np-browse-radio { flex: 1; margin: 0; padding: 0.3rem 0.5rem; border: 0; border-radius: 6px; background: transparent; color: var(--np-fg); font-size: var(--np-fs); cursor: pointer; }
+.np-browse-radio:hover { background: color-mix(in srgb, var(--primary) 9%, transparent); }
+.np-browse-radio[aria-checked="true"] { background: var(--primary); color: var(--primary-inverse); font-weight: 600; }
+@media (forced-colors: active) { .np-browse-radio[aria-checked="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.np-browse-heading { margin: 0; padding: 0.9rem 0.5rem 0.35rem 0.5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: var(--np-fs); font-weight: 600; color: var(--np-fg); line-height: 1.3; }
+.np-browse-heading .np-group-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.np-browse-heading .np-group-meta { flex: none; font-weight: 400; color: var(--np-muted); }
+/* Spis w karcie przeglądarki: jedna lewa krawędź dla linku powrotu, nagłówka i pozycji, bez wcięć */
+.np-browse-static .np-group-body { margin: 0; padding: 0; border: 0; }
+.np-browse-static .np-list { margin: 0; padding: 0; }
+.np-browse-static .np-browse-back { padding: 0.4rem 0.5rem; margin: 0.35rem 0 0; }
+.np-browse-heading { padding: 0.7rem 0.5rem 0.4rem; border-bottom: 1px solid var(--np-line); margin-bottom: 0.15rem; }
+.np-browse-list .np-browse-link { padding: 0.45rem 0.5rem; gap: 0.1rem; }
+.np-browse-list li + li { border-top: 1px solid color-mix(in srgb, var(--np-line) 55%, transparent); }
+.np-browse-static .np-browse-back { padding-left: 0.65rem; }
+.np-browse-heading { padding-left: 0.65rem; padding-right: 0.65rem; }
+.np-panel .np-browse-static .np-browse-back { padding-left: 0; }
+.np-panel .np-browse-static .np-browse-heading { padding-left: 10px; padding-right: 10px; }
+.np-panel .np-browse-static .np-browse-heading { margin-bottom: 0.55rem; padding-bottom: 0.6rem; }
+.np-browse-list .np-browse-link { padding-left: 1.1rem; }
+.np-panel .np-browse-static .np-browse-back { margin-bottom: 0.7rem; }
