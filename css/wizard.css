@@ -3125,3 +3125,29 @@ dialog .modal-body {
 #app-confirm-dialog article > p { padding: 1.5rem 0 1rem; }
 #app-confirm-dialog article > footer { margin-top: 0; margin-bottom: 0; padding-top: 1rem; padding-bottom: 1rem; }
 #app-confirm-dialog article > footer button { margin-bottom: 0; }
+
+/* Wąski ekran: przełącznik układu mieści się w szerokości strony (przyciski się zawijają, nie wychodzą poza ekran) */
+@media (max-width: 600px) {
+    .view-switcher { width: 100%; max-width: 100%; box-sizing: border-box; }
+    .view-switcher button { flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; line-height: 1.25; }
+}
+
+/* Wąski ekran: plakietka oceny testu przechodzi pod tytuł, zamiast ściskać go do kilku liter w wierszu */
+@media (max-width: 480px) {
+    .checklist-test-summary { display: grid; grid-template-columns: auto 1fr; align-items: start; column-gap: 0.6rem; row-gap: 0.4rem; padding-left: 0.9rem; padding-right: 0.9rem; }
+    .checklist-test-summary::before { margin-top: 0.4em; }
+    .checklist-test-item .checklist-test-summary::after { grid-column: 2; justify-self: start; margin-left: 0 !important; }
+}
+
+/* Wąski ekran: nagłówek podsumowania — tytuł nad przyciskiem, przycisk na całą szerokość (tytuł nie łamie się po literach) */
+@media (max-width: 600px) {
+    .summary-header { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+    .summary-header h2 { overflow-wrap: break-word; }
+    .summary-header button { width: 100% !important; display: block; white-space: normal; }
+}
+
+/* Wąski ekran: karta podsumowania bez zbędnych marginesów, tekst dostaje całą szerokość */
+@media (max-width: 600px) {
+    .summary-box { padding: 0 !important; }
+    article.summary-result-card { padding: 1rem; border-left-width: 6px; }
+}
