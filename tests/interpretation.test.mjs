@@ -1,4 +1,4 @@
-// „Warunki wstępne” i „Jak to rozumieć?” w arkuszu są domyślnie zwinięte (uwaga PFRON 11):
+// „Warunki wstępne”, „Jak to rozumieć?” i „Powiązane klauzule EN 301 549” w arkuszu są domyślnie zwinięte (uwaga PFRON 11):
 // nagłówek z przyciskiem aria-expanded, treść z hidden="until-found" (Ctrl+F ją znajduje).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +26,13 @@ test('objaśnienia w arkuszu: domyślnie zwinięte, nagłówek z przyciskiem, ro
     assert.ok(state.every((s) => s.exp === 'false' && s.hidden === 'until-found' && s.inHeading === 'H4'), 'wszystkie zwinięte, przycisk w nagłówku');
     assert.ok(state.every((s) => s.h < 2), 'zwinięta treść nie zajmuje miejsca');
     const labels = await p.evaluate(() => [...new Set([...document.querySelectorAll('#resultsArea .interpretation-toggle')].map((b) => b.childNodes[0].textContent.trim()))]);
-    assert.deepEqual(labels.sort(), ['Jak to rozumieć?', 'Warunki wstępne'].filter((l) => labels.includes(l)).sort());
+    assert.deepEqual(labels.sort(), ['Jak to rozumieć?', 'Powiązane klauzule EN 301 549', 'Warunki wstępne'], 'trzy rodzaje sekcji');
+    // kolejność w karcie: objaśnienia i klauzule normy przed „Jak sprawdzić?”
+    const order = await p.evaluate(() => [...document.querySelector('#resultsArea .requirement-row').querySelectorAll('.u-interpretation-header')].map((h) => h.id.split('-header-')[0]));
+    assert.deepEqual(order.filter((k) => k !== 'preconditions'), ['procedure', 'norm', 'how-to-test'].filter((k) => order.includes(k)));
+    // nazwy dostępne nagłówków unikalne w całym arkuszu (dopisek „dla artykuł …” dla czytników ekranu)
+    const names = await p.evaluate(() => [...document.querySelectorAll('#resultsArea .u-interpretation-header')].map((h) => h.textContent.replace(/\s+/g, ' ').trim()));
+    assert.equal(new Set(names).size, names.length, 'nagłówki sekcji unikalne dla czytników ekranu');
 
     const first = toggles.first();
     const bodyId = await first.getAttribute('aria-controls');

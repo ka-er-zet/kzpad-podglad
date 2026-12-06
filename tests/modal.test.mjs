@@ -50,8 +50,13 @@ test('klauzula: to samo zachowanie co słownik', async () => {
     const { ctx, page: p } = await newPage();
     await p.goto(url);
     await generateSheet(p);
-    await p.evaluate(() => { let d = document.querySelector('.clause-tag').closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); } });
-    const tag = p.locator('.clause-tag').first();
+    // klauzule są w zwiniętej sekcji „Powiązane klauzule EN 301 549” — rozwijamy ją jej przyciskiem
+    await p.evaluate(() => {
+        const t = document.querySelector('#resultsArea .clause-tag');
+        const body = t.closest('.u-interpretation');
+        document.querySelector(`.interpretation-toggle[aria-controls="${body.id}"]`).click();
+    });
+    const tag = p.locator('#resultsArea .clause-tag').first();
     const id = await tag.getAttribute('data-clause-id');
     await tag.click();
     await p.waitForSelector('#clauseModal[open]');

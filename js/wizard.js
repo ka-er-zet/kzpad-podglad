@@ -2970,18 +2970,23 @@ function renderTestCard(clauseId, testObj, testIndex) {
 /**
  * Sekcja objaśnień w arkuszu („Warunki wstępne”, „Jak to rozumieć?”) domyślnie zwinięta (uwaga PFRON 11).
  * Nagłówek zostaje nagłówkiem (nawigacja nagłówkami w czytniku ekranu), a w nim przycisk z aria-expanded.
+ * To samo disclosureSection() renderuje sekcje w oknach modalnych (klauzula, słownik) – jeden komponent w całej aplikacji.
  * Treść ma hidden="until-found": wyszukiwanie w przeglądarce (Ctrl+F) ją znajduje i rozwija sekcję.
  */
-function collapsibleInterpretation(kind, safeArticleId, label, article, bodyHtml) {
-    const hid = `${kind}-header-${safeArticleId}`;
-    const bid = `${kind}-body-${safeArticleId}`;
+function disclosureSection({ kind, key, label, sr = '', bodyHtml, level = 4, cls = '', region = true }) {
+    const hid = `${kind}-header-${key}`;
+    const bid = `${kind}-body-${key}`;
     return `
-                <div class="interpretation-area interpretation-collapsible" role="region" aria-labelledby="${hid}">
-                    <h4 class="u-interpretation-header" id="${hid}">
-                        <button type="button" class="interpretation-toggle" aria-expanded="false" aria-controls="${bid}">${label}<span class="sr-only"> dla ${expandLegal(article)}</span></button>
-                    </h4>
+                <div class="interpretation-area interpretation-collapsible ${cls}"${region ? ` role="region" aria-labelledby="${hid}"` : ''}>
+                    <h${level} class="u-interpretation-header" id="${hid}">
+                        <button type="button" class="interpretation-toggle" aria-expanded="false" aria-controls="${bid}">${label}${sr ? `<span class="sr-only"> ${sr}</span>` : ''}</button>
+                    </h${level}>
                     <section class="u-interpretation" id="${bid}" hidden="until-found">${bodyHtml}</section>
                 </div>`;
+}
+
+function collapsibleInterpretation(kind, safeArticleId, label, article, bodyHtml) {
+    return disclosureSection({ kind, key: safeArticleId, label, sr: `dla ${expandLegal(article)}`, bodyHtml });
 }
 
 /** Rozwija / zwija sekcję objaśnień; rozwija ją też trafienie wyszukiwania przeglądarki (zdarzenie beforematch). */
@@ -3483,6 +3488,8 @@ document.getElementById('auditForm').onsubmit = (e) => {
                 
                 ${procedureHtml ? collapsibleInterpretation('procedure', safeArticleId, 'Jak to rozumieć?', item.article, procedureHtml) : ''}
 
+                ${cHtml ? collapsibleInterpretation('norm', safeArticleId, 'Powiązane klauzule EN 301 549', item.article, cHtml) : ''}
+
                 ${checklistHtml ? `
                 <div class="interpretation-area" role="region" aria-labelledby="how-to-test-header-${safeArticleId}">
                     <h4 class="u-interpretation-header" id="how-to-test-header-${safeArticleId}">
@@ -3492,20 +3499,7 @@ document.getElementById('auditForm').onsubmit = (e) => {
                     <section class="u-interpretation">${checklistHtml}</section>
                 </div>` : ''}
 
-                ${cHtml ? `
-                <section class="technical-area">
-                    <details class="technical-details">
-                        <summary class="technical-summary">
-                            <h4 class="technical-title">
-                                Szczegółowe testy techniczne (EN 301 549) dla ${expandLegal(item.article)}
-                            </h4>
-                        </summary>
-                        <section class="technical-section">
-                            ${cHtml}
-                        </section>
-                    </details>
-                </section>` : ''}
-                
+
                 <section class="assessment-section">
                     <fieldset aria-describedby="test-summary-${safeArticleId}">
                         <legend class="assessment-legend"><span>Ocena spełnienia wymagania dla ${item.article}</span><span class="requirement-status-badge" data-status="none" aria-hidden="true">Brak oceny</span></legend>
@@ -3646,16 +3640,11 @@ window.showGlossary = (triggerEl = null) => {
     }
 
     const terms = Object.keys(glossaryData).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    const glossaryHtml = terms.map(term => {
+    const glossaryHtml = terms.map((term, gi) => {
         let def = glossaryData[term];
         if (W.fixOrphans) def = W.fixOrphans(def);
         if (W.parseMarkdown) def = W.parseMarkdown(def);
-        return `
-            <details class="glossary-item">
-                <summary>${term}</summary>
-                <div class="glossary-item-content">${def}</div>
-            </details>
-        `;
+        return disclosureSection({ kind: 'gloss', key: gi, label: term, bodyHtml: def, level: 3, cls: 'glossary-item in-modal', region: false });
     }).join('');
 
     // Renderuj dużą listę słownika po otwarciu modalu i przekazaniu focusu.
@@ -3671,12 +3660,12 @@ window.showGlossary = (triggerEl = null) => {
             const q = searchInput.value.toLowerCase().trim();
             const items = listContainer.querySelectorAll('.glossary-item');
             items.forEach(item => {
-                const termText = item.querySelector('summary')?.textContent?.toLowerCase() || '';
-                const defText = item.querySelector('.glossary-item-content')?.textContent?.toLowerCase() || '';
+                const termText = item.querySelector('.interpretation-toggle')?.textContent?.toLowerCase() || '';
+                const defText = item.querySelector('.u-interpretation')?.textContent?.toLowerCase() || '';
                 const index = `${termText} ${defText}`;
                 const visible = index.includes(q);
                 item.style.display = visible ? 'block' : 'none';
-                if (!visible) item.removeAttribute('open');
+                if (!visible) { const tg = item.querySelector('.interpretation-toggle'); if (tg) setInterpretationOpen(tg, false); }
             });
         });
 
@@ -3684,7 +3673,7 @@ window.showGlossary = (triggerEl = null) => {
         searchInput.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowDown' && listContainer) {
                 e.preventDefault();
-                const firstVisibleSummary = listContainer.querySelector('.glossary-item:not([style*="display: none"]) summary');
+                const firstVisibleSummary = listContainer.querySelector('.glossary-item:not([style*="display: none"]) .interpretation-toggle');
                 if (firstVisibleSummary) firstVisibleSummary.focus();
             }
         });
@@ -3731,15 +3720,11 @@ window.showClause = (id, triggerEl = null) => {
             }).join('');
         };
 
-        const renderClauseSection = (sectionTitle, content, extraClass = '') => {
-            const className = ['clause-section', extraClass].filter(Boolean).join(' ');
-            return `
-                <details class="${className}" aria-busy="true">
-                    <summary class="browser-card-section-title" tabindex="0">${sectionTitle}</summary>
-                    <div class="section-content">${content}</div>
-                </details>
-            `;
-        };
+        let clauseSectionNo = 0;
+        const renderClauseSection = (sectionTitle, content, extraClass = '') => disclosureSection({
+            kind: 'clause', key: ++clauseSectionNo, label: sectionTitle, bodyHtml: content, level: 3,
+            cls: ['clause-section', 'in-modal', extraClass].filter(Boolean).join(' '), region: false
+        });
 
         const cleanTitle = stripNumbering(data.title.replace(/&nbsp;/g, ' '));
         const visualTitle = (W.fixOrphans || (s=>s))(cleanTitle);
@@ -3781,13 +3766,12 @@ window.showClause = (id, triggerEl = null) => {
 
             body.innerHTML = contentHtml;
             body.removeAttribute('aria-busy');
-            body.querySelectorAll('.clause-section').forEach(s => s.setAttribute('aria-busy', 'false'));
             if (typeof lucide !== 'undefined' && lucide.createIcons) {
                 lucide.createIcons({ root: body });
             }
             indicateNewTabLinks(body);
 
-            const firstSummary = body.querySelector('summary');
+            const firstSummary = body.querySelector('.interpretation-toggle');
             if (firstSummary) {
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {

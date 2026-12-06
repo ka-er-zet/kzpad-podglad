@@ -1139,42 +1139,6 @@ dialog header #closeModal:focus {
     }
 }
 
-#clauseModal .clause-section {
-    margin: 0 1.5rem 1rem 1.5rem;
-    padding: 0 0 0.85rem 0;
-    border-bottom: 1px solid var(--card-border-color);
-}
-
-#clauseModal .clause-section:last-child {
-    margin-bottom: 0;
-    border-bottom: none;
-}
-
-#clauseModal .clause-section > summary {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--color);
-}
-
-#clauseModal .clause-section > summary:focus-visible,
-#clauseModal .clause-section > summary:focus {
-    outline: 2px solid var(--focus-color);
-    outline-offset: 2px;
-    border-radius: 0.25rem;
-}
-
-#clauseModal .clause-section[open] > summary:not([role]):not(:focus),
-#clauseModal .clause-section[open] > summary:not([role]):not(:focus-visible) {
-    color: var(--color) !important;
-}
-
-#clauseModal .clause-section .section-content {
-    margin-top: 0.7rem;
-}
-
 /* Dostosowania nagłówków w treści modalu: h4 nie wygląda jak link, mniejsze odstępy */
 dialog .modal-body h4 {
     margin-top: 0.25rem;
@@ -1217,77 +1181,12 @@ dialog .modal-body .glossary-intro {
     display: block;
 }
 
-.glossary-item {
-    margin-bottom: 1.2rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--card-border-color);
-    color: inherit;
-}
-
-.glossary-item:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.glossary-item h3 {
-    margin: 0 0 0.1rem 0;
-    padding: 0;
-    line-height: 1.2;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--color);
-}
-
-.glossary-item p {
-    margin: 0;
-    line-height: 1.5;
-    color: var(--color);
-}
-
-.glossary-item > summary {
-    margin: 0;
-    line-height: 1.2;
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: inherit;
-    cursor: pointer;
-    list-style-position: outside;
-}
-
-.glossary-item[open] > summary {
-    color: inherit;
-    font-weight: 600;
-    margin-bottom: 0.15rem;
-}
-
-.glossary-item[open] > summary:not([role]):not(:focus),
-.glossary-item[open] > summary:not([role]):not(:focus-visible) {
-    color: inherit !important;
-}
-
-.glossary-item > summary::marker {
-    color: currentColor;
-}
-
-.glossary-item > summary:focus-visible {
-    outline: 2px solid var(--focus-color);
-    outline-offset: 2px;
-    border-radius: 0.25rem;
-}
-
-.glossary-item-content {
-    margin-top: 0.7rem;
-    line-height: 1.5;
-    color: inherit;
-}
-
 #glossaryTitle.glossary-modal-title {
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
     margin: 0;
-    padding: 0 1.5rem 0.75rem 1.5rem;
+    padding: 0;
 }
 
 /* Zwiększ nieco odstęp po sekcjach dla spójności */
@@ -2876,10 +2775,11 @@ dialog, dialog[open], dialog::backdrop {
 /* Dostosowania UI modalu */
 dialog article header {
     margin-bottom: 0 !important;
+    padding-bottom: 1.1rem;   /* pod tytułem ok. 22 px: mniej niż wcześniej (45 px), bliżej linii */
 }
 
 dialog .modal-body {
-    padding-top: 1rem;
+    padding-top: 1.5rem;      /* od linii do treści ok. 30 px (było 20 px) */
 }
 
 /* ==========================================================================
@@ -3283,4 +3183,28 @@ dialog .modal-body {
 /* Pico ukrywa [hidden] przez display:none !important — to blokuje hidden="until-found" (Ctrl+F nie znajdzie treści).
    Treść zwiniętej sekcji ukrywa content-visibility, jak w natywnym until-found. */
 .interpretation-collapsible > .u-interpretation[hidden="until-found"] { display: block !important; content-visibility: hidden; }
-.interpretation-collapsible:not(:has(.interpretation-toggle[aria-expanded="true"])) { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+/* Górny odstęp stały, żeby nagłówek nie „skakał” w dół przy rozwinięciu; dół rośnie dopiero po rozwinięciu. */
+.interpretation-collapsible { padding-top: 0.5rem; }
+.interpretation-collapsible:not(:has(.interpretation-toggle[aria-expanded="true"])) { padding-bottom: 0.5rem; }
+
+/* Sekcje rozwijalne w oknach modalnych (klauzula, słownik): ten sam komponent i wygląd co w arkuszu (disclosureSection),
+   zmienia się tylko odstęp między pozycjami. */
+.interpretation-collapsible.in-modal { margin: 0 0 0.75rem 0; }
+.glossary-item .interpretation-toggle { text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 600; }
+/* Wspólny układ okien klauzuli i słownika: ta sama szerokość, białe tło, zwarte odstępy nagłówka, treści i stopki */
+@media (min-width: 641px) {
+    #clauseModal article, #glossaryModal article { width: 90vw; max-width: 900px; }
+}
+#clauseModal article, #glossaryModal article {
+    background-color: var(--card-background-color);
+    padding-top: 0; padding-bottom: 0;
+}
+#clauseModal article > header, #glossaryModal article > header {
+    margin-top: 0; margin-bottom: 0; padding-top: 1.1rem; padding-bottom: 1.1rem;
+}
+#clauseModal article > footer, #glossaryModal article > footer {
+    margin-top: 0; margin-bottom: 0; padding-top: 1rem; padding-bottom: 1rem;
+}
+#clauseModal article > footer button, #glossaryModal article > footer button { margin-bottom: 0; }
+#clauseModal .modal-body, #glossaryModal .modal-body { padding-bottom: 1rem; }
+#clauseModal .clause-modal-visual-title { padding: 0; margin-bottom: 0; }
