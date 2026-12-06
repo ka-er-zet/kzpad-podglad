@@ -570,3 +570,23 @@ test('zwykła karta: panel bez spisu przeglądarki', async () => {
     assert.equal(await p.evaluate(() => { const e = document.querySelector('#np-panel [data-act="new"]'); return !!e && e.offsetParent !== null; }), true);
     await ctx.close();
 });
+
+test('link z podsumowania do wymagania ukrytego filtrem wyłącza filtr i przechodzi do wymagania', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1400, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(baseUrl(server));
+    await generateSheet(p);
+    await p.waitForSelector('#np-filter', { state: 'attached' });
+    await p.evaluate(() => {
+        const r = document.querySelector('.requirement-row');
+        [...r.querySelectorAll('input[name^="status-"]')].find(x => x.value === 'compliant').click();
+    });
+    await p.selectOption('#np-filter', 'none');
+    const id = await p.evaluate(() => document.querySelector('.requirement-row').id);
+    assert.equal(await p.evaluate((id) => !!document.getElementById(id).closest('.np-filtered-out'), id), true);
+    await p.evaluate((id) => scrollToRequirement(id), id);
+    assert.equal(await p.inputValue('#np-filter'), 'all');
+    assert.equal(await p.evaluate((id) => !!document.getElementById(id).closest('.np-filtered-out'), id), false);
+    assert.equal(await p.evaluate((id) => document.activeElement.id === id, id), true);
+    await ctx.close();
+});

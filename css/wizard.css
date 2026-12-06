@@ -3151,3 +3151,18 @@ dialog .modal-body {
     .summary-box { padding: 0 !important; }
     article.summary-result-card { padding: 1rem; border-left-width: 6px; }
 }
+
+/* ===== Powód oceny „Nie dotyczy” (uwaga PFRON 10) ===== */
+.assessment-section fieldset.na-reason { margin: 0 0 1.5rem 0; padding: 0.75rem 1rem 0.25rem 1rem; border: 1px solid var(--form-element-border-color); border-radius: var(--border-radius); }
+.assessment-section fieldset.na-reason[hidden] { display: none; }
+.assessment-section fieldset.na-reason legend { padding: 0 0.35rem; margin-bottom: 0.5rem; }
+.assessment-section fieldset.na-reason label { align-items: flex-start; font-weight: 400; }
+.assessment-section fieldset.na-reason label input[type="radio"] { margin-top: 0.25em; flex-shrink: 0; }
+.na-reason-other { margin: 0 0 0.75rem 1.6rem; }
+.na-reason-other[hidden] { display: none; }
+.assessment-section fieldset.na-reason .na-reason-other label { display: block; margin-bottom: 0.25rem; }
+.na-reason-other input[type="text"] { margin: 0; width: 100%; }
+.assessment-section fieldset.na-reason .na-reason-error { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; margin: 0 0 1rem 0; border: 2px solid var(--error); border-radius: 8px; background-color: var(--error-bg); color: var(--error); }
+.na-reason-error p, .na-reason-error span { margin: 0; }
+.assessment-section fieldset.na-reason .na-reason-error[hidden] { display: none; }
+.assessment-section fieldset.na-reason[aria-invalid="true"] { border: 3px solid var(--form-element-invalid-border-color); box-shadow: 0 0 12px rgba(255, 131, 131, 0.2); }

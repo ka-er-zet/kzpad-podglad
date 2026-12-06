@@ -24,7 +24,16 @@
         { value: 'compliant', label: 'Spełnione' },
         { value: 'non-compliant', label: 'Niespełnione' },
         { value: 'not-applicable', label: 'Nie dotyczy' },
-        { value: 'justify', label: 'Wymagają uzasadnienia' }
+        // Powody „Nie dotyczy” (id jak w wizard.js); lista pokazuje tylko te, które ktoś wybrał
+        { value: 'na:not-applicable', label: 'Nie dotyczy: nie dotyczy produktu' },
+        { value: 'na:no-functionality', label: 'Nie dotyczy: brak funkcjonalności' },
+        { value: 'na:out-of-scope', label: 'Nie dotyczy: poza zakresem oceny' },
+        { value: 'na:not-verifiable', label: 'Nie dotyczy: nie dało się zweryfikować' },
+        { value: 'na:more-info-needed', label: 'Nie dotyczy: potrzebne dodatkowe informacje' },
+        { value: 'na:unavailable', label: 'Nie dotyczy: funkcjonalność niedostępna' },
+        { value: 'na:planned-later', label: 'Nie dotyczy: zaplanowane na później' },
+        { value: 'na:other', label: 'Nie dotyczy: inny powód' },
+        { value: 'errors', label: 'Z błędami (do uzupełnienia)' }
     ];
     const WIDE = window.matchMedia('(min-width: 1360px) and (min-height: 501px)');
     // Od 768 px (i > 500 px wysokości) zamiast nagłówka z przyciskiem „Menu” jest listwa ikon; panel przypięty tylko na szerokim
@@ -734,8 +743,14 @@
     function rowState(row) {
         const checked = row.querySelector('input[type="radio"][name^="status-"]:checked');
         const ta = row.querySelector('textarea[name^="comment-"]');
+        const status = checked ? checked.value : 'none';
+        const reasonEl = status === 'not-applicable' ? row.querySelector('input[name^="na-reason-"][type="radio"]:checked') : null;
+        const reasonText = row.querySelector('input[name^="na-reason-text-"]');
+        const reason = reasonEl ? reasonEl.value : '';
+        // brak powodu: nie wybrano albo „inny” bez opisu
+        const naMissing = status === 'not-applicable' && (!reason || (reason === 'other' && !(reasonText && reasonText.value.trim())));
         return {
-            status: checked ? checked.value : 'none',
+            status, reason, naMissing,
             justify: !!(ta && ta.getAttribute('aria-required') === 'true' && !ta.value.trim())
         };
     }
@@ -790,7 +805,7 @@
                                 <a class="np-req-link" href="#${esc(r.id)}" data-target="${esc(r.id)}">
                                     <span class="np-req-icon" data-status="none" aria-hidden="true">${STATUS_ICON.none}</span>
                                     <span class="np-req-art">${esc(r.article)}<span class="sr-only np-req-sr">, brak oceny</span></span>
-                                    <span class="np-flag" hidden title="Wymaga uzasadnienia"><span aria-hidden="true">!</span><span class="sr-only">, wymaga uzasadnienia</span></span>
+                                    <span class="np-flag" hidden title="Do uzupełnienia"><span aria-hidden="true">!</span><span class="sr-only np-flag-sr">, do uzupełnienia</span></span>
                                 </a>
                             </li>`).join('')}
                     </ol>
@@ -874,13 +889,14 @@
         if (!model.length) return;
         let total = 0, done = 0, toJustify = 0;
         const counts = { 'compliant': 0, 'non-compliant': 0, 'not-applicable': 0 };
-        const avail = { 'none': 0, 'compliant': 0, 'non-compliant': 0, 'not-applicable': 0, 'justify': 0 };   // ile wymagań pasuje do każdej opcji filtra
+        const avail = { 'none': 0, 'compliant': 0, 'non-compliant': 0, 'not-applicable': 0, 'errors': 0 };
+        FILTERS.forEach(f => { if (f.value.startsWith('na:')) avail[f.value] = 0; });   // ile wymagań pasuje do każdej opcji filtra
         const on = art19Enabled();
         model.forEach(sec => {
             let sTotal = 0, sDone = 0;
             sec.rows.forEach(r => {
                 const st = rowState(r.el);
-                r.status = st.status; r.justify = st.justify;
+                r.status = st.status; r.justify = st.justify; r.reason = st.reason; r.naMissing = st.naMissing;
                 const li = panel.querySelector(`li[data-row="${CSS.escape(r.id)}"]`);
                 const active = !r.inArt19 || on;
                 if (li) {
@@ -888,14 +904,19 @@
                     const ic = li.querySelector('.np-req-icon');
                     if (ic.dataset.status !== st.status) { ic.dataset.status = st.status; ic.innerHTML = STATUS_ICON[st.status]; }
                     li.querySelector('.np-req-sr').textContent = `, ${STATUS_LABEL[st.status].toLowerCase()}`;
-                    li.querySelector('.np-flag').hidden = !st.justify;
+                    const bad = st.justify || st.naMissing;
+                    const flag = li.querySelector('.np-flag');
+                    flag.hidden = !bad;
+                    flag.title = st.naMissing ? 'Brak powodu „Nie dotyczy”' : 'Wymaga uzasadnienia';
+                    flag.querySelector('.np-flag-sr').textContent = st.naMissing ? ', brak powodu „Nie dotyczy”' : ', wymaga uzasadnienia';
                 }
                 if (!active) return;
                 sTotal++; total++;
                 if (st.status !== 'none') { sDone++; done++; counts[st.status]++; }
-                if (st.justify) toJustify++;
+                if (st.justify || st.naMissing) toJustify++;
                 avail[st.status]++;
-                if (st.justify) avail['justify']++;
+                if (st.justify || st.naMissing) avail['errors']++;
+                if (st.status === 'not-applicable' && st.reason && !st.naMissing) avail['na:' + st.reason]++;
             });
             const c = panel.querySelector(`[data-count-for="${CSS.escape(sec.id)}"]`);
             if (c) { const off = sec.rows.every(r => r.inArt19) && !on; if (off) c.innerHTML = '<span aria-hidden="true">wył.</span><span class="sr-only">sekcja wyłączona</span>'; else c.innerHTML = `${sDone}/${sTotal}<span class="sr-only"> ocenionych</span>`; c.classList.toggle('is-off', off); c.classList.toggle('is-done', !off && sTotal > 0 && sDone === sTotal); }
@@ -908,7 +929,7 @@
         pr.setAttribute('aria-label', `Postęp oceny: ${done} z ${total} wymagań`);
         updateRail();
         const parts = [`Spełnione: ${counts['compliant']}`, `Niespełnione: ${counts['non-compliant']}`, `Nie dotyczy: ${counts['not-applicable']}`];
-        if (toJustify) parts.push(`Bez uzasadnienia: ${toJustify}`);
+        if (toJustify) parts.push(`Do uzupełnienia: ${toJustify}`);
 
     }
 
@@ -931,7 +952,8 @@
     }
 
     function matches(r) {
-        if (filter === 'justify') return r.justify;
+        if (filter === 'errors') return r.justify || r.naMissing;
+        if (filter.startsWith('na:')) return r.status === 'not-applicable' && !r.naMissing && r.reason === filter.slice(3);
         if (filter !== 'all') return r.status === filter;   // none / compliant / non-compliant / not-applicable
         return true;
     }
@@ -1177,7 +1199,7 @@
             if (e.target.id === 'np-filter') return;
             if (e.target.closest && e.target.closest('#resultsArea')) schedule(refresh);
         });
-        document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('textarea[name^="comment-"]')) schedule(refresh); });
+        document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('textarea[name^="comment-"], input[name^="na-reason-text-"]')) schedule(refresh); });
         document.addEventListener('focusout', () => schedule(refresh));
         window.addEventListener('scroll', () => schedule(updateCurrent), { passive: true });
         document.addEventListener('focusin', (e) => { if (!panel.contains(e.target)) schedule(updateCurrent); });

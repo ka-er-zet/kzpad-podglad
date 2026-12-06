@@ -954,6 +954,18 @@ function setupSummaryButton() {
 function scrollToRequirement(targetId) {
     const element = document.getElementById(targetId);
     if (!element) return;
+
+    // Aktywny filtr w panelu mógł ukryć to wymaganie (albo całą klauzulę) — wtedy nie dałoby się do niego przejść.
+    // Wracamy do widoku wszystkich wymagań i mówimy o tym użytkownikowi.
+    if (element.closest('.np-filtered-out')) {
+        const sel = document.getElementById('np-filter');
+        if (sel && sel.value !== 'all') {
+            sel.value = 'all';
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            const live = document.getElementById('generation-announcement');
+            if (live) { live.textContent = ''; requestAnimationFrame(() => { live.textContent = 'Filtr wymagań wyłączony, aby pokazać wybrane wymaganie.'; }); }
+        }
+    }
     
     const header = document.querySelector('.app-header');
     const headerOffset = header ? header.getBoundingClientRect().height : 0;
@@ -989,6 +1001,35 @@ const REQUIREMENT_STATUS_LABELS = {
     'non-compliant': 'Niespełnione',
     'not-applicable': 'Nie dotyczy'
 };
+
+// Powody wyboru „Nie dotyczy” (uwaga PFRON 10: podpowiedzi zamiast nowej odpowiedzi). Zapisywane jako dana w pliku JSON,
+// więc podsumowanie niczego nie zgaduje z treści komentarza. group: na — nie dotyczy produktu; scope — poza zakresem oceny;
+// unchecked — w praktyce niesprawdzone (liczy się jak brak oceny: wynik „ocena częściowa”); other — własny opis.
+const NA_REASONS = [
+    { id: 'not-applicable', group: 'na', label: 'Wymaganie nie ma zastosowania do ocenianego produktu lub usługi.' },
+    { id: 'no-functionality', group: 'na', label: 'Funkcjonalność objęta wymaganiem nie występuje w produkcie lub usłudze.' },
+    { id: 'out-of-scope', group: 'scope', label: 'Wymaganie nie było objęte zakresem oceny.' },
+    { id: 'not-verifiable', group: 'unchecked', label: 'Nie było możliwe zweryfikowanie spełnienia wymagania.' },
+    { id: 'more-info-needed', group: 'unchecked', label: 'Do oceny wymagania niezbędne były dodatkowe informacje lub materiały.' },
+    { id: 'unavailable', group: 'unchecked', label: 'Funkcjonalność objęta wymaganiem nie była dostępna podczas oceny.' },
+    { id: 'planned-later', group: 'unchecked', label: 'Weryfikacja wymagania została zaplanowana na późniejszy termin.' },
+    { id: 'other', group: 'other', label: 'Inny powód' }
+];
+
+/** Powód „Nie dotyczy” wybrany w wierszu: {id, group, text, label} albo null (brak wyboru lub nieopisany „inny”). */
+function getNaReason(row) {
+    const safeArticleId = getRowSafeArticleId(row);
+    const checked = row.querySelector(`input[type="radio"][name="na-reason-${safeArticleId}"]:checked`);
+    if (!checked) return null;
+    const def = NA_REASONS.find(r => r.id === checked.value);
+    if (!def) return null;
+    const text = (row.querySelector(`input[name="na-reason-text-${safeArticleId}"]`)?.value || '').trim();
+    if (def.id === 'other') {
+        if (!text) return null;
+        return { id: def.id, group: def.group, text, label: `Inny powód: ${text}` };
+    }
+    return { id: def.id, group: def.group, text: '', label: def.label.replace(/\.$/, '') };
+}
 
 // Ikona i układ jak w komunikatach błędów formularza (index.html: #product-name-error): alert-circle 24 px
 const DISCREPANCY_ICON = '<svg class="assessment-discrepancy-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px; flex-shrink: 0; margin-right: 0.5rem;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
@@ -1032,7 +1073,10 @@ function getRequirementAssessmentState(row) {
     const commentEl = row.querySelector(`textarea[name="comment-${safeArticleId}"]`);
     const comment = commentEl ? commentEl.value : '';
     const discrepancy = !!(proposal && selected && selected !== proposal.value);
+    const naReason = selected === 'not-applicable' ? getNaReason(row) : null;
     return {
+        naReason,
+        naReasonMissing: selected === 'not-applicable' && !naReason,
         safeArticleId,
         selected,
         selectedLabel: selected ? REQUIREMENT_STATUS_LABELS[selected] : null,
@@ -1077,6 +1121,29 @@ function setDiscrepancyText(row, state) {
         const target = showError ? box : hint;
         if (target && target.id) state.commentEl.setAttribute('aria-describedby', target.id);
     }
+}
+
+/** Pokazuje albo zdejmuje błąd „brak powodu” przy wyborze „Nie dotyczy” (jak błąd uzasadnienia: po próbie podsumowania). */
+function setNaReasonError(row, on) {
+    const fs = row.querySelector('.na-reason');
+    const err = row.querySelector('.na-reason-error');
+    if (!fs || !err) return;
+    if (on) {
+        const other = row.querySelector('input[name^="na-reason-"][value="other"]:checked');
+        err.innerHTML = `${DISCREPANCY_ICON}<span>Błąd: ${other ? 'Opisz inny powód.' : 'Wybierz powód oceny „Nie dotyczy”.'}</span>`;
+        err.hidden = false;
+        fs.setAttribute('aria-invalid', 'true');
+    } else {
+        err.hidden = true;
+        err.textContent = '';
+        fs.removeAttribute('aria-invalid');
+    }
+}
+
+function validateNaReason(row) {
+    const state = getRequirementAssessmentState(row);
+    setNaReasonError(row, state.naReasonMissing);
+    return state;
 }
 
 function announceAssessment(text) {
@@ -1137,6 +1204,18 @@ function updateRequirementAssessmentUI(row, opts = {}) {
     const box = row.querySelector('.assessment-discrepancy');
     const wasDiscrepancy = box ? box.dataset.discrepancy === 'true' : false;
     if (box) box.dataset.discrepancy = state.discrepancy ? 'true' : 'false';
+
+    // 3b. Powód „Nie dotyczy”: lista widoczna tylko przy tej ocenie; pole „inny powód” tylko przy wyborze „Inny powód”
+    const naFs = row.querySelector('.na-reason');
+    if (naFs) {
+        const wasHidden = naFs.hidden;
+        naFs.hidden = state.selected !== 'not-applicable';
+        const otherChecked = !!row.querySelector(`input[name="na-reason-${safeArticleId}"][value="other"]:checked`);
+        const otherBox = naFs.querySelector('.na-reason-other');
+        if (otherBox) otherBox.hidden = !otherChecked;
+        if (!state.naReasonMissing) setNaReasonError(row, false);
+        if (opts.announce && wasHidden && !naFs.hidden) announceAssessment('Wybierz powód oceny „Nie dotyczy”.');
+    }
 
     // 4. Pole komentarza: przy rozbieżności — uzasadnienie wymagane
     const commentEl = state.commentEl;
@@ -1215,6 +1294,7 @@ function getAssessmentSummaryData() {
     const untested = [];
     const inapplicable = [];
     const incompleteAssessments = []; // klauzule z ocenionymi testami ale bez oceny klauzuli
+    const missingNaReasons = [];      // klauzule z oceną „Nie dotyczy” bez wybranego powodu
 
     activeRows.forEach((row, index) => {
         // Dodaj unikalne ID do każdego wiersza dla nawigacji, jeśli jeszcze nie ma
@@ -1261,7 +1341,8 @@ function getAssessmentSummaryData() {
             requirement: requirementText,
             comment: comment,
             failedTests: allTests,
-            targetId: row.id 
+            targetId: row.id,
+            naReasonText: ''
         };
         
         const selectedRadio = row.querySelector(`input[type="radio"][name="status-${safeArticleId}"]:checked`);
@@ -1286,8 +1367,17 @@ function getAssessmentSummaryData() {
                 failedCount++;
                 failures.push(itemData);
             } else {
-                inapplicableCount++;
-                inapplicable.push(itemData);
+                const reason = getNaReason(row);
+                itemData.naReasonText = reason ? reason.label : 'nie podano';
+                if (!reason) missingNaReasons.push({ label: fullLabel, article, targetId: row.id });
+                if (reason && reason.group === 'unchecked') {
+                    // „Nie dotyczy” z powodem „niesprawdzone” to w praktyce brak oceny: nie może dać „oceny pełnej”
+                    untestedCount++;
+                    untested.push(itemData);
+                } else {
+                    inapplicableCount++;
+                    inapplicable.push(itemData);
+                }
             }
         }
     });
@@ -1313,7 +1403,7 @@ function getAssessmentSummaryData() {
     const discrepancies = getAssessmentDiscrepancies(activeRows);
 
     return {
-        passed, failures, untested, inapplicable, incompleteAssessments, discrepancies,
+        passed, failures, untested, inapplicable, incompleteAssessments, missingNaReasons, discrepancies,
         passedCount, failedCount, untestedCount, inapplicableCount, totalCount,
         templateKey, isArt19Enabled
     };
@@ -1344,9 +1434,9 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
 
     const fullProductName = getFullProductNameWizard();
     // Przy generowaniu podsumowania pokaż błąd w polach z rozbieżnością bez uzasadnienia (uwaga 9)
-    document.querySelectorAll('.requirement-row').forEach(row => validateRequirementJustification(row));
+    document.querySelectorAll('.requirement-row').forEach(row => { validateRequirementJustification(row); validateNaReason(row); });
     const summaryData = getAssessmentSummaryData();
-    const { failures, passed, untested, inapplicable, incompleteAssessments, discrepancies, templateKey, untestedCount } = summaryData;
+    const { failures, passed, untested, inapplicable, incompleteAssessments, missingNaReasons, discrepancies, templateKey, untestedCount } = summaryData;
 
     const config = summaryTemplates.compliance_summaries[templateKey];
     const currentDate = new Date().toLocaleDateString('pl-PL');
@@ -1389,6 +1479,19 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
                     <p>Poniższe klauzule mają ocenione testy jednostkowe, ale nie wybrano dla nich oceny ogólnej. Uzupełnij ocenę, aby podsumowanie było kompletne.</p>
                     <ul>
                         ${incompleteAssessments.map(it => `
+                        <li>
+                            <a href="#${it.targetId}" onclick="event.preventDefault(); scrollToRequirement('${it.targetId}');">${W.escapeHtml(it.label)}</a>
+                        </li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+
+                ${missingNaReasons.length > 0 ? `
+                <div class="summary-incomplete-warning" role="alert">
+                    <strong>Uwaga: brak powodu przy ocenie „Nie dotyczy”</strong>
+                    <p>Dla poniższych klauzul wybrano „Nie dotyczy”, ale nie podano powodu. Uzupełnij powód, aby podsumowanie było kompletne.</p>
+                    <ul>
+                        ${missingNaReasons.map(it => `
                         <li>
                             <a href="#${it.targetId}" onclick="event.preventDefault(); scrollToRequirement('${it.targetId}');">${W.escapeHtml(it.label)}</a>
                         </li>`).join('')}
@@ -1439,6 +1542,7 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
                             const d = discrepancyByTarget.get(item.targetId);
                             return d ? `<p class="summary-item-comment">Ocena inna niż proponowana na podstawie testów (proponowana: ${d.proposed})${d.justified ? '' : ' — <strong>brak uzasadnienia</strong>'}.</p>` : '';
                         })()}
+                        ${item.naReasonText ? `<p class="summary-item-comment">Zaznaczono „Nie dotyczy”, powód: ${W.escapeHtml(item.naReasonText)}.</p>` : ''}
                         ${item.comment ? `<p class="summary-item-comment">Komentarz: ${W.escapeHtml(item.comment)}</p>` : ''}
                         ${showFailedTests && item.failedTests && item.failedTests.length > 0 ? `
                         ${(() => {
@@ -1549,8 +1653,9 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
 
     // Po kliknięciu „Generuj/Aktualizuj podsumowanie” przechodzimy do pierwszego pola z błędem
     // (brak uzasadnienia oceny), zamiast do podsumowania — jak przy błędach formularza startowego.
+    // (brak uzasadnienia oceny albo brak powodu „Nie dotyczy”), w kolejności na stronie
     const invalidFields = userInitiated
-        ? Array.from(document.querySelectorAll('.requirement-row textarea[aria-invalid="true"]'))
+        ? Array.from(document.querySelectorAll('.requirement-row textarea[aria-invalid="true"], .requirement-row fieldset.na-reason[aria-invalid="true"]'))
             .filter(el => !el.closest('.hidden, [hidden]'))
         : [];
     if (invalidFields.length > 0) {
@@ -1558,7 +1663,8 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
         for (let d = first.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
         scrollToRequirement(first.id);
     } else {
-        displayArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Skok natychmiastowy, jak przy przejściach z panelu i z linków w podsumowaniu
+        displayArea.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
     
     // Ogłoś dla czytników ekranu
@@ -1566,7 +1672,7 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
     if (announcement) {
         announcement.textContent = `Wygenerowano podsumowanie oceny. Status: ${displayStatus}` +
             (invalidFields.length > 0
-                ? `. Brak uzasadnienia w polach: ${invalidFields.length}. Przejście do pierwszego z nich.`
+                ? `. Do uzupełnienia: ${invalidFields.length}. Przejście do pierwszego z nich.`
                 : '');
         // Wyczyść ogłoszenie po chwili, by można było wyzwolić je ponownie
         setTimeout(() => { if (announcement.textContent.includes('podsumowanie')) announcement.textContent = ""; }, 1000);
@@ -1753,6 +1859,10 @@ async function downloadSummaryODT() {
         customSections.push({ type: 'title', level: 3, text: '⚠️ Uwaga: Brakująca ocena klauzuli' });
         customSections.push({ type: 'list', items: summaryData.incompleteAssessments.map(item => ({ label: item.label })) });
     }
+    if (summaryData.missingNaReasons.length > 0) {
+        customSections.push({ type: 'title', level: 3, text: '⚠️ Uwaga: brak powodu przy ocenie „Nie dotyczy”' });
+        customSections.push({ type: 'list', items: summaryData.missingNaReasons.map(item => ({ label: item.label })) });
+    }
 
     // Oceny inne niż proponowane na podstawie testów (uwaga 9)
     const discrepancyById = new Map(summaryData.discrepancies.map(d => [d.targetId, d]));
@@ -1776,7 +1886,9 @@ async function downloadSummaryODT() {
          const sections = config.sections || {};
          
          // Podział na dwie kategorie artykułów
-         const toItems = list => list.map(f => ({ label: f.label, flag: discrepancyFlag(discrepancyById.get(f.targetId)), note: f.comment, tests: f.failedTests }));
+         const naFlag = f => f.naReasonText ? `Zaznaczono „Nie dotyczy”, powód: ${f.naReasonText}.` : '';
+         const joinFlags = (...a) => a.filter(Boolean).join(' ');
+         const toItems = list => list.map(f => ({ label: f.label, flag: joinFlags(naFlag(f), discrepancyFlag(discrepancyById.get(f.targetId))), note: f.comment, tests: f.failedTests }));
          // Dla spełnionych kryteriów - tylko testy z komentarzem
          const toItemsWithCommentedTests = list => list.map(f => ({ 
              label: f.label, 
@@ -1996,6 +2108,15 @@ async function downloadWizardSpreadsheet(includeSummary = false, { blank = false
             });
             summarySheet.addRow([]); // Separator po ostrzeżeniu
         }
+        if (summaryData.missingNaReasons.length > 0) {
+            const warningTitle = summarySheet.addRow(['⚠️ Uwaga: brak powodu przy ocenie „Nie dotyczy”']);
+            warningTitle.getCell(1).font = { bold: true, size: 11, color: { argb: 'FFFF6600' } };
+            summaryData.missingNaReasons.forEach(item => {
+                const r = summarySheet.addRow([`• ${item.label}`]);
+                r.getCell(1).alignment = { wrapText: true };
+            });
+            summarySheet.addRow([]);
+        }
 
         const discrepancyById = new Map(summaryData.discrepancies.map(d => [d.targetId, d]));
         
@@ -2011,6 +2132,11 @@ async function downloadWizardSpreadsheet(includeSummary = false, { blank = false
              items.forEach(item => {
                 const r = summarySheet.addRow([`• ${item.label}`]);
                 r.getCell(1).alignment = { wrapText: true };
+                if (item.naReasonText) {
+                    const rn = summarySheet.addRow([`Zaznaczono „Nie dotyczy”, powód: ${item.naReasonText}.`]);
+                    rn.getCell(1).font = { size: 10 };
+                    rn.getCell(1).alignment = { wrapText: true, indent: 2 };
+                }
                 const disc = discrepancyById.get(item.targetId);
                 if (disc) {
                     const rd = summarySheet.addRow([`Ocena inna niż proponowana na podstawie testów (proponowana: ${disc.proposed})${disc.justified ? '' : ' — brak uzasadnienia'}.`]);
@@ -2241,7 +2367,11 @@ async function downloadWizardSpreadsheet(includeSummary = false, { blank = false
         }
 
         // Użyj właściwego selektora dla komentarza klauzuli (nie pierwszej textarea w DOM)
-        const currentComment = blank ? '' : (rowEl.querySelector(`textarea[name="comment-${safeArticleId}"]`)?.value || '');
+        let currentComment = blank ? '' : (rowEl.querySelector(`textarea[name="comment-${safeArticleId}"]`)?.value || '');
+        if (!blank && currentStatus === 'Nie dotyczy') {
+            const naR = getNaReason(rowEl);
+            currentComment = `Powód „Nie dotyczy”: ${naR ? naR.label : 'nie podano'}.` + (currentComment ? `\n${currentComment}` : '');
+        }
 
         // Zbierz testy jednostkowe z tej klauzuli
         const testCards = Array.from(rowEl.querySelectorAll('.checklist-test-item[data-test-id]'));
@@ -2528,6 +2658,14 @@ function buildAssessmentEARL() {
             },
             "earl:mode": { "@id": "earl:manual" }
         };
+        // Powód „Nie dotyczy” (tylko przy tej ocenie; dla „inny powód” także opis)
+        if (status === 'not-applicable') {
+            const naReason = getNaReason(row);
+            if (naReason) {
+                assertion["earl:result"]["eaa:naReason"] = naReason.id;
+                if (naReason.text) assertion["earl:result"]["eaa:naReasonText"] = naReason.text;
+            }
+        }
 
         graph.push(assertion);
     });
@@ -2745,6 +2883,15 @@ function restoreAssessment(data) {
 
             const textarea = document.querySelector(`textarea[name="comment-${safeArticleId}"]`);
             if (textarea) textarea.value = comment;
+
+            // Powód „Nie dotyczy” (starsze pliki go nie mają — wtedy zostaje niewybrany)
+            const reasonId = assertion['earl:result']?.['eaa:naReason'];
+            if (val === 'not-applicable' && reasonId) {
+                const rr = document.querySelector(`input[name="na-reason-${safeArticleId}"][value="${CSS.escape(String(reasonId))}"]`);
+                if (rr) rr.checked = true;
+                const rt = document.querySelector(`input[name="na-reason-text-${safeArticleId}"]`);
+                if (rt) rt.value = assertion['earl:result']?.['eaa:naReasonText'] || '';
+            }
         }
     });
 
@@ -3480,6 +3627,20 @@ document.getElementById('auditForm').onsubmit = (e) => {
                         <p class="assessment-hint" id="hint-${safeArticleId}" hidden></p>
                     </fieldset>
 
+                    <fieldset class="na-reason" id="na-reason-${safeArticleId}" tabindex="-1" hidden aria-describedby="na-reason-error-${safeArticleId}">
+                        <legend>Powód oceny „Nie dotyczy” (wymagany)<span class="sr-only"> dla ${item.article}</span></legend>
+                        <p class="na-reason-error" id="na-reason-error-${safeArticleId}" hidden></p>
+                        ${NA_REASONS.map(r => `
+                        <label for="na-reason-${r.id}-${safeArticleId}">
+                            <input type="radio" id="na-reason-${r.id}-${safeArticleId}" name="na-reason-${safeArticleId}" value="${r.id}">
+                            ${r.label}
+                        </label>`).join('')}
+                        <div class="na-reason-other" hidden>
+                            <label for="na-reason-text-${safeArticleId}">Opisz powód</label>
+                            <input type="text" id="na-reason-text-${safeArticleId}" name="na-reason-text-${safeArticleId}" autocomplete="off">
+                        </div>
+                    </fieldset>
+
                     <label for="comment-${safeArticleId}"><span class="comment-label-text">Komentarz</span></label>
                     <textarea id="comment-${safeArticleId}" name="comment-${safeArticleId}"></textarea>
 
@@ -3506,9 +3667,16 @@ document.getElementById('auditForm').onsubmit = (e) => {
     // Event delegation: aktualizuj podsumowanie testów przy każdej zmianie oceny testu
     list.addEventListener('change', (e) => {
         if (e.target.type === 'radio' && e.target.name &&
-            (e.target.name.startsWith('test-status-') || e.target.name.startsWith('status-'))) {
+            (e.target.name.startsWith('test-status-') || e.target.name.startsWith('status-') || e.target.name.startsWith('na-reason-'))) {
             const row = e.target.closest('.requirement-row');
             if (row) updateRequirementAssessmentUI(row, { announce: true });
+        }
+    });
+    // Opis „innego powodu”: błąd znika po wpisaniu
+    list.addEventListener('input', (e) => {
+        if (e.target.matches && e.target.matches('input[name^="na-reason-text-"]')) {
+            const row = e.target.closest('.requirement-row');
+            if (row) updateRequirementAssessmentUI(row);
         }
     });
     // Uzasadnienie oceny: błąd po opuszczeniu pustego pola, zdjęcie błędu po uzupełnieniu

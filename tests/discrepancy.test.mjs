@@ -244,7 +244,7 @@ test('„Generuj podsumowanie” przenosi do pierwszego pola z błędem uzasadni
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await p.evaluate(() => document.getElementById('btn-generate-summary').click());
     // ogłoszenie jest czyszczone po sekundzie, więc sprawdzamy je od razu
-    assert.match(await p.textContent('#generation-announcement'), /Brak uzasadnienia w polach: 2/);
+    assert.match(await p.textContent('#generation-announcement'), /Do uzupełnienia: 2/);
     // przewijanie jest płynne (smooth) — czekamy, aż pole z błędem znajdzie się w widoku
     await p.waitForFunction(() => { const f = document.querySelector('.requirement-row textarea[aria-invalid="true"]'); const t = f && f.getBoundingClientRect().top; return t >= 0 && t < window.innerHeight; }, null, { timeout: 8000 });
     const r = await p.evaluate(() => {
