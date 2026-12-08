@@ -418,6 +418,38 @@ function legalCatLabel(name) {
     return m ? `${m[2]} ${m[1]}`.trim() : name;
 }
 
+// Ikony kategorii w przeglądarce wymagań (kafelki i panel boczny). Ustawa: po początku nazwy kategorii; norma: po numerze rozdziału.
+const LEGAL_CATEGORY_ICONS = [
+    [/^Informacje o produkcie/, 'info'],
+    [/^Wymagania projektowe/, 'mouse-pointer-click'],
+    [/^Oznakowanie CE/, 'badge-check'],
+    [/^Terminale/, 'credit-card'],
+    [/^Czytniki książek/, 'tablet'],
+    [/^Konsumenckie urządzenia.*telekomunikacyjnych/, 'smartphone'],
+    [/^Konsumenckie urządzenia.*audiowizualnych/, 'tv'],
+    [/^Wymagania ogólne/, 'concierge-bell'],
+    [/^Usługi wsparcia/, 'headset'],
+    [/^Informacje o usługach/, 'newspaper'],
+    [/^Wymagania dotyczące usług telekomunikacyjnych/, 'phone-call'],
+    [/^Wymagania dotyczące usług dostępu do audiowizualnych/, 'clapperboard'],
+    [/transportu pasażerskiego/, 'bus'],
+    [/bankowości/, 'landmark'],
+    [/rozpowszechniania książek/, 'library'],
+    [/handlu elektronicznego/, 'shopping-cart'],
+    [/^Kryteria funkcjonalne/, 'accessibility']
+];
+const TECHNICAL_CHAPTER_ICONS = {
+    'C.5': 'list-checks', 'C.6': 'mic', 'C.7': 'video', 'C.8': 'cpu', 'C.9': 'globe',
+    'C.10': 'file-text', 'C.11': 'app-window', 'C.12': 'life-buoy', 'C.13': 'siren'
+};
+function categoryIcon(cat) {
+    if (cat.type === 'legal') {
+        const hit = LEGAL_CATEGORY_ICONS.find(([re]) => re.test(cat.name || ''));
+        return hit ? hit[1] : 'scale';
+    }
+    return TECHNICAL_CHAPTER_ICONS[cat.id] || 'book-open';
+}
+
 const Browser = {
     initialized: false,
     view: 'legal', // 'legal' | 'technical' (widok ustawowy lub techniczny)
@@ -605,11 +637,12 @@ const Browser = {
             const card = document.createElement('a');
             card.href = '#';
             card.className = 'browser-category-card';
+            card.dataset.icon = categoryIcon(cat);
             card.setAttribute('aria-label', `Przejdź do kategorii: ${legalCatLabel(cat.name)}`);
             
             card.innerHTML = `
                 <div class="browser-category-icon" aria-hidden="true">
-                    <i data-lucide="${cat.type === 'legal' ? 'scale' : 'book-open'}" aria-hidden="true"></i>
+                    <i data-lucide="${categoryIcon(cat)}" aria-hidden="true"></i>
                 </div>
                 <span class="browser-category-name">${legalCatLabel(cat.name)}</span>
             `;
