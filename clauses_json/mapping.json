@@ -577,7 +577,7 @@
       "id": "A08-00-02",
       "article": "Art. 8 pkt 2",
       "category": "Wymagania projektowe i interfejsu użytkownika (Art. 8)",
-      "requirement": "Tryby pracy nie wymagają ruchów o dużym zasięgu lub użycia dużej siły fizycznej",
+      "requirement": "Tryby pracy nie wymagają wykonywania ruchów o dużym zasięgu lub użycia dużej siły fizycznej",
       "product_mappings": {
         "p01": "C.8.4.2.2",
         "p02": "C.8.3.2.1; C.8.3.2.2; C.8.3.2.3.1; C.8.3.2.3.2; C.8.3.2.3.3; C.8.3.3.1; C.8.3.3.2; C.8.3.3.3.1; C.8.3.3.3.2; C.8.4.2.2",
@@ -662,9 +662,9 @@
     },
     {
       "id": "A08-00-05-a",
-      "article": "Art. 8 pkt 5 lit.a",
+      "article": "Art. 8 pkt 5 lit. a",
       "category": "Wymagania projektowe i interfejsu użytkownika (Art. 8)",
-      "requirement": "Zapewnia się rozwiązania alternatywne dla rozpoznawania użytkownika za pomocą cech fizycznych (np. odcisku palca, twarzy) – biometrii",
+      "requirement": "Zapewnia się rozwiązania alternatywne dla identyfikacji biometrycznej i kontroli danych biometrycznych",
       "product_mappings": {
         "p01": "C.5.3-1; C.5.3-2",
         "p02": "C.5.3-1; C.5.3-2",
@@ -691,7 +691,7 @@
     },
     {
       "id": "A08-00-05-b",
-      "article": "Art. 8 pkt 5 lit.b",
+      "article": "Art. 8 pkt 5 lit. b",
       "category": "Wymagania projektowe i interfejsu użytkownika (Art. 8)",
       "requirement": "Zapewnia się spójność funkcji",
       "product_mappings": {
@@ -720,7 +720,7 @@
     },
     {
       "id": "A08-00-05-c",
-      "article": "Art. 8 pkt 5 lit.c",
+      "article": "Art. 8 pkt 5 lit. c",
       "category": "Wymagania projektowe i interfejsu użytkownika (Art. 8)",
       "requirement": "Zapewnia się wystarczająco długi czas na reakcję użytkownika oraz możliwość dostosowywania przez użytkownika czasu na tę reakcję",
       "product_mappings": {
@@ -749,7 +749,7 @@
     },
     {
       "id": "A08-00-05-d",
-      "article": "Art. 8 pkt 5 lit.d",
+      "article": "Art. 8 pkt 5 lit. d",
       "category": "Wymagania projektowe i interfejsu użytkownika (Art. 8)",
       "requirement": "Zapewnia się oprogramowanie i sprzęt służące do łączenia się z narzędziami wspomagającymi",
       "product_mappings": {

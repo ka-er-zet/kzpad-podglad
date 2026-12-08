@@ -919,23 +919,27 @@
   },
   "U.8.0.5.a": {
     "id": "U.8.0.5.a",
-    "title": "U.8.0.5.a Rozwiązania alternatywne dla identyfikacji biometrycznej (Art. 8 pkt 5 lit. a)",
+    "title": "U.8.0.5.a Rozwiązania alternatywne dla identyfikacji i kontroli biometrycznej (Art. 8 pkt 5 lit. a)",
     "preconditions": [
-      "Produkt wykorzystuje cechy biologiczne użytkownika (np. odcisk palca, skan twarzy, głos, tęczówkę oka) do identyfikacji (logowania) lub sterowania urządzeniem."
+      "Produkt wykorzystuje cechy biologiczne użytkownika (np. odcisk palca, skan twarzy, głos, tęczówkę oka) do identyfikacji (logowania) lub do sterowania funkcjami produktu."
     ],
     "procedure": [
-      "Wymóg ten wynika z faktu, że niektórzy użytkownicy mogą nie posiadać określonych cech biologicznych (np. brak palców, brak gałek ocznych) lub cechy te mogą być zniekształcone (np. zatarte linie papilarne, zmiany głosu).",
-      "Zgodnie z klauzulą C.5.3 normy EN 301 549, nie wolno wykorzystywać tylko jednej cechy biologicznej jako jedynego sposobu identyfikacji lub kontroli. Należy zapewnić alternatywę.",
-      "Alternatywą tą może być:",
-      "1. Metoda niebiometryczna: Np. kod PIN, hasło, klucz fizyczny, karta RFID. Są to rozwiązania zalecane, gdyż uniezależniają obsługę od cech fizycznych użytkownika.",
-      "2. Inna metoda biometryczna: Np. jeśli podstawową metodą jest odcisk palca, alternatywą może być skan twarzy lub rozpoznawanie głosu. Norma wskazuje, że zastosowanie odmiennych cech biologicznych zwiększa prawdopodobieństwo, że osoba z niepełnosprawnością będzie mogła skorzystać z przynajmniej jednej z nich."
+      "Przepis wymaga rozwiązań alternatywnych dla identyfikacji biometrycznej i kontroli biometrycznej. Norma EN 301 549 (klauzula 5.3) rozumie to tak, że produkt nie może opierać identyfikacji ani sterowania funkcjami na jednej cesze biologicznej jako jedynym sposobie.",
+      "1. **Identyfikacja:** użytkownik musi mieć co najmniej jeden inny sposób identyfikacji. Może to być metoda niebiometryczna (np. kod PIN, hasło, klucz fizyczny, karta RFID) albo inna cecha biologiczna (np. skan twarzy zamiast odcisku palca).",
+      "2. **Kontrola (sterowanie):** funkcje sterowane cechą biologiczną (np. głosem, wzrokiem, gestem) muszą mieć alternatywny sposób wykonania (np. dotyk, klawiatura, przycisk).",
+      "Funkcje wykorzystujące cechy biologiczne wskazuje dokumentacja produktu; jest ona punktem odniesienia przy ich wyszukiwaniu."
     ],
     "evaluation": "Inspekcja i Testy funkcjonalne",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja alternatyw dla biometrii",
-        "description": "**Warunek:** Produkt (np. smartfon, laptop, tablet, terminal) posiada wbudowane sensory biometryczne.\n**Działanie:** Należy zidentyfikować w systemie operacyjnym funkcję wymagającą biometrii (np. odblokowanie ekranu odciskiem palca na obudowie laptopa, autoryzacja menedżera haseł, logowanie przez Windows Hello/Touch ID).\n**Sprawdzenie:** Należy zweryfikować, czy środowisko systemu pozwala na wykonanie tej samej czynności bez użycia tej konkretnej cechy biologicznej:\n- Czy system pozwala na wpisanie standardowego hasła alfanumerycznego z klawiatury lub kodu PIN zamiast przykładania palca do czytnika?\n- czy są dostępne inne, nie oparte na biometrii opcje autoryzacji użytkownika (np. karty RFID, fizyczne klucze)\n- Czy w przypadku braku opcji PIN/hasła lub innych, nieopartych na biometrii opcji autoryzacji, system pozwala na użycie innej cechy (np. skanu twarzy kamerą wbudowaną w ramkę ekranu zamiast użycia czytnika linii papilarnych)?\n**Interpretacja:** Jeśli system nie udostępnia/blokuje inne metody i jedynym sposobem dostępu pozostaje konkretna cecha biometryczna (całkowity brak alternatywy), wynik testu jest NEGATYWNY."
+        "title": "Alternatywa dla identyfikacji biometrycznej",
+        "description": "**Co sprawdzasz:** Czy użytkownik, który nie może użyć danej cechy biologicznej, może się zidentyfikować inną metodą.\n**Warunek:** Produkt (np. smartfon, laptop, tablet, terminal) używa cechy biologicznej do identyfikacji użytkownika (odcisk palca, twarz, głos, tęczówka). Jeżeli nie, wynik: „Nie dotyczy”.\n**Jak to sprawdzić:**\n1. Znajdź funkcje wymagające identyfikacji biometrycznej. Punktem odniesienia jest dokumentacja produktu (instrukcja obsługi, opis funkcji, specyfikacja); uzupełnij ją przeglądem ustawień zabezpieczeń systemu (np. odblokowanie ekranu odciskiem palca na obudowie laptopa, autoryzacja menedżera haseł, logowanie przez Windows Hello lub Touch ID).\n2. Dla każdej takiej funkcji sprawdź, czy tę samą czynność można wykonać metodą niebiometryczną, np. wpisaniem hasła lub kodu PIN z klawiatury, kartą RFID albo kluczem fizycznym.\n3. Jeżeli takiej metody nie ma, sprawdź, czy system pozwala użyć innej cechy biologicznej (np. skanu twarzy kamerą zamiast czytnika linii papilarnych).\n**Wymaganie jest spełnione, jeżeli** identyfikację można przeprowadzić więcej niż jedną metodą. Wynik jest negatywny, jeżeli jedynym sposobem pozostaje ta sama cecha biometryczna i nie ma żadnej alternatywy.\n**Podstawa:** Art. 8 pkt 5 lit. a ustawy; C.5.3-1 (biometria: identyfikacja)."
+      },
+      {
+        "type": "test",
+        "title": "Alternatywa dla sterowania cechą biologiczną",
+        "description": "**Co sprawdzasz:** Czy funkcje sterowane cechą biologiczną użytkownika można wykonać także inną metodą.\n**Warunek:** Produkt używa cechy biologicznej do sterowania funkcjami (polecenia głosowe, śledzenie wzroku, mimika, gesty, odcisk palca jako potwierdzenie czynności). Jeżeli nie, wynik: „Nie dotyczy”.\n**Jak to sprawdzić:**\n1. Znajdź funkcje sterowane cechą biologiczną. Punktem odniesienia jest dokumentacja produktu (instrukcja obsługi, opis funkcji, specyfikacja), uzupełniona przeglądem ustawień urządzenia.\n2. Dla każdej takiej funkcji sprawdź, czy da się ją wykonać inną metodą, np. dotykiem ekranu, klawiaturą lub fizycznym przyciskiem.\n**Wymaganie jest spełnione, jeżeli** każdą funkcję sterowaną cechą biologiczną można wykonać także inną metodą. Wynik jest negatywny, jeżeli funkcja jest dostępna wyłącznie przez cechę biologiczną.\n**Podstawa:** Art. 8 pkt 5 lit. a ustawy; C.5.3-2 (biometria: kontrola)."
       }
     ],
     "notes": [],
