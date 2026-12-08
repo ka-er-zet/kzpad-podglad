@@ -828,32 +828,29 @@
     "title": "U.8.0.2 Wymagania ogólne interfejsu - ruchy i siła (Art. 8 pkt 2)",
     "preconditions": [
       "Produkt jest urządzeniem stacjonarnym (np. bankomat, biletomat, kiosk informacyjny), do którego użytkownik musi fizycznie podejść.",
-      "Produkt posiada elementy mechaniczne wymagające obsługi (przyciski, dźwignie, sloty na karty).",
-      "Produkt jest oprogramowaniem działającym na urządzeniu mobilnym (w kontekście wymuszania orientacji ekranu)."
+      "Produkt posiada elementy mechaniczne wymagające obsługi (przyciski, dźwignie, sloty na karty)."
     ],
     "procedure": [
-      "Wymóg ten definiuje fizyczne granice interakcji z urządzeniem, mając na celu zapewnienie dostępności dla osób poruszających się na wózkach inwalidzkich, osób niskiego wzrostu oraz osób o osłabionej sile mięśniowej.",
-      "Pojęcia \"duży zasięg\" i \"duża siła\" są w normie EN 301 549 ściśle sparametryzowane:",
-      "1. Ograniczenie zasięgu (Wymiary): Elementy sterujące muszą znajdować się w strefie dostępnej dla osoby siedzącej, aby uniknąć konieczności wstawania, kucania lub nadmiernego wychylania się. Zgodnie z normą techniczną, przy swobodnym dostępie, maksymalna dopuszczalna wysokość elementu interaktywnego wynosi 1220 mm, a minimalna 380 mm od poziomu podłoża. W przypadku występowania przeszkody fizycznej oddalającej użytkownika od panelu (np. wystającego blatu), maksymalny zasięg w górę ulega rygorystycznemu obniżeniu (do wartości 1120 mm lub 1170 mm, w zależności od głębokości przeszkody i kierunku podjazdu).",
-      "2. Ograniczenie siły (Dynamika): Obsługa przycisków, ekranów dotykowych czy wkładanie karty nie może wymagać siły, która byłaby barierą dla osoby starszej lub osłabionej. Zgodnie z normą techniczną, siła niezbędna do aktywacji elementu sterującego (np. wciśnięcia klawisza, przesunięcia mechanizmu) nie może przekraczać 22,2 N. Weryfikacji tego parametru dokonuje się przy użyciu kalibrowanego siłomierza (dynamometru, tzw. push/pull gauge).",
-      "3. Orientacja (Oprogramowanie): W przypadku aplikacji mobilnych, wymóg braku konieczności wykonywania \"ruchów o dużym zasięgu\" interpretuje się również jako brak wymuszania obracania urządzenia (zmiany orientacji), co może być trudne dla osób z urządzeniem zamontowanym na stałe, np. do wózka."
+      "Przepis dotyczy wszystkich trybów pracy produktu. Ustawa wymienia dwa ograniczenia: tryby pracy nie mogą wymagać wykonywania ruchów o dużym zasięgu ani użycia dużej siły fizycznej.",
+      "1. **Ruchy o dużym zasięgu (urządzenia stacjonarne):** co najmniej jeden element obsługowy każdego rodzaju musi być w zasięgu osoby siedzącej, w przedziale od 380 mm do 1220 mm nad podłogą w przestrzeni dostępu. Gdy część urządzenia tworzy przeszkodę, obowiązują niższe limity wysokości (zależne od głębokości przeszkody i kierunku dostępu) oraz wolna powierzchnia podłogi pod przeszkodą.",
+      "2. **Duża siła fizyczna:** jeżeli element wymaga siły większej niż 22,2 N, musi istnieć alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N. Pomiaru dokonuje się siłomierzem (push/pull gauge)."
     ],
     "evaluation": "Inspekcja, Pomiary fizyczne i Testy funkcjonalne",
     "checklist": [
       {
         "type": "test",
-        "title": "Pomiary zasięgu (Dla urządzeń stacjonarnych)",
-        "description": "- **Działanie:** Należy zmierzyć wysokość umieszczenia najwyższego i najniższego elementu sterującego (przycisku, otworu na kartę, ekranu dotykowego) od poziomu podłoża.\n- **Weryfikacja (Dostęp bez przeszkód):**\n - Czy najwyższy element znajduje się nie wyżej niż 1220 mm nad podłożem?\n - Czy najniższy element znajduje się nie niżej niż 380 mm nad podłożem?\n- **Interpretacja:** Przekroczenie tych wartości oznacza, że tryb pracy wymaga ruchów o \"dużym zasięgu\", co jest niezgodne z ustawą (chyba że urządzenie posiada tryb alternatywny sterowany np. głosem lub smartfonem, który nie wymaga sięgania)."
+        "title": "Zasięg w przód i z boku bez przeszkód (urządzenia stacjonarne)",
+        "description": "**Co sprawdzasz:** Czy elementy obsługowe urządzenia stacjonarnego są w zasięgu osoby siedzącej, bez sięgania zbyt wysoko lub zbyt nisko.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne (np. bankomat, biletomat, kiosk), do którego użytkownik musi podejść, a żadna część urządzenia nie utrudnia dostępu. Jeżeli występuje przeszkoda, zastosuj następny test.\n**Jak to sprawdzić:**\n1. Wyodrębnij rodzaje elementów obsługowych (np. przyciski, klawiatura, ekran dotykowy, otwór na kartę, odbiornik biletów lub gotówki).\n2. Dla każdego rodzaju zmierz wysokość elementów nad podłogą w przestrzeni dostępu (z przodu, a gdy dostęp jest z boku, także z boku).\n3. Sprawdź, czy co najmniej jeden element każdego rodzaju znajduje się nie wyżej niż 1220 mm i nie niżej niż 380 mm nad podłogą.\n**Wymaganie jest spełnione, jeżeli** dla każdego rodzaju elementu obsługowego co najmniej jeden element mieści się w przedziale 380–1220 mm. Wynik jest negatywny, jeżeli dla któregoś rodzaju wszystkie elementy są wyżej lub niżej.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.1 (zasięg w przód, góra), C.8.3.2.2 (zasięg w przód, dół), C.8.3.3.1 (zasięg z boku, góra) i C.8.3.3.2 (zasięg z boku, dół)."
       },
       {
         "type": "test",
-        "title": "Pomiar siły nacisku (Dla elementów mechanicznych)",
-        "description": "- **Działanie:** Należy użyć siłomierza (push/pull gauge) lub wykonać test organoleptyczny na przyciskach, klawiszach i elementach ruchomych.\n- **Weryfikacja:** Czy siła potrzebna do aktywacji elementu (np. wciśnięcia przycisku) nie przekracza 22,2 N?\n- **Interpretacja:** Jeśli przycisk stawia duży opór lub wymaga mocnego uderzenia, produkt nie spełnia wymagania."
+        "title": "Zasięg nad przeszkodą (urządzenia stacjonarne)",
+        "description": "**Co sprawdzasz:** Czy elementy obsługowe są w zasięgu, gdy część urządzenia (blat, półka, obudowa) oddala użytkownika od panelu.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne, w którym integralna część urządzenia tworzy przeszkodę utrudniającą dostęp do elementów obsługowych. Jeżeli przeszkody nie ma, wynik: „Nie dotyczy”.\n**Jak to sprawdzić:**\n1. Zmierz głębokość przeszkody (z przodu i z boku).\n2. Zmierz wysokość elementów obsługowych nad powierzchnią kontaktu urządzenia z podłożem. Co najmniej jeden element każdego rodzaju musi być w zasięgu:\n   - przeszkoda z przodu poniżej 510 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z przodu od 510 mm do 635 mm: nie wyżej niż 1120 mm;\n   - przeszkoda z boku do 255 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z boku od 255 mm do 610 mm: nie wyżej niż 1170 mm.\n3. Sprawdź, czy pod przeszkodą jest wolna powierzchnia podłogi sięgająca co najmniej na głębokość zasięgu nad przeszkodą, tak aby użytkownik mógł się zbliżyć do panelu.\n**Wymaganie jest spełnione, jeżeli** elementy obsługowe mieszczą się w podanych limitach, a pod przeszkodą jest wolna przestrzeń. Wynik jest negatywny, jeżeli limit jest przekroczony albo brakuje wolnej powierzchni.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.3.1 (wolna powierzchnia podłogi), C.8.3.2.3.2 i C.8.3.2.3.3 (przeszkoda z przodu), C.8.3.3.3.1 i C.8.3.3.3.2 (przeszkoda z boku)."
       },
       {
         "type": "test",
-        "title": "Weryfikacja orientacji ekranu (Dla oprogramowania)",
-        "description": "- **Działanie:** Należy uruchomić badaną aplikację na urządzeniu mobilnym (smartfonie lub tablecie), a następnie fizycznie obrócić urządzenie o 90 stopni (zmiana orientacji z pionowej na poziomą i odwrotnie).\n- **Sprawdzenie:** Czy treść i interfejs aplikacji płynnie dostosowują się do aktualnego położenia urządzenia, umożliwiając pełną obsługę w obu orientacjach?\n- **Błąd:** Jeśli aplikacja sztywno blokuje orientację ekranu (np. działa wyłącznie w pionie) i wymusza na użytkowniku fizyczne obrócenie urządzenia w celu skorzystania z jakiejkolwiek funkcji, narusza to wymóg unikania ruchów o dużym zasięgu (co jest kluczowe dla osób korzystających ze sprzętu zamontowanego na stałe, np. na statywie lub wózku)."
+        "title": "Siła potrzebna do obsługi elementów mechanicznych",
+        "description": "**Co sprawdzasz:** Czy obsługa elementów mechanicznych (przyciski, klawisze, elementy ruchome) nie wymaga dużej siły, a jeżeli wymaga, czy jest alternatywa.\n**Narzędzia:** Siłomierz (push/pull gauge).\n**Jak to sprawdzić:**\n1. Zidentyfikuj elementy mechaniczne wymagające obsługi (przyciski, klawisze, dźwignie, sloty na karty).\n2. Zmierz siłę potrzebną do aktywacji każdego z nich (np. wciśnięcia przycisku, przesunięcia mechanizmu).\n3. Jeżeli któryś element wymaga siły większej niż 22,2 N, sprawdź, czy ta sama funkcja ma alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N.\n4. Jeżeli nie masz siłomierza, oceń wzrokowo i ręcznie, czy któryś element stawia duży opór lub wymaga mocnego uderzenia. Taka ocena pozwala potwierdzić tylko wynik negatywny. Jeżeli niczego takiego nie widać, wybierz wynik „Nie dotyczy” z powodem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n**Wymaganie jest spełnione, jeżeli** każdy element wymaga siły nie większej niż 22,2 N albo ma alternatywę wymagającą siły mniejszej niż 22,2 N. Wynik jest negatywny, jeżeli element wymaga większej siły i nie ma alternatywy.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.4.2.2 (siła wymagana do obsługi części mechanicznych)."
       }
     ],
     "notes": [],
@@ -6165,7 +6162,7 @@
       "2. Żadna część stacjonarnej TIK nie utrudnia dostępu z przodu."
     ],
     "procedure": [
-      "1. Sprawdź, czy co najmniej jedna z każdego rodzaju części obsługiwanych jest umieszczona nie wyżej niż 1 200 mm (48 cali) nad podłogą w przestrzeni dostępu."
+      "1. Sprawdź, czy co najmniej jedna z każdego rodzaju części obsługiwanych jest umieszczona nie wyżej niż 1 220 mm (48 cali) nad podłogą w przestrzeni dostępu."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
