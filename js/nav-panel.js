@@ -470,6 +470,7 @@
             return;
         }
         if (e.target.closest('button[data-bsearch]')) { closeIfModal(); focusBrowseSearch(); return; }
+        if (e.target.closest('button[data-bclear]')) { closeIfModal(); const c = document.getElementById('browser-search-clear'); if (c) c.click(); return; }
         const bb = e.target.closest('button[data-bact]');
         if (bb) {
             const back = document.getElementById('browser-back-to-cats');
@@ -1120,7 +1121,8 @@
         // Spis bez zwijania: to cała zawartość panelu w tej karcie, więc nagłówek jest zwykłym nagłówkiem, nie przyciskiem
         // Lista kategorii: bez nagłówka (przełącznik układu wystarcza). Wewnątrz kategorii: link powrotu, pod nim nagłówek, potem spis.
         const heading = back || searching ? `<h2 class="np-browse-heading" id="np-browse-h"><span class="np-group-title">${title}</span></h2>` : '';
-        const find = `<ul class="np-list np-browse-find"><li><button type="button" class="np-item" data-bsearch><i data-lucide="search" aria-hidden="true"></i><span>Wyszukaj wymaganie</span></button></li></ul>`;
+        const clearItem = searching ? `<li><button type="button" class="np-item" data-bclear><i data-lucide="x" aria-hidden="true"></i><span>Wyczyść wyszukiwanie</span></button></li>` : '';
+        const find = `<ul class="np-list np-browse-find"><li><button type="button" class="np-item" data-bsearch><i data-lucide="search" aria-hidden="true"></i><span>Wyszukaj wymaganie</span></button></li>${clearItem}</ul>`;
         slot.innerHTML = sw + find + `<div class="np-group np-browse-static" data-group="browse"><div class="np-group-body">${back}${heading}<ol class="np-browse-list" ${heading ? 'aria-labelledby="np-browse-h"' : `aria-label="${esc(label)}"`}>${items}</ol></div></div>`;
         browseCur = null;
         icons();

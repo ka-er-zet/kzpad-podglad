@@ -180,8 +180,16 @@
                     
                     <div class="browser-search-container">
                         <label for="browser-search">Wyszukaj wymaganie</label>
-                        <input type="search" id="browser-search" aria-describedby="search-hint">
-                        <span id="search-hint" class="sr-only">Wpisz tekst, aby przefiltrować widoczne wymagania.</span>
+                        <div class="browser-search-field">
+                            <input type="search" id="browser-search" aria-describedby="search-hint" autocomplete="off">
+                            <button type="button" id="browser-search-clear" class="browser-search-clear hidden" aria-label="Wyczyść wyszukiwanie" title="Wyczyść wyszukiwanie (Esc)">
+                                <i data-lucide="x" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span id="search-hint" class="sr-only">Wpisz fragment tytułu, kodu lub opisu sprawdzania; wyniki pojawią się poniżej. Klawisz Esc czyści pole i wraca do przeglądania.</span>
+                        <div id="browser-search-scope" class="browser-search-scope hidden">
+                            <label><input type="checkbox" id="browser-search-scope-cb"> <span id="browser-search-scope-label">Szukaj tylko w tej kategorii</span></label>
+                        </div>
                         <div id="browser-search-status" aria-live="polite" class="sr-only"></div>
                     </div>
                 </div>

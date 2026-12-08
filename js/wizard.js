@@ -423,6 +423,7 @@ const Browser = {
     view: 'legal', // 'legal' | 'technical' (widok ustawowy lub techniczny)
     currentCategory: null,
     searchQuery: '',
+    searchInCategory: false,
 
     init() {
         this.initialized = true;
@@ -462,6 +463,60 @@ const Browser = {
             this.searchQuery = e.target.value;
             this.search();
         });
+
+        // Esc w polu wyszukiwania czyści frazę (zostajemy w polu, widok wraca do przeglądania)
+        searchInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchInput.value) {
+                e.preventDefault();
+                this.clearSearch({ focus: 'input' });
+            }
+        });
+
+        document.getElementById('browser-search-clear')?.addEventListener('click', () => this.clearSearch({ focus: 'input' }));
+        document.getElementById('browser-search-scope-cb')?.addEventListener('change', (e) => {
+            this.searchInCategory = e.target.checked;
+            this.search();
+        });
+        this.syncSearchControls();
+    },
+
+    /** Przycisk „Wyczyść” w polu i przełącznik zakresu zależą od stanu: fraza i otwarta kategoria. */
+    syncSearchControls() {
+        const clearBtn = document.getElementById('browser-search-clear');
+        if (clearBtn) clearBtn.classList.toggle('hidden', !(this.searchQuery || '').length);
+        const scope = document.getElementById('browser-search-scope');
+        const cb = document.getElementById('browser-search-scope-cb');
+        const lab = document.getElementById('browser-search-scope-label');
+        const has = !!this.currentCategory;
+        if (scope) scope.classList.toggle('hidden', !has);
+        if (!has) this.searchInCategory = false;
+        if (cb) cb.checked = !!this.searchInCategory;
+        if (lab && has) lab.textContent = `Szukaj tylko w kategorii: ${this.categoryLabel()}`;
+    },
+
+    categoryLabel() {
+        if (!this.currentCategory) return '';
+        return legalCatLabel(((this.view === 'legal' ? '' : this.currentCategory + ' ') + (chapterNames[this.currentCategory] || this.currentCategory)).trim());
+    },
+
+    /**
+     * Czyści frazę i wraca do przeglądania w tym samym miejscu (kategoria albo lista kategorii).
+     * focus: 'input' (zostaje w polu) albo 'view' (pierwszy element przywróconego widoku).
+     */
+    clearSearch({ focus = 'input' } = {}) {
+        const searchInput = document.getElementById('browser-search');
+        const status = document.getElementById('browser-search-status');
+        this.searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        this.search({ quiet: true });
+        if (status) status.innerText = 'Wyszukiwanie wyczyszczone. Wrócono do przeglądania.';
+        if (focus === 'view') {
+            const target = this.currentCategory
+                ? document.getElementById('browser-current-category')
+                : document.querySelector('#browser-category-grid .browser-category-card');
+            if (target) { if (!target.hasAttribute('tabindex') && target.tagName !== 'A') target.tabIndex = -1; target.focus(); return; }
+        }
+        if (searchInput) searchInput.focus();
     },
 
     updateTitle(pageDetail) {
@@ -476,13 +531,13 @@ const Browser = {
     switchView(view) {
         this.view = view;
         this.currentCategory = null;
-        this.searchQuery = '';
+        this.searchInCategory = false;
         
         const btnLegal = document.getElementById('btn-view-legal');
         const btnTechnical = document.getElementById('btn-view-technical');
         const searchInput = document.getElementById('browser-search');
 
-        if (searchInput) searchInput.value = '';
+        if (searchInput) searchInput.value = this.searchQuery || '';
 
         if (view === 'legal') {
             btnLegal.classList.replace('outline', 'primary');
@@ -503,6 +558,9 @@ const Browser = {
         }
 
         this.renderCategories();
+        // Fraza zostaje po przełączeniu układu: szukamy ponownie, już w nowym układzie
+        if ((this.searchQuery || '').trim()) this.search({ quiet: true });
+        else this.syncSearchControls();
     },
 
     renderCategories() {
@@ -566,6 +624,7 @@ const Browser = {
         });
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
+        this.syncSearchControls();
     },
 
     transformLegalRequirement(m) {
@@ -597,7 +656,7 @@ const Browser = {
         this.renderRequirements();
     },
 
-    renderRequirements() {
+    renderRequirements({ quiet = false } = {}) {
         const grid = document.getElementById('browser-category-grid');
         const list = document.getElementById('browser-requirements-list');
         const breadcrumbs = document.getElementById('browser-breadcrumbs');
@@ -619,6 +678,7 @@ const Browser = {
         document.getElementById('browser-back-to-cats').addEventListener('click', (e) => {
             e.preventDefault();
             this.currentCategory = null;
+            this.searchInCategory = false;
             this.renderCategories();
             // Przywróć tytuł widoku głównego przeglądarki
             this.updateTitle(this.view === 'legal' ? 'Wymagania według Ustawy — Przeglądarka wymagań' : 'Wymagania według Normy EN 301 549 — Przeglądarka wymagań');
@@ -628,7 +688,7 @@ const Browser = {
         list.innerHTML = '<h2 id="browser-current-category" tabindex="-1" class="browser-current-category">' + legalCatLabel((this.currentCategory + ' ' + (chapterNames[this.currentCategory] || '')).trim()) + '</h2>';
         // Ustaw focus na nagłówku, aby narzędzia dostępności widziały od razu aktualny kontekst
         const catHeading = document.getElementById('browser-current-category');
-        if (catHeading) catHeading.focus();
+        if (catHeading && !quiet) catHeading.focus();
 
         // Filtruj słownik wg kategorii
         let reqs = [];
@@ -685,7 +745,8 @@ const Browser = {
         indicateNewTabLinks(list);
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
-        window.scrollTo({ top: list.getBoundingClientRect().top + window.pageYOffset - 150, behavior: 'smooth' });
+        if (!quiet) window.scrollTo({ top: list.getBoundingClientRect().top + window.pageYOffset - 150, behavior: 'smooth' });
+        this.syncSearchControls();
     },
 
     /**
@@ -873,13 +934,14 @@ const Browser = {
         return (this._searchIndexes[view] = { index: OZSearch.createIndex(docs), reqs });
     },
 
-    search() {
+    search({ quiet = false } = {}) {
         const searchStatus = document.getElementById('browser-search-status');
         const query = (this.searchQuery || '').trim();
+        this.syncSearchControls();
 
         if (!query) {
-            if (searchStatus) searchStatus.innerText = '';
-            if (this.currentCategory) this.renderRequirements();
+            if (searchStatus && !quiet) searchStatus.innerText = '';
+            if (this.currentCategory) this.renderRequirements({ quiet: true });
             else this.renderCategories();
             return;
         }
@@ -894,19 +956,42 @@ const Browser = {
         list.innerHTML = '';
 
         const { index, reqs } = this.getSearchIndex(this.view);
-        const found = index.search(query);
+        let ids = index.search(query);
+        const found = { ids: ids.ids, matches: ids.matches };
+        // Zakres „tylko w tej kategorii”: kategoria zostaje zapamiętana, więc po wyczyszczeniu wracamy do niej
+        const inCat = !!(this.searchInCategory && this.currentCategory);
+        if (inCat) {
+            found.ids = found.ids.filter(id => {
+                const item = reqs.get(id);
+                return this.view === 'legal'
+                    ? item.category === this.currentCategory
+                    : (id === this.currentCategory || id.startsWith(this.currentCategory + '.'));
+            });
+        }
         const LIMIT = 50;
         const shown = found.ids.slice(0, LIMIT);
         const n = found.ids.length;
 
-        if (searchStatus) {
-            if (n === 0) searchStatus.innerText = 'Brak wyników dla podanej frazy.';
-            else if (n > LIMIT) searchStatus.innerText = `Znaleziono ${n} ${OZSearch.pluralResults(n)}, wyświetlono ${LIMIT} najlepiej dopasowanych.`;
-            else searchStatus.innerText = `Znaleziono ${n} ${OZSearch.pluralResults(n)}.`;
-        }
+        const where = inCat ? ` w kategorii „${this.categoryLabel()}”` : '';
+        const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+        let summary;
+        if (n === 0) summary = 'Brak wyników';
+        else if (n > LIMIT) summary = `Znaleziono ${n} ${OZSearch.pluralResults(n)}, wyświetlono ${LIMIT} najlepiej dopasowanych`;
+        else summary = `Znaleziono ${n} ${OZSearch.pluralResults(n)}`;
+
+        if (searchStatus) searchStatus.innerText = n === 0 ? `Brak wyników dla podanej frazy${where}.` : `${summary}${where}.`;
+
+        // Widoczny pasek stanu: co szukamy, ile wyników i jak wrócić do przeglądania
+        list.innerHTML = `<div class="browser-search-summary">
+            <h2 id="browser-results-heading" class="browser-search-heading">Wyniki wyszukiwania</h2>
+            <p class="browser-search-summary-text">${summary} dla „${esc(query)}”${esc(where)}.
+            <button type="button" id="browser-search-back" class="browser-search-back">Wyczyść wyszukiwanie i wróć do przeglądania</button></p>
+        </div>`;
+        document.getElementById('browser-search-back').addEventListener('click', () => this.clearSearch({ focus: 'view' }));
 
         if (n === 0) {
-            list.innerHTML = '<p style="text-align: center; padding: 2rem;">Brak wyników dla podanej frazy.</p>';
+            list.insertAdjacentHTML('beforeend', `<div class="browser-no-results"><p>Nic nie znaleziono. Spróbuj:</p>
+                <ul><li>krótszej frazy lub jej początku,</li><li>sprawdzenia pisowni,</li><li>kodu przepisu, np. „Art. 7” albo „9.1.4.3”,</li>${inCat ? '<li>wyszukiwania we wszystkich kategoriach (odznacz „Szukaj tylko w kategorii”).</li>' : ''}</ul></div>`);
             return;
         }
 

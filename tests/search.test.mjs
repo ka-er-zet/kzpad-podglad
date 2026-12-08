@@ -227,3 +227,68 @@ test('przeglądarka: znaczniki HTML w zapytaniu są tekstem, nie są wstrzykiwan
     assert.equal(await p.locator('#browser-requirements-list img[src="x"]').count(), 0);
     assert.deepEqual(p.errors, []);
 });
+
+test('przeglądarka: przycisk Wyczyść, Esc i „wróć do przeglądania” przywracają widok i kontekst', async () => {
+    const p = await openBrowser();
+    assert.equal(await p.locator('#browser-search-clear').isVisible(), false, 'bez frazy brak przycisku');
+
+    // z listy kategorii: przycisk w polu
+    await search(p, 'kontrast');
+    assert.equal(await p.locator('#browser-search-clear').isVisible(), true);
+    assert.match(await p.textContent('#browser-results-heading'), /Wyniki wyszukiwania/);
+    assert.match(await p.textContent('.browser-search-summary-text'), /Znaleziono .* dla „kontrast”/);
+    await p.click('#browser-search-clear');
+    assert.equal(await p.inputValue('#browser-search'), '');
+    assert.equal(await p.locator('#browser-category-grid').isVisible(), true);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'browser-search', 'fokus zostaje w polu');
+
+    // Esc
+    await search(p, 'kontrast');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.inputValue('#browser-search'), '');
+    assert.equal(await p.locator('#browser-category-grid').isVisible(), true);
+
+    // „Wyczyść wyszukiwanie i wróć do przeglądania”: fokus na pierwszym elemencie widoku
+    await search(p, 'kontrast');
+    await p.click('#browser-search-back');
+    assert.equal(await p.inputValue('#browser-search'), '');
+    assert.equal(await p.locator('#browser-category-grid').isVisible(), true);
+    assert.equal(await p.evaluate(() => document.activeElement.classList.contains('browser-category-card')), true);
+    assert.deepEqual(p.errors, []);
+});
+
+test('przeglądarka: kategoria jest zapamiętana, zakres „tylko w tej kategorii” i brak wyników', async () => {
+    const p = await openBrowser();
+    await p.click('.browser-category-card >> nth=0');
+    await p.waitForSelector('#browser-current-category');
+    const heading = await p.textContent('#browser-current-category');
+    assert.equal(await p.locator('#browser-search-scope').isVisible(), true, 'zakres widoczny w kategorii');
+
+    await search(p, 'kontrast');
+    const all = (await cards(p)).length;
+    await p.check('#browser-search-scope-cb');
+    await p.waitForTimeout(150);
+    assert.ok((await cards(p)).length <= all);
+    assert.match(await p.textContent('.browser-search-summary-text'), /w kategorii/);
+
+    await search(p, 'zzzzqqqq');
+    assert.match(await p.textContent('.browser-no-results'), /krótszej frazy/);
+    assert.match(await p.textContent('.browser-no-results'), /wszystkich kategoriach/);
+
+    await p.click('#browser-search-back');
+    assert.equal(await p.textContent('#browser-current-category'), heading, 'powrót do tej samej kategorii');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'browser-current-category');
+    assert.equal(await p.inputValue('#browser-search'), '');
+    assert.deepEqual(p.errors, []);
+});
+
+test('przeglądarka: zmiana układu ustawa/norma zachowuje frazę', async () => {
+    const p = await openBrowser();
+    await search(p, 'kontrast');
+    await p.click('#btn-view-technical');
+    await p.waitForTimeout(200);
+    assert.equal(await p.inputValue('#browser-search'), 'kontrast');
+    assert.ok((await cards(p)).length > 0);
+    assert.match(await p.textContent('.browser-search-summary-text'), /„kontrast”/);
+    assert.deepEqual(p.errors, []);
+});

@@ -3166,3 +3166,36 @@ dialog .modal-body {
 .na-reason-error p, .na-reason-error span { margin: 0; }
 .assessment-section fieldset.na-reason .na-reason-error[hidden] { display: none; }
 .assessment-section fieldset.na-reason[aria-invalid="true"] { border: 3px solid var(--form-element-invalid-border-color); box-shadow: 0 0 12px rgba(255, 131, 131, 0.2); }
+
+/* Pole wyszukiwania w przeglądarce wymagań: własny przycisk czyszczenia (natywny krzyżyk bywa niewidoczny) */
+.browser-search-field { position: relative; }
+.browser-search-field #browser-search { padding-right: 2.75rem; margin-bottom: 0; }
+#browser-search::-webkit-search-cancel-button,
+#browser-search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.browser-search-clear {
+    position: absolute; top: 50%; right: 0.4rem; transform: translateY(-50%);
+    width: 2.25rem; height: 2.25rem; padding: 0; margin: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid transparent; border-radius: 6px;
+    color: var(--search-icon-color, inherit); cursor: pointer;
+}
+.browser-search-clear:hover { background: rgba(65, 84, 98, 0.1); }
+.browser-search-clear:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+.browser-search-clear.hidden { display: none; }
+.browser-search-clear i, .browser-search-clear svg { width: 1.1rem; height: 1.1rem; }
+.browser-search-scope { margin-top: 0.5rem; }
+.browser-search-scope.hidden { display: none; }
+.browser-search-scope label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: normal; margin: 0; }
+.browser-search-scope input[type="checkbox"] { margin: 0; }
+
+/* Pasek stanu wyników: co szukamy, ile wyników i jak wrócić do przeglądania */
+.browser-search-summary { margin: 0.5rem 0 1.25rem; }
+.browser-search-heading { margin: 0 0 0.25rem; }
+.browser-search-summary-text { margin: 0; }
+.browser-search-back {
+    display: inline; margin: 0 0 0 0.25rem; padding: 0; width: auto;
+    background: none; border: 0; color: var(--primary); text-decoration: underline; cursor: pointer; font: inherit;
+}
+.browser-search-back:hover { text-decoration-thickness: 2px; }
+.browser-search-back:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
+.browser-no-results { padding: 0.5rem 0 2rem; }
