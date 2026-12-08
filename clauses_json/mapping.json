@@ -258,7 +258,7 @@
       "id": "A07-01-02-c",
       "article": "Art. 7 ust. 1 pkt 2 lit. c",
       "category": "Informacje o produkcie (Art. 7)",
-      "requirement": "Instrukcje, o których mowa w pkt 2 są przedstawione w formatach tekstowych umożliwiających wykorzystanie ich w celu alternatywnej i wspomagającej komunikacji, które mogą być przedstawiane za pomocą więcej niż jednego kanału sensorycznego",
+      "requirement": "Instrukcje, o których mowa w pkt 2 są przedstawione w formatach tekstowych umożliwiających wykorzystanie ich w alternatywnej i wspomagającej komunikacji, które mogą być przedstawiane za pomocą więcej niż jednego kanału sensorycznego",
       "product_mappings": {
         "p01": "C.9.3.1.1; C.9.4.1.1; C.10.3.1.1; C.10.4.1.1; C.12.1.2",
         "p02": "C.9.3.1.1; C.9.4.1.1; C.10.3.1.1; C.10.4.1.1; C.12.1.2",
@@ -345,7 +345,7 @@
       "id": "A07-01-04",
       "article": "Art. 7 ust. 1 pkt 4",
       "category": "Informacje o produkcie (Art. 7)",
-      "requirement": "Informacje zawarte na opakowaniu produktu spełniają wymagania dostępności określone w pkt 1",
+      "requirement": "Informacje na opakowaniu produktu spełniają wymagania dostępności określone w pkt 1",
       "product_mappings": {
         "p01": "",
         "p02": null,
