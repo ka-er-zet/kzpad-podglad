@@ -612,6 +612,7 @@ const Browser = {
                     <i data-lucide="${cat.type === 'legal' ? 'scale' : 'book-open'}" aria-hidden="true"></i>
                 </div>
                 <span class="browser-category-name">${legalCatLabel(cat.name)}</span>
+                <i data-lucide="chevron-right" class="browser-category-chevron" aria-hidden="true"></i>
             `;
 
             card.addEventListener('click', (e) => {

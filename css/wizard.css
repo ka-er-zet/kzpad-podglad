@@ -2177,6 +2177,40 @@ h2.hero-card-title {
     height: 24px;
 }
 
+.browser-category-card {
+    position: relative;
+    padding-left: 2.25rem !important;
+    padding-right: 2.25rem !important;
+}
+
+.browser-category-chevron {
+    position: absolute;
+    right: 0.75rem;
+    /* na wysokości pierwszej linii nazwy kategorii, a nie środka wysokiej karty */
+    top: 4rem;
+    width: 20px;
+    height: 20px;
+    color: var(--secondary);
+    transition: transform 0.2s, color 0.2s;
+}
+
+.browser-category-card:hover .browser-category-chevron,
+.browser-category-card:focus .browser-category-chevron {
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .browser-category-chevron {
+        transition: none;
+    }
+
+    .browser-category-card:hover .browser-category-chevron,
+    .browser-category-card:focus .browser-category-chevron {
+        transform: none;
+    }
+}
+
 .browser-breadcrumbs {
     margin-bottom: 1.5rem;
 }
