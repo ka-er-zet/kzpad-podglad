@@ -950,24 +950,24 @@
     "id": "U.8.0.5.b",
     "title": "U.8.0.5.b Spójność funkcji (Art. 8 pkt 5 lit. b)",
     "preconditions": [
-      "Produkt posiada interfejs, po którym użytkownik może się poruszać i w którym może wprowadzać dane (np. strona internetowa, aplikacja, ekran terminala)."
+      "Produkt posiada interfejs, po którym użytkownik może się poruszać i w którym może wprowadzać dane (np. aplikacja, system operacyjny, ekran terminala)."
     ],
     "procedure": [
-      "Zgodnie z normą techniczną, ustawowy wymóg spójności ocenia się sprawdzając, czy interfejs zachowuje się w sposób przewidywalny. Weryfikuje się to na dwóch poziomach:",
-      "1. Przewidywalność działania (dla stron WWW, dokumentów i oprogramowania): Użytkownik przemieszczający się po interfejsie nie może być zaskakiwany. Samo najechanie na element (np. klawiaturą) lub wybranie opcji z listy nie może wywołać nagłej akcji, np. przeładowania ekranu lub wysłania formularza, bez wyraźnego polecenia zatwierdzającego.",
-      "2. Stały układ i nazewnictwo (tylko dla stron WWW): Elementy, które powtarzają się na wielu podstronach (np. menu główne, wyszukiwarka), muszą zawsze znajdować się w tym samym miejscu. Ponadto przyciski lub ikony, które robią dokładnie to samo, muszą zawsze nazywać się tak samo."
+      "Przepis wymaga zapewnienia spójności funkcji. Weryfikuje się ją dwoma sprawdzeniami:",
+      "1. **Przewidywalność działania:** użytkownik poruszający się po interfejsie nie może być zaskakiwany. Samo przejście do elementu (np. klawiaturą) lub wybranie opcji z listy nie może wywołać nagłej akcji, np. przeładowania ekranu, wysłania formularza albo otwarcia nowego okna, bez wyraźnego polecenia zatwierdzającego lub uprzedzenia.",
+      "2. **Stały układ i nazewnictwo:** elementy powtarzające się na wielu ekranach (menu, przyciski nawigacyjne, wyszukiwarka) są zawsze w tym samym miejscu, a przyciski i ikony wykonujące tę samą czynność mają zawsze tę samą nazwę lub oznaczenie."
     ],
     "evaluation": "Inspekcja i Testy funkcjonalne",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja przewidywalnego działania elementów (dla wszystkich interfejsów)",
-        "description": "**Metodyka:** Zgodność z kryteriami WCAG 3.2.1 oraz 3.2.2.\n**Działanie:** Użyj klawiatury (lub innego narzędzia nawigacji), aby wejść na przycisk lub pole w formularzu. Zaznacz pole wyboru lub zmień opcję na liście rozwijanej.\n**Sprawdzenie:** Czy samo wejście na dany element LUB sama zmiana opcji na liście powoduje, że strona nagle się odświeża, formularz sam się wysyła albo otwiera się nowe okno?\n**Interpretacja:** Jeśli system wykonuje takie duże zmiany automatycznie, bez uprzedzenia użytkownika lub bez kliknięcia przycisku typu „Zatwierdź”, wynik testu jest NEGATYWNY."
+        "title": "Przewidywalne działanie elementów interfejsu",
+        "description": "**Co sprawdzasz:** Czy samo przejście do elementu lub zmiana jego ustawienia nie powoduje nieoczekiwanej zmiany kontekstu.\n**Jak to sprawdzić:**\n1. Użyj klawiatury lub innego sposobu nawigacji (dotyk, przyciski), aby przejść na przycisk lub pole formularza.\n2. Zaznacz pole wyboru lub zmień opcję na liście rozwijanej, ale nie zatwierdzaj.\n3. Sprawdź, czy samo wejście na element albo sama zmiana opcji powoduje, że ekran nagle się odświeża, formularz sam się wysyła albo otwiera się nowe okno.\n**Wymaganie jest spełnione, jeżeli** takie zmiany następują dopiero po wyraźnym poleceniu użytkownika (np. po naciśnięciu przycisku „Zatwierdź”) albo użytkownik został o nich uprzedzony. Wynik jest negatywny, jeżeli produkt wykonuje je automatycznie, bez uprzedzenia i bez polecenia.\n**Podstawa:** Art. 8 pkt 5 lit. b ustawy; C.11.3.2.1 (po otrzymaniu fokusu) i C.11.3.2.2 (podczas wprowadzania danych)."
       },
       {
         "type": "test",
-        "title": "Weryfikacja stałości układu i nazw (wyłącznie dla stron internetowych)",
-        "description": "**Metodyka:** Zgodność z klauzulami 9.3.2.3 oraz 9.3.2.4 normy EN 301 549.\n**Działanie:** Sprawdź kilka różnych podstron w badanym serwisie internetowym.\n**Sprawdzenie:** \n- Czy menu główne lub pole wyszukiwarki znajdują się zawsze w tym samym miejscu i ułożone są w tej samej kolejności?\n- Czy przyciski wykonujące tę samą czynność nazywają się tak samo (np. czy zawsze jest to „Szukaj”, a nie, raz „Szukaj”, a innym razem „Znajdź”)?\n**Interpretacja:** Jeśli stałe elementy nawigacyjne (np. ikona menu, pole wyszukiwarki) nie są umieszczone w tych samych miejscach na różnych podstronach lub te same funkcje są nazywane różnymi słowami, interfejs jest niespójny i wynik testu jest NEGATYWNY."
+        "title": "Stały układ i nazewnictwo w interfejsie",
+        "description": "**Co sprawdzasz:** Czy elementy powtarzające się na wielu ekranach są w tych samych miejscach, a ta sama funkcja zawsze tak samo nazwana lub oznaczona.\n**Jak to sprawdzić:**\n1. Przejdź przez co najmniej kilka różnych ekranów lub widoków produktu (ekrany terminala, widoki aplikacji, ustawienia systemu).\n2. Sprawdź, czy elementy nawigacji i sterowania (menu, przyciski „Wstecz”, „Dalej”, „Anuluj”, wyszukiwarka) są na każdym ekranie w tym samym miejscu i w tej samej kolejności.\n3. Sprawdź, czy przyciski i ikony wykonujące tę samą czynność mają zawsze tę samą nazwę lub oznaczenie (np. zawsze „Szukaj”, a nie raz „Szukaj”, a raz „Znajdź”; ta sama ikona dla tej samej funkcji).\n**Wymaganie jest spełnione, jeżeli** stałe elementy nawigacji są w tych samych miejscach, a te same funkcje mają te same nazwy i oznaczenia. Wynik jest negatywny, jeżeli stałe elementy zmieniają miejsce lub te same funkcje są nazywane różnie.\n**Podstawa:** Art. 8 pkt 5 lit. b ustawy (operacjonalizacja zapisów ustawy). Dla stron internetowych odpowiadają temu C.9.3.2.3 (spójna nawigacja) i C.9.3.2.4 (spójna identyfikacja)."
       }
     ],
     "notes": [],
