@@ -2138,8 +2138,8 @@ h2.hero-card-title {
     width: 100%;
     margin: 0 !important;
     /* Wyzerowanie marginesów pico.css */
-    text-decoration: none;
-    /* Dla elementu <a> */
+    /* Element <a>: !important, bo ogólna reguła „#main-content a” przywraca podkreślenia (jak przy .hero-card) */
+    text-decoration: none !important;
 
     /* Resetuj style linków/przycisków */
     font-family: inherit;
@@ -2157,7 +2157,7 @@ h2.hero-card-title {
     transform: translateY(-4px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     color: var(--primary);
-    text-decoration: none;
+    text-decoration: none !important;
 }
 
 .browser-category-card .browser-category-name {
