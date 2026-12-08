@@ -1108,7 +1108,7 @@
             const cats = $$('.browser-category-card', grid);
             title = 'Kategorie';
             label = 'Kategorie wymagań';
-            items = cats.map((c, i) => `<li><a class="np-req-link np-browse-link" href="#" data-bcat="${i}"><span class="np-req-art">${esc((($('.browser-category-name', c) || {}).textContent || '').trim())}</span></a></li>`).join('');
+            items = cats.map((c, i) => `<li><a class="np-req-link np-browse-link np-browse-cat" href="#" data-bcat="${i}"><span class="np-req-art">${esc((($('.browser-category-name', c) || {}).textContent || '').trim())}</span><i data-lucide="chevron-right" class="np-browse-chevron" aria-hidden="true"></i></a></li>`).join('');
         }
         // Układ wymagań (wg ustawy / wg normy): to samo, co przełącznik na stronie; stan czytamy z niego
         const legal = !($('#btn-view-technical') && $('#btn-view-technical').getAttribute('aria-checked') === 'true');

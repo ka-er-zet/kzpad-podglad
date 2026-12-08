@@ -509,3 +509,8 @@ body.np-browse-mode [data-rail-group="sheet"] { display: none !important; }
 .np-panel .np-browse-find .np-item { padding-left: 0; }
 .np-panel .np-browse-find { margin: 0.5rem 0.5rem 0.6rem; }
 .np-panel .np-browse-find .np-item { margin: 0; padding-left: 0.6rem; padding-right: 0.6rem; }
+/* Kategorie w przeglądarce wymagań: strzałka w prawo = wejście w kategorię */
+.np-browse-link.np-browse-cat { flex-direction: row; align-items: center; gap: 0.5rem; }
+.np-browse-chevron { flex: none; width: 1rem; height: 1rem; margin-left: auto; align-self: center; color: var(--np-muted); transition: transform 0.15s; }
+.np-browse-link:hover .np-browse-chevron, .np-browse-link:focus-visible .np-browse-chevron { transform: translateX(2px); color: inherit; }
+@media (prefers-reduced-motion: reduce) { .np-browse-chevron { transition: none; } .np-browse-link:hover .np-browse-chevron, .np-browse-link:focus-visible .np-browse-chevron { transform: none; } }
