@@ -698,27 +698,27 @@
     "id": "U.8.0.1.e",
     "title": "U.8.0.1.e Rozwiązania alternatywne dla dźwięków (Art. 8 pkt 1 lit. e)",
     "preconditions": [
-      "Produkt wykorzystuje sygnały dźwiękowe (niebędące komunikacją głosową) do przekazywania informacji o statusie, komunikatów o błędach lub powiadomień systemowych (np. pikanie terminala po zakończeniu transakcji, dźwięk nowej wiadomości w aplikacji)."
+      "Produkt wykorzystuje sygnały dźwiękowe do przekazywania informacji, wskazania działania, które należy wykonać, wskazania konieczności reakcji ze strony użytkownika lub zaznaczenia pewnych elementów (np. pikanie terminala po zakończeniu transakcji, dźwięk nowej wiadomości w aplikacji, sygnał potwierdzenia wyboru)."
     ],
     "procedure": [
-      "Przepis ten nakłada obowiązek zapewnienia funkcjonalnych alternatyw dla zmysłu słuchu w odniesieniu do systemowych sygnałów dźwiękowych. Nie dotyczy on dwukierunkowej komunikacji ani mowy, które regulowane są odrębnymi przepisami.",
-      "Zgodnie z literalnym brzmieniem przepisu, weryfikację należy prowadzić opierając się na zakazie używania dźwięku jako jedynego nośnika informacji:",
-      "1. **Wizualizacja sygnałów statusu (Sprzęt i Funkcjonalność zamknięta):** Każdy emitowany przez sprzęt sygnał dźwiękowy niosący informacje operacyjne (ostrzeżenie, błąd, żądanie akcji, timeout) musi posiadać równoczesny, jednoznaczny i zrozumiały odpowiednik wizualny.",
-      "2. **Powiadomienia i instrukcje zmysłowe (Oprogramowanie):** Interfejs cyfrowy nie może polegać wyłącznie na sygnałach dźwiękowych w celu wezwania użytkownika do działania. Każdy dźwięk błędu lub powiadomienia musi posiadać alternatywę widoczną na ekranie."
+      "Przepis dotyczy produktów, które wykorzystują sygnały dźwiękowe. Ustawa wymienia cztery cele, dla których należy zapewnić rozwiązania alternatywne: przekazywanie informacji, wskazanie działania do wykonania, wskazanie konieczności reakcji ze strony użytkownika oraz zaznaczanie pewnych elementów.",
+      "Weryfikację prowadzi się osobno dla sprzętu i dla oprogramowania:",
+      "1. **Sprzęt i funkcjonalność zamknięta:** każdy sygnał dźwiękowy niosący informację operacyjną (ostrzeżenie, błąd, żądanie akcji, timeout, potwierdzenie wyboru) musi mieć równoczesny, jednoznaczny i zrozumiały odpowiednik wizualny (komunikat na ekranie lub sygnalizacja diodą).",
+      "2. **Oprogramowanie:** interfejs nie może polegać wyłącznie na dźwięku, aby wezwać użytkownika do działania, przekazać mu informację lub pokazać zaznaczenie. Każdy dźwięk błędu lub powiadomienia musi mieć alternatywę widoczną na ekranie."
     ],
     "evaluation": "Inspekcja i Testy funkcjonalne",
     "checklist": [
-  {
-    "type": "test",
-    "title": "Weryfikacja wizualizacji sygnałów statusu (Sprzęt i Funkcjonalność zamknięta)",
-    "description": "**Metodyka przeprowadzenia testu:**\nTest weryfikuje, czy sygnały dźwiękowe generowane przez urządzenie (błędy, powiadomienia, ostrzeżenia) posiadają swój jednoznaczny wizualny odpowiednik.\n\n**Procedura badawcza:**\n1. Należy celowo doprowadzić do sytuacji, w której urządzenie standardowo emituje dźwięk ostrzegawczy lub informacyjny. Przykłady sytuacji mogących wywołać błąd urządzenia wraz z opisami jego zachowania (wydawanymi dźwiękami) można zazwyczaj odnaleźć w dołączonej dokumentacji/instrukcji obsługi.\n2. Należy zaobserwować reakcję interfejsu wizualnego w dokładnym momencie pojawienia się sygnału dźwiękowego.\n\n**Kryterium oceny:**\nNależy zweryfikować, czy równolegle z dźwiękiem pojawia się adekwatny komunikat tekstowy na ekranie (np. \"Odbierz kartę\", \"Błędny PIN\"), czy też w widoczny sposób miga dedykowana dioda LED (np. czytnik karty) informująca o konieczności podjęcia akcji. Jeżeli urządzenie wyłącznie emituje dźwięk (np. powtarzający się sygnał pikania) bez jakiejkolwiek zmiany na interfejsie wizualnym, wynik testu jest negatywny."
-  },
-  {
-    "type": "test",
-    "title": "Weryfikacja alternatyw dla powiadomień i dźwięków systemowych (Oprogramowanie)",
-    "description": "**Metodyka przeprowadzenia testu:**\nTest ocenia, czy oprogramowanie nie opiera się wyłącznie na sygnałach dźwiękowych do przekazywania informacji lub wymuszania reakcji użytkownika.\n\n**Procedura badawcza:**\n1. Należy zidentyfikować w badanej aplikacji lub systemie operacyjnym powiadomienia dźwiękowe oznaczające np. nadejście nowej informacji (dźwięk dzwonka wiadomości), błąd systemowy (dźwięk blokady) lub komunikaty wymagające reakcji ze względu na upływający czas.\n2. Należy wyciszyć urządzenie (wyłączyć dźwięk systemowy/głośniki) i powtórzyć akcję wywołującą dany sygnał dźwiękowy.\n3. Należy zweryfikować interfejs graficzny pod kątem pojawienia się w tym samym czasie widocznego komunikatu o stanie (np. wyskakujące okienko, widoczna zmiana ikony, wskaźnik błędu w formularzu).\n\n**Kryterium oceny:**\nJeżeli informacja systemowa przekazywana jest do użytkownika wyłącznie poprzez odegrywanie pliku dźwiękowego i nie posiada żadnej widocznej alternatywy ekranowej, wymóg uznaje się za niespełniony."
-  }
-],
+      {
+        "type": "test",
+        "title": "Sygnały dźwiękowe a odpowiednik wizualny (sprzęt i funkcjonalność zamknięta)",
+        "description": "**Co sprawdzasz:** Czy sygnały dźwiękowe emitowane przez urządzenie mają równoczesny, zrozumiały odpowiednik wizualny.\n**Jak to sprawdzić:**\n1. Zbierz z dokumentacji lub instrukcji obsługi sytuacje, w których urządzenie emituje dźwięk (błąd, ostrzeżenie, timeout, wezwanie do akcji, potwierdzenie), wraz z opisem dźwięków.\n2. Doprowadź celowo do każdej z tych sytuacji.\n3. W chwili pojawienia się dźwięku obserwuj interfejs wizualny: czy równolegle pojawia się komunikat tekstowy na ekranie (np. „Odbierz kartę”, „Błędny PIN”) albo miga dedykowana dioda (np. przy czytniku karty) informująca o konieczności działania.\n4. Sprawdź także dźwięki potwierdzające wybór lub zaznaczenie (np. sygnał po naciśnięciu przycisku, po odczycie karty): czy zmiana stanu elementu lub komunikat pokazuje to samo wizualnie.\n**Wymaganie jest spełnione, jeżeli** każdy sygnał dźwiękowy niosący informację, wskazujący działanie, wymagający reakcji albo potwierdzający wybór ma równoczesny odpowiednik wizualny. Wynik jest negatywny, jeżeli urządzenie samo emituje dźwięk (np. powtarzające się piknięcia) bez zmiany na interfejsie wizualnym.\n**Podstawa:** Art. 8 pkt 1 lit. e ustawy; C.5.1.5 (wyjście wizualne dla informacji dźwiękowych)."
+      },
+      {
+        "type": "test",
+        "title": "Alternatywy dla powiadomień i dźwięków systemowych (oprogramowanie)",
+        "description": "**Co sprawdzasz:** Czy oprogramowanie nie opiera się wyłącznie na dźwięku, aby przekazać informację, wezwać do działania lub wymusić reakcję.\n**Jak to sprawdzić:**\n1. Zidentyfikuj w aplikacji lub systemie powiadomienia dźwiękowe: nowa informacja (dźwięk wiadomości), błąd systemowy (dźwięk blokady), komunikaty wymagające reakcji w określonym czasie, dźwięki potwierdzające wybór lub zaznaczenie elementu.\n2. Wycisz urządzenie (wyłącz dźwięk systemowy i głośniki) i powtórz czynność wywołującą każdy sygnał.\n3. Sprawdź, czy w tym samym czasie pojawia się widoczny komunikat o stanie (np. okienko, zmiana ikony, wskaźnik błędu w formularzu, zmiana stanu zaznaczonego elementu).\n**Wymaganie jest spełnione, jeżeli** każda informacja i każde wezwanie do reakcji przekazywane dźwiękiem ma widoczną alternatywę na ekranie. Wynik jest negatywny, jeżeli informacja jest przekazywana wyłącznie przez odtworzenie dźwięku, bez widocznej alternatywy.\n**Podstawa:** Art. 8 pkt 1 lit. e ustawy; C.11.1.3.3 (właściwości zmysłowe: instrukcje nie opierają się wyłącznie na dźwięku) i C.11.1.1.1.1 (treść nietekstowa)."
+      }
+    ],
     "notes": [],
     "form": {},
     "category": "accessibility_requirements"
