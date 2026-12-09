@@ -3195,7 +3195,7 @@ function renderTestCard(clauseId, testObj, testIndex) {
 /** Początek grupy testów (np. wytyczna WCAG): zwijany blok z licznikiem ocenionych testów (uzupełnia go updateTestGroups). */
 function renderTestGroupStart(group, total) {
     const name = escapeHtml(group);
-    return `<details class="test-group" open data-total="${total}">
+    return `<details class="test-group" data-total="${total}">
         <summary class="test-group-summary"><span class="test-group-title">${name}</span><span class="test-group-progress">ocenione 0 z ${total}</span></summary>
         <div class="test-group-body">`;
 }
@@ -3211,7 +3211,7 @@ function renderTestToolbar(clauseId, total) {
             <label><input type="radio" name="test-filter-${safe}" value="unrated"> Bez oceny</label>
             <label><input type="radio" name="test-filter-${safe}" value="fail"> Niespełnione</label>
         </fieldset>
-        <button type="button" class="outline secondary test-groups-toggle" data-state="open">Zwiń grupy</button>
+        <button type="button" class="outline secondary test-groups-toggle" data-state="closed">Rozwiń grupy</button>
     </div>`;
 }
 

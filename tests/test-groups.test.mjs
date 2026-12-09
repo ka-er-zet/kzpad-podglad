@@ -41,7 +41,8 @@ test('A7: grupy testów z licznikami, filtr i zwijanie', async () => {
     assert.equal(await row.locator('.checklist-test-item[data-test-id]').count(), 50, '50 testów');
     assert.equal(await row.locator('.test-group-title').first().textContent(), '1.1 Alternatywy tekstowe');
     assert.match(await row.locator('.test-toolbar-progress').textContent(), /Ocenione 0 z 50 testów/);
-    assert.equal(await row.locator('.test-group[open]').count(), 13, 'grupy otwarte na start');
+    assert.equal(await row.locator('.test-group[open]').count(), 0, 'grupy zwinięte na start');
+    assert.equal((await row.locator('.test-groups-toggle').textContent()).trim(), 'Rozwiń grupy');
     // każdy test w dokładnie jednej grupie
     assert.equal(await row.evaluate((r) => [...r.querySelectorAll('.checklist-test-item[data-test-id]')].every((c) => c.closest('.test-group'))), true);
 
@@ -62,12 +63,12 @@ test('A7: grupy testów z licznikami, filtr i zwijanie', async () => {
     assert.equal(await row.locator('.checklist-test-item[hidden]').count(), 0);
     assert.equal(await row.locator('.test-group[hidden]').count(), 0);
 
-    // zwijanie wszystkich grup
-    await row.locator('.test-groups-toggle').click();
-    assert.equal(await row.locator('.test-group[open]').count(), 0);
-    assert.equal((await row.locator('.test-groups-toggle').textContent()).trim(), 'Rozwiń grupy');
+    // rozwijanie i zwijanie wszystkich grup
     await row.locator('.test-groups-toggle').click();
     assert.equal(await row.locator('.test-group[open]').count(), 13);
+    assert.equal((await row.locator('.test-groups-toggle').textContent()).trim(), 'Zwiń grupy');
+    await row.locator('.test-groups-toggle').click();
+    assert.equal(await row.locator('.test-group[open]').count(), 0);
 
     // zapis i wczytanie: liczniki odtwarzane
     const json = await saveJson(p);
