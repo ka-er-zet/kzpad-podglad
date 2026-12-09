@@ -326,17 +326,17 @@
       {
         "type": "test",
         "title": "Warstwa tekstowa instrukcji: zaznaczanie i odczyt znaków",
-        "description": "**Co sprawdzasz:** Czy tekst instrukcji jest dostępny jako surowy tekst (ciąg znaków Unicode), który może przetworzyć oprogramowanie AAC.\n**Jak to sprawdzić:**\n1. Uzasadnienie: oprogramowanie do komunikacji alternatywnej i wspomagającej (AAC), w tym syntezatory mowy i aplikacje zamieniające tekst na piktogramy, wymaga dostępu do surowego tekstu. Nie interpretuje formatowania wizualnego (kolorów, krojów czcionek), lecz przetwarza kod znaków. Zaawansowane edytory (np. Microsoft Word) potrafią podczas wklejania przenosić ukryte warstwy graficzne i style albo automatycznie korygować błędy, co może zamaskować faktyczne problemy z kodowaniem pliku. Środowisko czysto tekstowe pokazuje dokładnie to, co otrzyma oprogramowanie AAC.\n2. Otwórz badaną instrukcję i spróbuj zaznaczyć kursorem dowolny, dłuższy fragment tekstu.\n3. Skopiuj zaznaczony fragment i wklej go do środowiska obsługującego wyłącznie czysty tekst (plain text). Może to być systemowy notatnik albo zaawansowany edytor (np. Word), pod warunkiem bezwzględnego użycia funkcji „Wklej bez formatowania” / „Zachowaj tylko tekst”.\n4. Sprawdź, czy wklejony fragment jest czytelny dla człowieka i poprawny semantycznie: czy zachowane są polskie znaki diakrytyczne oraz naturalne spacje między wyrazami.\n**Wymaganie jest spełnione, jeżeli** tekst da się zaznaczyć, a po wklejeniu do edytora czystego tekstu jest czytelny i poprawny. Wynik jest negatywny, jeżeli: (1) tekstu nie da się zaznaczyć (dokument jest spłaszczoną grafiką lub skanem), albo (2) po wklejeniu widoczne są błędy kodowania („krzaki”, zlane wyrazy, przypadkowe ciągi liter, cyfr lub symboli). W obu przypadkach format blokuje maszynowy odczyt tekstu, co uniemożliwia użycie dokumentu w komunikacji alternatywnej i wspomagającej.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; warunek solidności technicznej: C.9.4.1.1 i C.10.4.1.1 (dla HTML i XML uznawane za spełnione); operacjonalizacja zapisów ustawy."
+        "description": "**Co sprawdzasz:** Czy tekst instrukcji jest dostępny jako surowy tekst (ciąg znaków Unicode), który może przetworzyć oprogramowanie AAC.\n**Jak to sprawdzić:**\n1. Uzasadnienie: oprogramowanie do komunikacji alternatywnej i wspomagającej (AAC), w tym syntezatory mowy i aplikacje zamieniające tekst na piktogramy, wymaga dostępu do surowego tekstu. Nie interpretuje formatowania wizualnego (kolorów, krojów czcionek), lecz przetwarza kod znaków. Zaawansowane edytory (np. Microsoft Word) potrafią podczas wklejania przenosić ukryte warstwy graficzne i style albo automatycznie korygować błędy, co może zamaskować faktyczne problemy z kodowaniem pliku. Środowisko czysto tekstowe pokazuje dokładnie to, co otrzyma oprogramowanie AAC.\n2. Otwórz badaną instrukcję i spróbuj zaznaczyć kursorem dowolny, dłuższy fragment tekstu.\n3. Skopiuj zaznaczony fragment i wklej go do środowiska obsługującego wyłącznie czysty tekst (plain text). Może to być systemowy notatnik albo zaawansowany edytor (np. Word), pod warunkiem bezwzględnego użycia funkcji „Wklej bez formatowania” / „Zachowaj tylko tekst”.\n4. Sprawdź, czy wklejony fragment jest czytelny dla człowieka i poprawny semantycznie: czy zachowane są polskie znaki diakrytyczne oraz naturalne spacje między wyrazami.\n**Wymaganie jest spełnione, jeżeli** tekst da się zaznaczyć, a po wklejeniu do edytora czystego tekstu jest czytelny i poprawny. Wynik jest negatywny, jeżeli: (1) tekstu nie da się zaznaczyć (dokument jest spłaszczoną grafiką lub skanem), albo (2) po wklejeniu widoczne są błędy kodowania („krzaki”, zlane wyrazy, przypadkowe ciągi liter, cyfr lub symboli). W obu przypadkach format blokuje maszynowy odczyt tekstu, co uniemożliwia użycie dokumentu w komunikacji alternatywnej i wspomagającej.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; C.12.1.2 (dokumentacja w formie elektronicznej zgodna z rozdziałami 9 lub 10); warunek solidności technicznej: C.9.4.1.1 i C.10.4.1.1 (dla HTML i XML uznawane za spełnione); operacjonalizacja zapisów ustawy."
       },
       {
         "type": "test",
         "title": "Określenie języka instrukcji",
-        "description": "**Co sprawdzasz:** Czy dokument ma programowo zadeklarowany język, zgodny z faktyczną treścią.\n**Jak to sprawdzić:**\n1. Instrukcja na stronie internetowej (HTML), wariant z narzędziem: uruchom rozszerzenie WAVE lub IBM Accessibility Checker. Narzędzia te automatycznie sprawdzają obecność i poprawność atrybutu języka w głównym znaczniku dokumentu, więc nie trzeba ręcznie przeszukiwać kodu.\n2. Instrukcja na stronie internetowej (HTML), wariant bez narzędzia (gdy skanowanie automatyczne jest wykluczone): wywołaj opcję „Zbadaj” w przeglądarce, przewiń strukturę drzewa dokumentu (DOM) na samą górę i znajdź znacznik <html>. Sprawdź, czy ma poprawny atrybut języka (np. <html lang=\"pl\"> lub <html lang=\"pl-PL\">).\n3. Dokument PDF: otwórz plik w czytniku (np. Adobe Acrobat) i przejdź do właściwości dokumentu (Plik, Właściwości, zakładka Zaawansowane, sekcja Opcje czytania). Sprawdź wartość w polu „Język”.\n4. Plik edytora tekstu (DOCX, ODT, RTF): otwórz plik w kompatybilnym edytorze, zaznacz treść i sprawdź język na dolnym pasku stanu programu lub we właściwościach pliku.\n5. Plik czysto tekstowy (TXT): ten format z definicji nie obsługuje programowej deklaracji języka, więc wynik jest z góry negatywny.\n6. Plik Markdown (MD): sprawdź, czy jest nagłówek YAML lub znaczniki HTML z atrybutem „lang”.\n7. We wszystkich formatach porównaj zadeklarowany język z faktycznym językiem treści.\n**Wymaganie jest spełnione, jeżeli** język jest zdefiniowany programowo i zgodny z faktyczną treścią tekstu. Brak zdefiniowanego języka lub język niezgodny z treścią oznacza wynik negatywny.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; C.9.3.1.1 (język strony) i C.10.3.1.1 (język dokumentu)."
+        "description": "**Co sprawdzasz:** Czy dokument ma programowo zadeklarowany język, zgodny z faktyczną treścią.\n**Jak to sprawdzić:**\n1. Instrukcja na stronie internetowej (HTML), wariant z narzędziem: uruchom rozszerzenie WAVE lub IBM Accessibility Checker. Narzędzia te automatycznie sprawdzają obecność i poprawność atrybutu języka w głównym znaczniku dokumentu, więc nie trzeba ręcznie przeszukiwać kodu.\n2. Instrukcja na stronie internetowej (HTML), wariant bez narzędzia (gdy skanowanie automatyczne jest wykluczone): wywołaj opcję „Zbadaj” w przeglądarce, przewiń strukturę drzewa dokumentu (DOM) na samą górę i znajdź znacznik <html>. Sprawdź, czy ma poprawny atrybut języka (np. <html lang=\"pl\"> lub <html lang=\"pl-PL\">).\n3. Dokument PDF: otwórz plik w czytniku (np. Adobe Acrobat) i przejdź do właściwości dokumentu (Plik, Właściwości, zakładka Zaawansowane, sekcja Opcje czytania). Sprawdź wartość w polu „Język”.\n4. Plik edytora tekstu (DOCX, ODT, RTF): otwórz plik w kompatybilnym edytorze, zaznacz treść i sprawdź język na dolnym pasku stanu programu lub we właściwościach pliku.\n5. Plik czysto tekstowy (TXT): ten format z definicji nie obsługuje programowej deklaracji języka, więc wynik jest z góry negatywny.\n6. Plik Markdown (MD): sprawdź, czy jest nagłówek YAML lub znaczniki HTML z atrybutem „lang”.\n7. We wszystkich formatach porównaj zadeklarowany język z faktycznym językiem treści.\n**Wymaganie jest spełnione, jeżeli** język jest zdefiniowany programowo i zgodny z faktyczną treścią tekstu. Brak zdefiniowanego języka lub język niezgodny z treścią oznacza wynik negatywny.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; C.12.1.2 (dokumentacja w formie elektronicznej zgodna z rozdziałami 9 lub 10), C.9.3.1.1 (język strony) i C.10.3.1.1 (język dokumentu)."
       },
       {
         "type": "test",
         "title": "Uprawnienie do odczytu instrukcji przez technologie wspomagające",
-        "description": "**Co sprawdzasz:** Czy zabezpieczenia pliku PDF nie blokują odczytu tekstu przez technologie wspomagające.\n**Jak to sprawdzić:**\n1. Kontekst: twórcy dokumentów cyfrowych (szczególnie PDF) często stosują zabezpieczenia (DRM) lub hasła, które blokują kopiowanie, edycję lub drukowanie tekstu, aby chronić prawa autorskie. Całkowite zablokowanie pobierania tekstu odcina jednak dostęp programom asystującym, dlatego standard PDF ma osobne uprawnienie „Kopiowanie zawartości w celu zapewnienia dostępności” (ang. Content copying for accessibility). Jego włączenie pozwala technologiom asystującym pobrać tekst programowo przez interfejsy API, nawet jeżeli zwykłe kopiowanie (Ctrl+C) jest zablokowane.\n2. Technologie wspomagające (AT) to oprogramowanie instalowane przez użytkownika w celu kompensacji niepełnosprawności, które do działania wymaga dostępu do warstwy tekstowej dokumentu. Należą do nich: oprogramowanie AAC (np. programy zamieniające tekst na sekwencje piktogramów lub symboli), czytniki ekranu dla osób niewidomych (np. NVDA, JAWS, Narrator, VoiceOver), programy odczytujące tekst głosem i syntezatory mowy (Text-to-Speech) dla osób z dysleksją lub zaburzeniami poznawczymi oraz linijki brajlowskie, które zamieniają cyfrowy kod znaków na wypukłe punkty.\n3. Dotyczy instrukcji w formacie PDF. Dla formatów bez takiego uprawnienia (HTML, TXT, Markdown) test nie dotyczy.\n4. Otwórz właściwości zabezpieczeń pliku (np. w darmowym Adobe Acrobat Reader: Plik, Właściwości, zakładka Zabezpieczenia, Podsumowanie ograniczeń dokumentu).\n5. Znajdź parametr „Kopiowanie zawartości w celu zapewnienia dostępności” (lub o podobnej nazwie, zależnie od użytego czytnika) i sprawdź jego status.\n**Wymaganie jest spełnione, jeżeli** uprawnienie „Kopiowanie zawartości w celu zapewnienia dostępności” jest dozwolone. Status „Niedozwolone” lub „Zablokowane” oznacza wynik negatywny, bo tworzy barierę techniczną: narzędzia AAC i czytniki ekranu nie otrzymają zgody na odczyt kodu znaków, co uniemożliwia przetworzenie treści.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; norma EN 301 549 nie ma odpowiednika tego uprawnienia wprost; test wynika z ustawy (format umożliwiający wykorzystanie przez technologie wspomagające); operacjonalizacja zapisów ustawy."
+        "description": "**Co sprawdzasz:** Czy zabezpieczenia pliku PDF nie blokują odczytu tekstu przez technologie wspomagające.\n**Jak to sprawdzić:**\n1. Kontekst: twórcy dokumentów cyfrowych (szczególnie PDF) często stosują zabezpieczenia (DRM) lub hasła, które blokują kopiowanie, edycję lub drukowanie tekstu, aby chronić prawa autorskie. Całkowite zablokowanie pobierania tekstu odcina jednak dostęp programom asystującym, dlatego standard PDF ma osobne uprawnienie „Kopiowanie zawartości w celu zapewnienia dostępności” (ang. Content copying for accessibility). Jego włączenie pozwala technologiom asystującym pobrać tekst programowo przez interfejsy API, nawet jeżeli zwykłe kopiowanie (Ctrl+C) jest zablokowane.\n2. Technologie wspomagające (AT) to oprogramowanie instalowane przez użytkownika w celu kompensacji niepełnosprawności, które do działania wymaga dostępu do warstwy tekstowej dokumentu. Należą do nich: oprogramowanie AAC (np. programy zamieniające tekst na sekwencje piktogramów lub symboli), czytniki ekranu dla osób niewidomych (np. NVDA, JAWS, Narrator, VoiceOver), programy odczytujące tekst głosem i syntezatory mowy (Text-to-Speech) dla osób z dysleksją lub zaburzeniami poznawczymi oraz linijki brajlowskie, które zamieniają cyfrowy kod znaków na wypukłe punkty.\n3. Dotyczy instrukcji w formacie PDF. Dla formatów bez takiego uprawnienia (HTML, TXT, Markdown) test nie dotyczy.\n4. Otwórz właściwości zabezpieczeń pliku (np. w darmowym Adobe Acrobat Reader: Plik, Właściwości, zakładka Zabezpieczenia, Podsumowanie ograniczeń dokumentu).\n5. Znajdź parametr „Kopiowanie zawartości w celu zapewnienia dostępności” (lub o podobnej nazwie, zależnie od użytego czytnika) i sprawdź jego status.\n**Wymaganie jest spełnione, jeżeli** uprawnienie „Kopiowanie zawartości w celu zapewnienia dostępności” jest dozwolone. Status „Niedozwolone” lub „Zablokowane” oznacza wynik negatywny, bo tworzy barierę techniczną: narzędzia AAC i czytniki ekranu nie otrzymają zgody na odczyt kodu znaków, co uniemożliwia przetworzenie treści.\n**Podstawa:** Art. 7 ust. 1 pkt 2 lit. c ustawy; C.12.1.2 (dokumentacja w formie elektronicznej zgodna z rozdziałami 9 lub 10); norma EN 301 549 nie ma odpowiednika tego uprawnienia wprost; test wynika z ustawy (format umożliwiający wykorzystanie przez technologie wspomagające); operacjonalizacja zapisów ustawy."
       }
     ],
     "notes": [],
@@ -548,7 +548,7 @@
       {
         "type": "test",
         "title": "Wizualny wskaźnik, że rozmówca mówi",
-        "description": "**Co sprawdzasz:** Czy osoba niesłysząca otrzymuje wizualną informację o tym, że rozmówca w danej chwili mówi.\n**Jak to sprawdzić:** Potrzebujesz drugiego urządzenia (np. własnego telefonu, drugiego tabletu lub terminala referencyjnego), z którego wyślesz sygnał do badanego produktu.\n1. Z drugiego urządzenia nawiąż z badanym produktem dwukierunkowe połączenie głosowe lub wideo. W terminalu z funkcją „połącz z konsultantem” nawiąż rozmowę z konsultantem.\n2. Podczas połączenia mów do mikrofonu drugiego urządzenia (albo poproś konsultanta, by mówił).\n3. Obserwuj wyłącznie ekran lub panel badanego produktu, nie sugerując się dźwiękiem, i sprawdź, czy reaguje na przesyłany dźwięk.\n**Wymaganie jest spełnione, jeżeli** na badanym urządzeniu w czasie rzeczywistym pojawia się i znika wizualny wskaźnik aktywności dźwiękowej rozmówcy (np. migająca ikona mikrofonu, pulsująca kropka, dynamicznie podświetlający się awatar). Brak takiego wskaźnika oznacza wynik negatywny.\n**Podstawa:** Art. 8 pkt 1 lit. a ustawy; C.6.2.2.4 (wizualny wskaźnik audio połączonego z RTT) i C.6.5.5 (wizualny wskaźnik audio połączonego z wideo)."
+        "description": "**Co sprawdzasz:** Czy osoba niesłysząca otrzymuje wizualną informację o tym, że rozmówca w danej chwili mówi.\n**Jak to sprawdzić:** Potrzebujesz drugiego urządzenia (np. własnego telefonu, drugiego tabletu lub terminala referencyjnego), z którego wyślesz sygnał do badanego produktu.\n1. Z drugiego urządzenia nawiąż z badanym produktem dwukierunkowe połączenie głosowe lub wideo. W terminalu z funkcją „połącz z konsultantem” nawiąż rozmowę z konsultantem.\n2. Podczas połączenia mów do mikrofonu drugiego urządzenia (albo poproś konsultanta, by mówił).\n3. Obserwuj wyłącznie ekran lub panel badanego produktu, nie sugerując się dźwiękiem, i sprawdź, czy reaguje na przesyłany dźwięk.\n**Wymaganie jest spełnione, jeżeli** na badanym urządzeniu w czasie rzeczywistym pojawia się i znika wizualny wskaźnik aktywności dźwiękowej rozmówcy (np. migająca ikona mikrofonu, pulsująca kropka, dynamicznie podświetlający się awatar). Brak takiego wskaźnika oznacza wynik negatywny.\n**Podstawa:** Art. 8 pkt 1 lit. a ustawy; C.6.2.2.4 (wizualny wskaźnik audio połączonego z RTT; stosuj, gdy produkt obsługuje RTT) i C.6.5.5 (wizualny wskaźnik audio połączonego z wideo; stosuj, gdy produkt obsługuje wideo). Dla produktów bez RTT i wideo, w tym terminali z funkcją „połącz z konsultantem”: operacjonalizacja zapisów ustawy."
       },
       {
         "type": "test",
@@ -857,27 +857,27 @@
     "category": "accessibility_requirements"
   },
    "U.8.0.3": {
-    "id": "U.8.0.3",
-    "title": "U.8.0.3 Ograniczenie ataków padaczki wywołanych światłem (fotogennej) (Art. 8 pkt 3)",
-    "preconditions": [
-      "Produkt posiada wyświetlacz lub elementy świetlne, które mogą migać, pulsować lub wyświetlać dynamiczne treści (wideo, animacje, reklamy)."
-    ],
-    "procedure": [
-      "Przepis wymaga, by zastosowane rozwiązania ograniczały prawdopodobieństwo wywołania ataków padaczki fotogennej. Nie jest to zakaz migania w ogóle: sprawdza się, czy produkt nie zawiera elementów migających częściej niż 3 razy na sekundę, chyba że błysk jest poniżej progów powierzchni i kontrastu (z szerszą ochroną przed błyskami czerwonymi).",
-      "Weryfikacja jest dwupoziomowa: oględziny (miganie wolne, do 2 błysków na sekundę, to wynik pozytywny; miganie szybkie wymaga porównania powierzchni z progiem), a analiza narzędziem PEAT tylko przy wątpliwościach, efekcie stroboskopowym lub błyskach czerwonych."
-    ],
-    "evaluation": "Inspekcja i testy z użyciem narzędzi analitycznych",
-    "checklist": [
-      {
-        "type": "test",
-        "title": "Częstotliwość i parametry błysków",
-        "description": "**Co sprawdzasz:** Czy elementy migające, pulsujące lub gwałtownie zmieniające jasność nie przekraczają progów, które mogą wywołać atak padaczki fotogennej.\n**Narzędzia:** Linijka lub miara; do pomiaru klatkowego telefon nagrywający w 30 klatkach na sekundę (fps); do analizy specjalistycznej narzędzie PEAT (Photosensitive Epilepsy Analysis Tool, https://trace.umd.edu/peat/).\n**Jak to sprawdzić:**\n1. Zidentyfikuj w interfejsie lub na urządzeniu wszystkie elementy, które migają, pulsują lub gwałtownie zmieniają jasność (np. bannery, alarmy, filmy, animacje, diody i wskaźniki).\n2. Oceń częstotliwość na oko. Błyskiem jest jeden cykl rozjaśnienia i ściemnienia. Przyjmij trzy strefy:\n   - miganie wolne: nie częściej niż 2 błyski na sekundę (cykl trwa co najmniej 0,5 s, np. równo raz na sekundę lub raz na 2 sekundy). Wynik dla tego elementu: pozytywny, bez dalszej analizy;\n   - miganie szybkie: wyraźnie częściej niż 3 błyski na sekundę lub efekt stroboskopowy. Przejdź do kroku 3;\n   - miganie pośrednie lub niepewne (około 2–3 błyski na sekundę): przejdź do kroku 4.\n3. Dla migania szybkiego zmierz powierzchnię migającego obszaru i porównaj z progiem dla odległości, z jakiej użytkownik patrzy na ekran (tabela poniżej). Jeżeli powierzchnia jest większa od progu, wynik jest negatywny. Jeżeli jest wyraźnie mniejsza, a błysk nie dotyczy nasyconej czerwieni, wynik jest pozytywny. Jeżeli błysk przechodzi do nasyconej czerwieni lub z niej (czerwień jest traktowana surowiej), albo wynik jest wątpliwy, przejdź do kroku 4.\n4. Pomiar klatkowy: nagraj element telefonem w 30 fps i obejrzyj nagranie klatka po klatce. Jedna sekunda to 30 klatek. Jeżeli w ciągu 30 klatek zachodzi więcej niż 3 pełne cykle rozjaśnienia i ściemnienia, a powierzchnia przekracza próg z tabeli, wymaganie nie jest spełnione.\n5. Analiza specjalistyczna (przy wątpliwościach, efekcie stroboskopowym lub błyskach czerwonych): zarejestruj ekran produktu i przeanalizuj nagranie narzędziem PEAT. Narzędzie działa tylko w systemie Windows, jest w wersji z 2017 r., a funkcja przechwytywania nie zawsze działa; jeżeli analiza jest niemożliwa, wybierz wynik „Nie dotyczy” z powodem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n**Progi powierzchni** (błysk jest dopuszczalny, jeżeli zajmuje mniej niż 25% koła o średnicy 10° pola widzenia, czyli ok. 0,006 sr):\n   - odległość 30 cm (np. smartfon, czytnik kart): ok. 5,4 cm² (np. kwadrat 2,3 × 2,3 cm);\n   - odległość 50 cm (np. bankomat, biletomat, kiosk dotykowy): ok. 15 cm² (np. kwadrat 3,9 × 3,9 cm);\n   - odległość 100 cm (np. tablica informacyjna na peronie): ok. 60 cm² (np. kwadrat 7,7 × 7,7 cm);\n   - odległość 300 cm (np. telebim reklamowy, tablica odjazdów): ok. 540 cm² (obszar zbliżony do kartki A4).\n   Przykład: na ekranie biletomatu (odległość 50 cm) miga czerwony przycisk 5 × 5 cm (25 cm²) 4 razy na sekundę. Wynik negatywny, bo 25 cm² > 15 cm².\n**Wymaganie jest spełnione, jeżeli** żaden element nie błyska częściej niż 3 razy na sekundę albo błyska poniżej progów powierzchni i kontrastu (z zachowaniem szczególnej ostrożności dla czerwieni). Wynik jest negatywny, jeżeli element błyska częściej niż 3 razy na sekundę i przekracza próg powierzchni lub kontrastu.\n**Podstawa:** Art. 8 pkt 3 ustawy; C.11.2.3.1 (trzy błyski lub wartości poniżej progu; WCAG 2.1, 2.3.1), C.10.2.3.1 dla dokumentów. Dla diod i wskaźników sprzętowych: operacjonalizacja zapisów ustawy."
-      }
-    ],
-    "notes": [],
-    "form": {},
-    "category": "accessibility_requirements"
-  },
+     "id": "U.8.0.3",
+     "title": "U.8.0.3 Ograniczenie ataków padaczki wywołanych światłem (fotogennej) (Art. 8 pkt 3)",
+     "preconditions": [
+       "Produkt posiada wyświetlacz lub elementy świetlne, które mogą migać, pulsować lub wyświetlać dynamiczne treści (wideo, animacje, reklamy)."
+     ],
+     "procedure": [
+       "Przepis wymaga, by zastosowane rozwiązania ograniczały prawdopodobieństwo wywołania ataków padaczki fotogennej. Nie jest to zakaz migania w ogóle: sprawdza się, czy produkt nie zawiera elementów migających częściej niż 3 razy na sekundę, chyba że błysk jest poniżej progów powierzchni i kontrastu (z szerszą ochroną przed błyskami czerwonymi).",
+       "Weryfikacja jest dwupoziomowa: oględziny (miganie wolne, do 2 błysków na sekundę, to wynik pozytywny; miganie szybkie wymaga porównania powierzchni z progiem), a analiza narzędziem PEAT tylko przy wątpliwościach, efekcie stroboskopowym lub błyskach czerwonych."
+     ],
+     "evaluation": "Inspekcja i testy z użyciem narzędzi analitycznych",
+     "checklist": [
+       {
+         "type": "test",
+         "title": "Częstotliwość i parametry błysków",
+         "description": "**Co sprawdzasz:** Czy elementy migające, pulsujące lub gwałtownie zmieniające jasność nie przekraczają progów, które mogą wywołać atak padaczki fotogennej.\n**Narzędzia:** Linijka lub miara; do pomiaru klatkowego telefon nagrywający w 30 klatkach na sekundę (fps); do analizy specjalistycznej narzędzie PEAT (Photosensitive Epilepsy Analysis Tool, https://trace.umd.edu/peat/).\n**Jak to sprawdzić:**\n1. Zidentyfikuj w interfejsie lub na urządzeniu wszystkie elementy, które migają, pulsują lub gwałtownie zmieniają jasność (np. bannery, alarmy, filmy, animacje, diody i wskaźniki).\n2. Oceń częstotliwość na oko. Błyskiem jest jeden cykl rozjaśnienia i ściemnienia. Przyjmij trzy strefy:\n   - miganie wolne: nie częściej niż 2 błyski na sekundę (cykl trwa co najmniej 0,5 s, np. równo raz na sekundę lub raz na 2 sekundy). Wynik dla tego elementu: pozytywny, bez dalszej analizy;\n   - miganie szybkie: wyraźnie częściej niż 3 błyski na sekundę lub efekt stroboskopowy. Przejdź do kroku 3;\n   - miganie pośrednie lub niepewne (około 2–3 błyski na sekundę): przejdź do kroku 4.\n3. Dla migania szybkiego zmierz powierzchnię migającego obszaru i porównaj z progiem dla odległości, z jakiej użytkownik patrzy na ekran (tabela poniżej). Jeżeli powierzchnia jest większa od progu, wynik jest negatywny. Jeżeli jest wyraźnie mniejsza, a błysk nie dotyczy nasyconej czerwieni, wynik jest pozytywny. Jeżeli błysk przechodzi do nasyconej czerwieni lub z niej (czerwień jest traktowana surowiej), albo wynik jest wątpliwy, przejdź do kroku 4.\n4. Pomiar klatkowy: nagraj element telefonem w 30 fps i obejrzyj nagranie klatka po klatce. Jedna sekunda to 30 klatek. Jeżeli w ciągu 30 klatek zachodzi więcej niż 3 pełne cykle rozjaśnienia i ściemnienia, a powierzchnia przekracza próg z tabeli, wymaganie nie jest spełnione.\n5. Analiza specjalistyczna (przy wątpliwościach, efekcie stroboskopowym lub błyskach czerwonych): zarejestruj ekran produktu i przeanalizuj nagranie narzędziem PEAT. Narzędzie działa tylko w systemie Windows, jest w wersji z 2017 r., a funkcja przechwytywania nie zawsze działa; jeżeli analiza jest niemożliwa, wybierz wynik „Nie dotyczy” z powodem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n**Progi powierzchni** (błysk jest dopuszczalny, jeżeli zajmuje mniej niż 25% koła o średnicy 10° pola widzenia, czyli ok. 0,006 sr):\n   - odległość 30 cm (np. smartfon, czytnik kart): ok. 5,4 cm² (np. kwadrat 2,3 × 2,3 cm);\n   - odległość 50 cm (np. bankomat, biletomat, kiosk dotykowy): ok. 15 cm² (np. kwadrat 3,9 × 3,9 cm);\n   - odległość 100 cm (np. tablica informacyjna na peronie): ok. 60 cm² (np. kwadrat 7,7 × 7,7 cm);\n   - odległość 300 cm (np. telebim reklamowy, tablica odjazdów): ok. 540 cm² (obszar zbliżony do kartki A4).\n   Przykład: na ekranie biletomatu (odległość 50 cm) miga czerwony przycisk 5 × 5 cm (25 cm²) 4 razy na sekundę. Wynik negatywny, bo 25 cm² > 15 cm².\n**Wymaganie jest spełnione, jeżeli** żaden element nie błyska częściej niż 3 razy na sekundę albo błyska poniżej progów powierzchni i kontrastu (z zachowaniem szczególnej ostrożności dla czerwieni). Wynik jest negatywny, jeżeli element błyska częściej niż 3 razy na sekundę i przekracza próg powierzchni lub kontrastu.\n**Podstawa:** Art. 8 pkt 3 ustawy; C.11.2.3.1 (trzy błyski lub wartości poniżej progu; WCAG 2.1, 2.3.1). Dla diod i wskaźników sprzętowych: operacjonalizacja zapisów ustawy."
+       }
+     ],
+     "notes": [],
+     "form": {},
+     "category": "accessibility_requirements"
+   },
   "U.8.0.4": {
     "id": "U.8.0.4",
     "title": "U.8.0.4 Ochrona prywatności przy funkcjach dostępności (Art. 8 pkt 4)",
@@ -966,7 +966,7 @@
       {
         "type": "test",
         "title": "Stały układ i nazewnictwo w interfejsie",
-        "description": "**Co sprawdzasz:** Czy elementy powtarzające się na wielu ekranach są w tych samych miejscach, a ta sama funkcja zawsze tak samo nazwana lub oznaczona.\n**Jak to sprawdzić:**\n1. Przejdź przez co najmniej kilka różnych ekranów lub widoków produktu (ekrany terminala, widoki aplikacji, ustawienia systemu).\n2. Sprawdź, czy elementy nawigacji i sterowania (menu, przyciski „Wstecz”, „Dalej”, „Anuluj”, wyszukiwarka) są na każdym ekranie w tym samym miejscu i w tej samej kolejności.\n3. Sprawdź, czy przyciski i ikony wykonujące tę samą czynność mają zawsze tę samą nazwę lub oznaczenie (np. zawsze „Szukaj”, a nie raz „Szukaj”, a raz „Znajdź”; ta sama ikona dla tej samej funkcji).\n**Wymaganie jest spełnione, jeżeli** stałe elementy nawigacji są w tych samych miejscach, a te same funkcje mają te same nazwy i oznaczenia. Wynik jest negatywny, jeżeli stałe elementy zmieniają miejsce lub te same funkcje są nazywane różnie.\n**Podstawa:** Art. 8 pkt 5 lit. b ustawy (operacjonalizacja zapisów ustawy). Dla stron internetowych odpowiadają temu C.9.3.2.3 (spójna nawigacja) i C.9.3.2.4 (spójna identyfikacja)."
+        "description": "**Co sprawdzasz:** Czy elementy powtarzające się na wielu ekranach są w tych samych miejscach, a ta sama funkcja zawsze tak samo nazwana lub oznaczona.\n**Jak to sprawdzić:**\n1. Przejdź przez co najmniej kilka różnych ekranów lub widoków produktu (ekrany terminala, widoki aplikacji, ustawienia systemu).\n2. Sprawdź, czy elementy nawigacji i sterowania (menu, przyciski „Wstecz”, „Dalej”, „Anuluj”, wyszukiwarka) są na każdym ekranie w tym samym miejscu i w tej samej kolejności.\n3. Sprawdź, czy przyciski i ikony wykonujące tę samą czynność mają zawsze tę samą nazwę lub oznaczenie (np. zawsze „Szukaj”, a nie raz „Szukaj”, a raz „Znajdź”; ta sama ikona dla tej samej funkcji).\n**Wymaganie jest spełnione, jeżeli** stałe elementy nawigacji są w tych samych miejscach, a te same funkcje mają te same nazwy i oznaczenia. Wynik jest negatywny, jeżeli stałe elementy zmieniają miejsce lub te same funkcje są nazywane różnie.\n**Podstawa:** Art. 8 pkt 5 lit. b ustawy (operacjonalizacja zapisów ustawy)."
       }
     ],
     "notes": [],
@@ -974,47 +974,47 @@
     "category": "accessibility_requirements"
   },
    "U.8.0.5.c": {
-    "id": "U.8.0.5.c",
-    "title": "U.8.0.5.c Czas na reakcję (Art. 8 pkt 5 lit. c)",
-    "preconditions": [
-      "Produkt posiada funkcje ograniczone czasowo (np. automatyczne wylogowanie po okresie bezczynności, komunikat znikający po kilku sekundach, limit czasu na wprowadzenie danych)."
-    ],
-    "procedure": [
-      "Przepis wymaga zapewnienia wystarczająco długiego czasu na reakcję użytkownika oraz możliwości dostosowywania przez użytkownika czasu na tę reakcję.",
-      "Produkt spełnia ten wymóg, jeżeli oferuje co najmniej jedną z możliwości:",
-      "1. **Wyłączenie:** użytkownik może wyłączyć limit czasowy przed jego rozpoczęciem.",
-      "2. **Dostosowanie:** użytkownik może zmienić długość limitu, wydłużając go co najmniej 10-krotnie względem wartości domyślnej.",
-      "3. **Wydłużenie (ostrzeżenie):** system ostrzega przed upływem czasu i daje co najmniej 20 sekund na prostą czynność (np. naciśnięcie spacji), która wydłuża czas co najmniej 10-krotnie.",
-      "Wyjątki: limit jest istotą działania (np. aukcje w czasie rzeczywistym) albo jest dłuższy niż 20 godzin.",
-      "Dodatkowo użytkownik musi mieć czas na przeczytanie treści, które same się poruszają, migają lub aktualizują: może je wstrzymać, zatrzymać lub ukryć. Treści i funkcje ograniczone czasowo wskazuje dokumentacja produktu i informacje od podmiotu; one są punktem odniesienia przy ich wyszukiwaniu."
-    ],
-    "evaluation": "Inspekcja i Testy funkcjonalne",
-    "checklist": [
-      {
-        "type": "test",
-        "title": "Ustawienia limitów czasowych (wyłączenie i dostosowanie)",
-        "description": "**Co sprawdzasz:** Czy użytkownik może wyłączyć limit czasowy albo wydłużyć go co najmniej 10-krotnie względem wartości domyślnej.\n**Jak to sprawdzić:**\n1. Znajdź funkcje ograniczone czasowo (np. automatyczne wylogowanie po bezczynności, limit czasu na wprowadzenie danych, wygaszanie sesji). Punktem odniesienia jest dokumentacja produktu (instrukcja obsługi, opis funkcji dostępności) oraz informacje od podmiotu zgłaszającego produkt; uzupełnij je przeglądem interfejsu.\n2. Odszukaj w dokumentacji ścieżkę do ustawień limitów czasowych i sprawdź w produkcie, czy ustawienia istnieją.\n3. Sprawdź, czy da się całkowicie wyłączyć limit (np. „Nie blokuj ekranu”, „Nie wylogowuj”).\n4. Sprawdź, czy da się wydłużyć limit co najmniej 10-krotnie względem czasu domyślnego.\n**Wymaganie jest spełnione, jeżeli** użytkownik może wyłączyć limit albo wydłużyć go co najmniej 10-krotnie (albo spełnione jest ostrzeżenie z następnego testu, albo limit mieści się w wyjątkach: czas rzeczywisty, limit jest istotą działania, limit dłuższy niż 20 godzin). Wynik jest negatywny, jeżeli limit jest sztywny i żadna z tych możliwości nie jest dostępna.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu), a dla dokumentów C.10.2.2.1."
-      },
-      {
-        "type": "test",
-        "title": "Ostrzeżenie o upływie czasu i możliwość wydłużenia",
-        "description": "**Co sprawdzasz:** Czy przed upływem czasu użytkownik dostaje ostrzeżenie i może jednym prostym działaniem przedłużyć czas.\n**Jak to sprawdzić:**\n1. Pozostaw produkt w bezczynności i poczekaj na moment, w którym ma nastąpić wygaszenie sesji lub anulowanie operacji.\n2. Sprawdź, czy przed upływem czasu pojawia się komunikat ostrzegawczy.\n3. Sprawdź, czy komunikat daje co najmniej 20 sekund na reakcję.\n4. Wykonaj prostą czynność (np. naciśnij spację albo „Przedłuż”) i sprawdź, czy licznik się zresetował, a użytkownik dostał dodatkowy czas. Powtórz przedłużenie co najmniej 10 razy.\n**Wymaganie jest spełnione, jeżeli** ostrzeżenie pojawia się co najmniej 20 sekund przed upływem czasu, a prosta czynność przedłuża czas i można ją powtórzyć co najmniej 10 razy (chyba że limit mieści się w wyjątkach: czas rzeczywisty, czynność istotna, której przedłużenie unieważniłoby działanie, limit dłuższy niż 20 godzin). Wynik jest negatywny, jeżeli sesja wygasa nagle, bez ostrzeżenia, a użytkownik traci wprowadzone dane, ostrzeżenie daje mniej niż 20 sekund albo czas można przedłużyć mniej niż 10 razy.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu), a dla dokumentów C.10.2.2.1."
-      },
-      {
-        "type": "test",
-        "title": "Znikające komunikaty o stanie",
-        "description": "**Co sprawdzasz:** Czy użytkownik ma kontrolę nad czasem wyświetlania komunikatów, które znikają samoczynnie.\n**Jak to sprawdzić:**\n1. Zidentyfikuj komunikaty systemowe, które znikają samoczynnie (błędy, powiadomienia o sukcesie lub przetwarzaniu). Punktem odniesienia jest instrukcja obsługi produktu (opisuje stany i błędy), dokumentacja funkcji i informacje od podmiotu zgłaszającego produkt.\n2. Wywołaj te stany w produkcie (w szczególności komunikaty o błędach).\n3. Sprawdź, czy użytkownik może wstrzymać znikanie komunikatu (np. przez umieszczenie na nim fokusu klawiatury albo najechanie wskaźnikiem myszy), wydłużyć czas jego wyświetlania lub przeczytać go ponownie z historii powiadomień.\n**Wymaganie jest spełnione, jeżeli** użytkownik ma co najmniej jedną z tych możliwości. Wynik jest negatywny, jeżeli komunikaty znikają samoczynnie bez możliwości kontroli ich czasu.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu)."
-      },
-      {
-        "type": "test",
-        "title": "Treści ruchome i aktualizowane automatycznie",
-        "description": "**Co sprawdzasz:** Czy użytkownik może wstrzymać, zatrzymać lub ukryć treści, które same się poruszają, migają, przewijają lub aktualizują, aby mieć czas je przeczytać.\n**Jak to sprawdzić:**\n1. Znajdź takie treści (karuzele i slajdery, animacje, przewijane napisy, automatycznie odświeżane informacje, filmy i tła odtwarzane po uruchomieniu). Szukaj w trzech miejscach: w dokumentacji produktu (opis interfejsu i funkcji), w informacjach od podmiotu zgłaszającego produkt (np. opis ekranów, makiety, lista funkcji z animacjami) oraz w samym produkcie, przechodząc przez jego ekrany.\n2. Dla każdej takiej treści, która startuje automatycznie i trwa dłużej niż 5 sekund, sprawdź, czy jest mechanizm wstrzymania, zatrzymania lub ukrycia (np. przycisk „Pauza”).\n3. Dla treści aktualizowanych automatycznie sprawdź, czy można je wstrzymać, ukryć albo ustawić częstotliwość aktualizacji.\n**Wymaganie jest spełnione, jeżeli** każda ruchoma lub automatycznie aktualizowana treść trwająca dłużej niż 5 sekund ma mechanizm wstrzymania, zatrzymania lub ukrycia (z wyjątkiem treści koniecznych do działania, np. pasek postępu). Wynik jest negatywny, jeżeli taka treść działa bez możliwości kontroli.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.2 (pauza, zatrzymanie, ukrycie), a dla dokumentów C.10.2.2.2."
-      }
-    ],
-    "notes": [],
-    "form": {},
-    "category": "accessibility_requirements"
-  },
+     "id": "U.8.0.5.c",
+     "title": "U.8.0.5.c Czas na reakcję (Art. 8 pkt 5 lit. c)",
+     "preconditions": [
+       "Produkt posiada funkcje ograniczone czasowo (np. automatyczne wylogowanie po okresie bezczynności, komunikat znikający po kilku sekundach, limit czasu na wprowadzenie danych)."
+     ],
+     "procedure": [
+       "Przepis wymaga zapewnienia wystarczająco długiego czasu na reakcję użytkownika oraz możliwości dostosowywania przez użytkownika czasu na tę reakcję.",
+       "Produkt spełnia ten wymóg, jeżeli oferuje co najmniej jedną z możliwości:",
+       "1. **Wyłączenie:** użytkownik może wyłączyć limit czasowy przed jego rozpoczęciem.",
+       "2. **Dostosowanie:** użytkownik może zmienić długość limitu, wydłużając go co najmniej 10-krotnie względem wartości domyślnej.",
+       "3. **Wydłużenie (ostrzeżenie):** system ostrzega przed upływem czasu i daje co najmniej 20 sekund na prostą czynność (np. naciśnięcie spacji), która wydłuża czas co najmniej 10-krotnie.",
+       "Wyjątki: limit jest istotą działania (np. aukcje w czasie rzeczywistym) albo jest dłuższy niż 20 godzin.",
+       "Dodatkowo użytkownik musi mieć czas na przeczytanie treści, które same się poruszają, migają lub aktualizują: może je wstrzymać, zatrzymać lub ukryć. Treści i funkcje ograniczone czasowo wskazuje dokumentacja produktu i informacje od podmiotu; one są punktem odniesienia przy ich wyszukiwaniu."
+     ],
+     "evaluation": "Inspekcja i Testy funkcjonalne",
+     "checklist": [
+       {
+         "type": "test",
+         "title": "Ustawienia limitów czasowych (wyłączenie i dostosowanie)",
+         "description": "**Co sprawdzasz:** Czy użytkownik może wyłączyć limit czasowy albo wydłużyć go co najmniej 10-krotnie względem wartości domyślnej.\n**Jak to sprawdzić:**\n1. Znajdź funkcje ograniczone czasowo (np. automatyczne wylogowanie po bezczynności, limit czasu na wprowadzenie danych, wygaszanie sesji). Punktem odniesienia jest dokumentacja produktu (instrukcja obsługi, opis funkcji dostępności) oraz informacje od podmiotu zgłaszającego produkt; uzupełnij je przeglądem interfejsu.\n2. Odszukaj w dokumentacji ścieżkę do ustawień limitów czasowych i sprawdź w produkcie, czy ustawienia istnieją.\n3. Sprawdź, czy da się całkowicie wyłączyć limit (np. „Nie blokuj ekranu”, „Nie wylogowuj”).\n4. Sprawdź, czy da się wydłużyć limit co najmniej 10-krotnie względem czasu domyślnego.\n**Wymaganie jest spełnione, jeżeli** użytkownik może wyłączyć limit albo wydłużyć go co najmniej 10-krotnie (albo spełnione jest ostrzeżenie z następnego testu, albo limit mieści się w wyjątkach: czas rzeczywisty, limit jest istotą działania, limit dłuższy niż 20 godzin). Wynik jest negatywny, jeżeli limit jest sztywny i żadna z tych możliwości nie jest dostępna.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu)."
+       },
+       {
+         "type": "test",
+         "title": "Ostrzeżenie o upływie czasu i możliwość wydłużenia",
+         "description": "**Co sprawdzasz:** Czy przed upływem czasu użytkownik dostaje ostrzeżenie i może jednym prostym działaniem przedłużyć czas.\n**Jak to sprawdzić:**\n1. Pozostaw produkt w bezczynności i poczekaj na moment, w którym ma nastąpić wygaszenie sesji lub anulowanie operacji.\n2. Sprawdź, czy przed upływem czasu pojawia się komunikat ostrzegawczy.\n3. Sprawdź, czy komunikat daje co najmniej 20 sekund na reakcję.\n4. Wykonaj prostą czynność (np. naciśnij spację albo „Przedłuż”) i sprawdź, czy licznik się zresetował, a użytkownik dostał dodatkowy czas. Powtórz przedłużenie co najmniej 10 razy.\n**Wymaganie jest spełnione, jeżeli** ostrzeżenie pojawia się co najmniej 20 sekund przed upływem czasu, a prosta czynność przedłuża czas i można ją powtórzyć co najmniej 10 razy (chyba że limit mieści się w wyjątkach: czas rzeczywisty, czynność istotna, której przedłużenie unieważniłoby działanie, limit dłuższy niż 20 godzin). Wynik jest negatywny, jeżeli sesja wygasa nagle, bez ostrzeżenia, a użytkownik traci wprowadzone dane, ostrzeżenie daje mniej niż 20 sekund albo czas można przedłużyć mniej niż 10 razy.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu)."
+       },
+       {
+         "type": "test",
+         "title": "Znikające komunikaty o stanie",
+         "description": "**Co sprawdzasz:** Czy użytkownik ma kontrolę nad czasem wyświetlania komunikatów, które znikają samoczynnie.\n**Jak to sprawdzić:**\n1. Zidentyfikuj komunikaty systemowe, które znikają samoczynnie (błędy, powiadomienia o sukcesie lub przetwarzaniu). Punktem odniesienia jest instrukcja obsługi produktu (opisuje stany i błędy), dokumentacja funkcji i informacje od podmiotu zgłaszającego produkt.\n2. Wywołaj te stany w produkcie (w szczególności komunikaty o błędach).\n3. Sprawdź, czy użytkownik może wstrzymać znikanie komunikatu (np. przez umieszczenie na nim fokusu klawiatury albo najechanie wskaźnikiem myszy), wydłużyć czas jego wyświetlania lub przeczytać go ponownie z historii powiadomień.\n**Wymaganie jest spełnione, jeżeli** użytkownik ma co najmniej jedną z tych możliwości. Wynik jest negatywny, jeżeli komunikaty znikają samoczynnie bez możliwości kontroli ich czasu.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.1 (dostosowanie czasu)."
+       },
+       {
+         "type": "test",
+         "title": "Treści ruchome i aktualizowane automatycznie",
+         "description": "**Co sprawdzasz:** Czy użytkownik może wstrzymać, zatrzymać lub ukryć treści, które same się poruszają, migają, przewijają lub aktualizują, aby mieć czas je przeczytać.\n**Jak to sprawdzić:**\n1. Znajdź takie treści (karuzele i slajdery, animacje, przewijane napisy, automatycznie odświeżane informacje, filmy i tła odtwarzane po uruchomieniu). Szukaj w trzech miejscach: w dokumentacji produktu (opis interfejsu i funkcji), w informacjach od podmiotu zgłaszającego produkt (np. opis ekranów, makiety, lista funkcji z animacjami) oraz w samym produkcie, przechodząc przez jego ekrany.\n2. Dla każdej takiej treści, która startuje automatycznie i trwa dłużej niż 5 sekund, sprawdź, czy jest mechanizm wstrzymania, zatrzymania lub ukrycia (np. przycisk „Pauza”).\n3. Dla treści aktualizowanych automatycznie sprawdź, czy można je wstrzymać, ukryć albo ustawić częstotliwość aktualizacji.\n**Wymaganie jest spełnione, jeżeli** każda ruchoma lub automatycznie aktualizowana treść trwająca dłużej niż 5 sekund ma mechanizm wstrzymania, zatrzymania lub ukrycia (z wyjątkiem treści koniecznych do działania, np. pasek postępu). Wynik jest negatywny, jeżeli taka treść działa bez możliwości kontroli.\n**Podstawa:** Art. 8 pkt 5 lit. c ustawy; C.11.2.2.2 (pauza, zatrzymanie, ukrycie)."
+       }
+     ],
+     "notes": [],
+     "form": {},
+     "category": "accessibility_requirements"
+   },
   "U.8.0.5.d": {
     "id": "U.8.0.5.d",
     "title": "U.8.0.5.d Łączenie z narzędziami wspomagającymi (Art. 8 pkt 5 lit. d)",
@@ -2186,7 +2186,7 @@
     ],
     "procedure": [
       "Przepis nakłada dwa wymogi na urządzenia, które poza komunikacją głosową oferują komunikację tekstową: komunikację tekstową w czasie rzeczywistym (RTT) i dźwięk jakości Hi-Fi.",
-      "1. Komunikacja tekstowa w czasie rzeczywistym (Art. 5 pkt 13): tekst jest przesyłany i wyświetlany znak po znaku w trakcie pisania, a nie dopiero po naciśnięciu „Wyślij”. Zgodnie z normą EN 301 549 urządzenie umożliwia RTT (C.6.2.1.1), pozwala korzystać z niej jednocześnie z głosem w ramach jednego połączenia (C.6.2.1.2), wyraźnie odróżnia tekst wysłany od odebranego (C.6.2.2.1), pozwala programowo określić kierunek nadawania i odbioru (C.6.2.2.2), identyfikuje mówcę także dla RTT, jeżeli robi to dla głosu (C.6.2.2.3), pokazuje wskaźnik aktywności audio (C.6.2.2.4), współpracuje z innymi urządzeniami RTT (C.6.2.3) i przekazuje wpisany tekst do sieci w ciągu 500 ms (C.6.2.4).",
+      "1. Komunikacja tekstowa w czasie rzeczywistym (Art. 5 pkt 13): tekst jest przesyłany i wyświetlany znak po znaku w trakcie pisania, a nie dopiero po naciśnięciu „Wyślij”. Zgodnie z normą EN 301 549 urządzenie umożliwia RTT (C.6.2.1.1), pozwala korzystać z niej jednocześnie z głosem w ramach jednego połączenia (C.6.2.1.2), wyraźnie odróżnia tekst wysłany od odebranego (C.6.2.2.1), pozwala programowo określić kierunek nadawania i odbioru (C.6.2.2.2), identyfikuje mówcę także dla RTT, jeżeli robi to dla głosu (C.6.2.2.3), pokazuje wskaźnik aktywności audio (C.6.2.2.4), współpracuje z innymi urządzeniami RTT (C.6.2.3.a do C.6.2.3.d) i przekazuje wpisany tekst do sieci w ciągu 500 ms (C.6.2.4).",
       "2. Dźwięk jakości Hi-Fi: ustawa nie definiuje tego terminu. Na podstawie normy (klauzula 6.1) rozumie się przez to dźwięk szerokopasmowy (np. HD Voice): urządzenie koduje i dekoduje głos z górną granicą częstotliwości co najmniej 7 000 Hz."
     ],
     "evaluation": "Inspekcja dokumentacji technicznej i testy funkcjonalne",
@@ -9283,7 +9283,7 @@
     "id": "C.10.1.1.1",
     "title": "C.10.1.1.1 Treść nietekstowa",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.1.1 Treść nietekstowa](https://www.w3.org/Translations/WCAG21-pl/#tresc-nietekstowa)"
@@ -9324,7 +9324,7 @@
     "id": "C.10.1.2.1",
     "title": "C.10.1.2.1 Tylko audio lub tylko wideo (nagranie)",
     "preconditions": [
-      "11. TIK nie jest stroną internetową."
+      "11. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.1 Tylko audio lub tylko wideo (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#tylko-audio-lub-tylko-wideo-nagranie)"
@@ -9357,7 +9357,7 @@
     "id": "C.10.1.2.2",
     "title": "C.10.1.2.2 Napisy rozszerzone (nagranie)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.2 Napisy rozszerzone (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-nagranie)"
@@ -9390,7 +9390,7 @@
     "id": "C.10.1.2.3",
     "title": "C.10.1.2.3 Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.3 Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#audiodeskrypcja-lub-alternatywa-tekstowa-dla-mediow-nagranie)"
@@ -9423,7 +9423,7 @@
     "id": "C.10.1.2.4",
     "title": "C.10.1.2.4 Napisy rozszerzone (na żywo)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.4 Napisy rozszerzone (na żywo)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-na-zywo)"
@@ -9455,7 +9455,7 @@
     "id": "C.10.1.2.5",
     "title": "C.10.1.2.5 Audiodeskrypcja (nagranie)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.5 Audiodeskrypcja (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#audiodeskrypcja-nagranie)"
@@ -9488,7 +9488,7 @@
     "id": "C.10.1.3.1",
     "title": "C.10.1.3.1 Informacje i relacje",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.1 Informacje i relacje](https://www.w3.org/Translations/WCAG21-pl/#informacje-i-relacje)"
@@ -9522,7 +9522,7 @@
     "id": "C.10.1.3.2",
     "title": "C.10.1.3.2 Zrozumiała kolejność",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.2 Zrozumiała kolejność](https://www.w3.org/Translations/WCAG21-pl/#zrozumia-a-kolejnosc)"
@@ -9554,7 +9554,7 @@
     "id": "C.10.1.3.3",
     "title": "C.10.1.3.3 Właściwości zmysłowe",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.3 Właściwości zmysłowe](https://www.w3.org/Translations/WCAG21-pl/#w-asciwosci-zmys-owe)"
@@ -9585,7 +9585,7 @@
     "id": "C.10.1.3.4",
     "title": "C.10.1.3.4 Orientacja",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.4 Orientacja](https://www.w3.org/Translations/WCAG21-pl/#orientacja)"
@@ -9616,7 +9616,7 @@
     "id": "C.10.1.3.5",
     "title": "C.10.1.3.5 Określenie pożądanej wartości",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.5 Określenie pożądanej wartości](https://www.w3.org/Translations/WCAG21-pl/#okreslenie-pozadanej-wartosci)"
@@ -9647,7 +9647,7 @@
     "id": "C.10.1.4.1",
     "title": "C.10.1.4.1 Użycie koloru",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.1 Użycie koloru](https://www.w3.org/Translations/WCAG21-pl/#uzycie-koloru)"
@@ -9679,7 +9679,7 @@
     "id": "C.10.1.4.2",
     "title": "C.10.1.4.2 Kontrola odtwarzania dźwięku",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.1."
@@ -9712,7 +9712,7 @@
     "id": "C.10.1.4.3",
     "title": "C.10.1.4.3 Kontrast (minimum)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.3 Kontrast (minimum)](https://www.w3.org/Translations/WCAG21-pl/#kontrast-minimum)"
@@ -9743,7 +9743,7 @@
     "id": "C.10.1.4.4",
     "title": "C.10.1.4.4 Zmiana rozmiaru tekstu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.4 Zmiana rozmiaru tekstu](https://www.w3.org/Translations/WCAG21-pl/#zmiana-rozmiaru-tekstu)"
@@ -9778,7 +9778,7 @@
     "id": "C.10.1.4.5",
     "title": "C.10.1.4.5 Obrazy tekstu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.5 Obrazy tekstu](https://www.w3.org/Translations/WCAG21-pl/#obrazy-tekstu)"
@@ -9809,7 +9809,7 @@
     "id": "C.10.1.4.10",
     "title": "C.10.1.4.10 Dopasowanie do ekranu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.2."
@@ -9876,7 +9876,7 @@
     "id": "C.10.1.4.12",
     "title": "C.10.1.4.12 Odstępy w tekście",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.12 Odstępy w tekście](https://www.w3.org/Translations/WCAG21-pl/#odstepy-w-tekscie)"
@@ -9907,7 +9907,7 @@
     "id": "C.10.1.4.13",
     "title": "C.10.1.4.13 Treść spod kursora lub fokusu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.4.13 Treść spod kursora lub fokusu](https://www.w3.org/Translations/WCAG21-pl/#tresc-spod-kursora-lub-fokusu)"
@@ -9938,7 +9938,7 @@
     "id": "C.10.2.1.1",
     "title": "C.10.2.1.1 Klawiatura",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.1.1 Klawiatura](https://www.w3.org/Translations/WCAG21-pl/#klawiatura)"
@@ -9970,7 +9970,7 @@
     "id": "C.10.2.1.2",
     "title": "C.10.2.1.2 Bez pułapki na klawiaturę",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.3."
@@ -10004,7 +10004,7 @@
     "id": "C.10.2.1.4",
     "title": "C.10.2.1.4 Jednoznakowe skróty klawiaturowe",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.1.4 Jednoznakowe skróty klawiaturowe](https://www.w3.org/Translations/WCAG21-pl/#jednoznakowe-skroty-klawiaturowe)"
@@ -10035,7 +10035,7 @@
     "id": "C.10.2.2.1",
     "title": "C.10.2.2.1 Dostosowanie czasu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.4."
@@ -10068,7 +10068,7 @@
     "id": "C.10.2.2.2",
     "title": "C.10.2.2.2 Pauza, zatrzymanie, ukrycie",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.5."
@@ -10104,7 +10104,7 @@
     "id": "C.10.2.3.1",
     "title": "C.10.2.3.1 Trzy błyski lub wartości poniżej progu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.6."
@@ -10137,7 +10137,7 @@
     "id": "C.10.2.4.2",
     "title": "C.10.2.4.2 Tytuł dokumentu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.7."
@@ -10171,7 +10171,7 @@
     "id": "C.10.2.4.3",
     "title": "C.10.2.4.3 Kolejność fokusu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.8."
@@ -10203,7 +10203,7 @@
     "id": "C.10.2.4.4",
     "title": "C.10.2.4.4 Cel łącza (w kontekście)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.4.4 Cel łącza (w kontekście)](https://www.w3.org/Translations/WCAG21-pl/#cel-acza-w-kontekscie)"
@@ -10234,7 +10234,7 @@
     "id": "C.10.2.4.6",
     "title": "C.10.2.4.6 Nagłówki i etykiety",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.4.6 Nagłówki i etykiety](https://www.w3.org/Translations/WCAG21-pl/#nag-owki-i-etykiety)"
@@ -10265,7 +10265,7 @@
     "id": "C.10.2.4.7",
     "title": "C.10.2.4.7 Widoczny fokus",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.4.7 Widoczny fokus](https://www.w3.org/Translations/WCAG21-pl/#widoczny-fokus)"
@@ -10296,7 +10296,7 @@
     "id": "C.10.2.5.1",
     "title": "C.10.2.5.1 Gesty dotykowe",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.9."
@@ -10329,7 +10329,7 @@
     "id": "C.10.2.5.2",
     "title": "C.10.2.5.2 Rezygnacja ze wskazania",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.10."
@@ -10362,7 +10362,7 @@
     "id": "C.10.2.5.3",
     "title": "C.10.2.5.3 Etykieta w nazwie",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.5.3 Etykieta w nazwie](https://www.w3.org/Translations/WCAG21-pl/#etykieta-w-nazwie)"
@@ -10393,7 +10393,7 @@
     "id": "C.10.2.5.4",
     "title": "C.10.2.5.4 Aktywowanie ruchem",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.5.4 Aktywowanie ruchem](https://www.w3.org/Translations/WCAG21-pl/#aktywowanie-ruchem)"
@@ -10424,7 +10424,7 @@
     "id": "C.10.3.1.1",
     "title": "C.10.3.1.1 Język dokumentu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.11."
@@ -10456,7 +10456,7 @@
     "id": "C.10.3.1.2",
     "title": "C.10.3.1.2 Język części",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.12."
@@ -10490,7 +10490,7 @@
     "id": "C.10.3.2.1",
     "title": "C.10.3.2.1 Po otrzymaniu fokusu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 3.2.1 Po otrzymaniu fokusu](https://www.w3.org/Translations/WCAG21-pl/#po-otrzymaniu-fokusu)"
@@ -10522,7 +10522,7 @@
     "id": "C.10.3.2.2",
     "title": "C.10.3.2.2 Podczas wprowadzania danych",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 3.2.2 Podczas wprowadzania danych](https://www.w3.org/Translations/WCAG21-pl/#podczas-wprowadzania-danych)"
@@ -10553,7 +10553,7 @@
     "id": "C.10.3.3.1",
     "title": "C.10.3.3.1 Identyfikacja błędu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 3.3.1 Identyfikacja błędu](https://www.w3.org/Translations/WCAG21-pl/#identyfikacja-b-edu)"
@@ -10584,7 +10584,7 @@
     "id": "C.10.3.3.2",
     "title": "C.10.3.3.2 Etykiety lub instrukcje",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 3.3.2 Etykiety lub instrukcje](https://www.w3.org/Translations/WCAG21-pl/#etykiety-lub-instrukcje)"
@@ -10615,7 +10615,7 @@
     "id": "C.10.3.3.3",
     "title": "C.10.3.3.3 Sugestie korekty błędów",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 3.3.3 Sugestie korekty błędów](https://www.w3.org/Translations/WCAG21-pl/#sugestie-korekty-b-edow)"
@@ -10646,7 +10646,7 @@
     "id": "C.10.3.3.4",
     "title": "C.10.3.3.4 Zapobieganie błędom (prawnym, finansowym, w danych)",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.13."
@@ -10678,7 +10678,7 @@
     "id": "C.10.4.1.1",
     "title": "C.10.4.1.1 Poprawność kodu",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.14."
@@ -10713,7 +10713,7 @@
     "id": "C.10.4.1.2",
     "title": "C.10.4.1.2 Nazwa, rola, wartość",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu zawarte w Tabeli 10.15."
@@ -10748,7 +10748,7 @@
     "id": "C.10.4.1.3",
     "title": "C.10.4.1.3 Komunikaty o stanie",
     "preconditions": [
-      "1. TIK nie jest stroną internetową."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 4.1.3 Komunikaty o stanie](https://www.w3.org/Translations/WCAG21-pl/#komunikaty-o-stanie)."
