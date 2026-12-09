@@ -2261,6 +2261,9 @@ function renderArrayItem(type, value, index, isLegal = false, allItems = []) {
         return `
         <div class="array-item array-item--test" data-type="${type}" data-index="${index}">
             <div class="test-item-fields">
+                <label for="arr-${type}-${index}-group">Grupa testu ${itemNumber} (opcjonalnie, np. wytyczna WCAG)</label>
+                <input id="arr-${type}-${index}-group" type="text" value="${(value.group || '').replace(/"/g, '&quot;')}"
+                       oninput="syncTestArrayValue('${type}', ${index}, 'group', this.value)">
                 <label for="arr-${type}-${index}-title">Tytuł testu ${itemNumber}</label>
                 <input id="arr-${type}-${index}-title" type="text" value="${(value.title || '').replace(/"/g, '&quot;')}"
                        oninput="syncTestArrayValue('${type}', ${index}, 'title', this.value)">

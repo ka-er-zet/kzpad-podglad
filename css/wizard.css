@@ -3208,3 +3208,46 @@ dialog .modal-body {
 .browser-search-back:hover { text-decoration-thickness: 2px; }
 .browser-search-back:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
 .browser-no-results { padding: 0.5rem 0 2rem; }
+
+/* Grupy testów (np. wytyczne WCAG) i pasek narzędzi nad listą testów */
+.test-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1rem;
+}
+.test-toolbar-progress { margin: 0; font-weight: 600; }
+.test-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.test-filter legend { float: left; padding: 0; margin: 0 0.75rem 0 0; font-weight: 600; }
+.test-filter label { margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; }
+.test-groups-toggle { margin: 0 0 0 auto; width: auto; padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+.test-group { margin-bottom: 1rem; }
+.test-group-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid var(--form-element-border-color);
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    color: var(--contrast);
+}
+.test-group > .test-group-summary, .test-group > .test-group-summary .test-group-title { color: var(--contrast); }
+.test-group > .test-group-summary .test-group-progress { font-weight: 400; font-size: 0.9rem; color: var(--contrast); }
+.test-group.has-fail > .test-group-summary .test-group-progress { font-weight: 600; }
+.test-group[hidden], .checklist-test-item[hidden] { display: none; }
+@media (max-width: 640px) {
+    .test-groups-toggle { margin-left: 0; }
+}

@@ -1291,6 +1291,7 @@ function validateRequirementJustification(row) {
  * @param {{announce?: boolean}} [opts] - announce: ogłoś zmianę rozbieżności czytnikom ekranu (tylko po działaniu użytkownika)
  */
 function updateRequirementAssessmentUI(row, opts = {}) {
+    updateTestGroups(row);
     const state = getRequirementAssessmentState(row);
     const { safeArticleId, proposal } = state;
 
@@ -2974,6 +2975,8 @@ function restoreAssessment(data) {
                         card.classList.remove('is-pass', 'is-fail', 'is-na');
                         card.classList.add('is-' + testVal);
                         card.open = true;
+                        const grp = card.closest('details.test-group');
+                        if (grp) grp.open = true;
                     }
                 }
             }
@@ -3188,6 +3191,86 @@ function renderTestCard(clauseId, testObj, testIndex) {
         </fieldset>
     </details>`;
 }
+
+/** Początek grupy testów (np. wytyczna WCAG): zwijany blok z licznikiem ocenionych testów (uzupełnia go updateTestGroups). */
+function renderTestGroupStart(group, total) {
+    const name = escapeHtml(group);
+    return `<details class="test-group" open data-total="${total}">
+        <summary class="test-group-summary"><span class="test-group-title">${name}</span><span class="test-group-progress">ocenione 0 z ${total}</span></summary>
+        <div class="test-group-body">`;
+}
+
+/** Pasek nad listą testów: postęp ogólny, filtr (wszystkie, bez oceny, niespełnione) i zwijanie grup. */
+function renderTestToolbar(clauseId, total) {
+    const safe = String(clauseId).replace(/[^a-z0-9]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    return `<div class="test-toolbar">
+        <p class="test-toolbar-progress" data-total="${total}">Ocenione 0 z ${total} testów</p>
+        <fieldset class="test-filter">
+            <legend>Pokaż testy</legend>
+            <label><input type="radio" name="test-filter-${safe}" value="all" checked> Wszystkie</label>
+            <label><input type="radio" name="test-filter-${safe}" value="unrated"> Bez oceny</label>
+            <label><input type="radio" name="test-filter-${safe}" value="fail"> Niespełnione</label>
+        </fieldset>
+        <button type="button" class="outline secondary test-groups-toggle" data-state="open">Zwiń grupy</button>
+    </div>`;
+}
+
+/** Odświeża liczniki grup i postęp ogólny w obrębie wymagania (wywoływane przy zmianie oceny testu i po wczytaniu arkusza). */
+function updateTestGroups(row) {
+    if (!row) return;
+    const pl = n => n === 1 ? 'test' : (n >= 2 && n <= 4) ? 'testy' : 'testów';
+    row.querySelectorAll('.test-group').forEach(group => {
+        const cards = Array.from(group.querySelectorAll('.checklist-test-item[data-test-id]'));
+        const done = cards.filter(c => c.querySelector('input[type="radio"]:checked')).length;
+        const failed = cards.filter(c => c.querySelector('input[value="fail"]:checked')).length;
+        const el = group.querySelector('.test-group-progress');
+        if (el) el.textContent = `ocenione ${done} z ${cards.length}` + (failed ? `, niespełnione ${failed}` : '');
+        group.classList.toggle('has-fail', failed > 0);
+        group.classList.toggle('is-complete', done === cards.length && cards.length > 0);
+    });
+    const bar = row.querySelector('.test-toolbar-progress');
+    if (bar) {
+        const all = Array.from(row.querySelectorAll('.checklist-test-item[data-test-id]'));
+        const done = all.filter(c => c.querySelector('input[type="radio"]:checked')).length;
+        const failed = all.filter(c => c.querySelector('input[value="fail"]:checked')).length;
+        bar.textContent = `Ocenione ${done} z ${all.length} ${pl(all.length)}` + (failed ? `, niespełnione ${failed}` : '');
+    }
+}
+
+/** Stosuje filtr listy testów; grupy bez widocznych testów są ukrywane. */
+function applyTestFilter(container) {
+    const value = container.querySelector('.test-filter input:checked')?.value || 'all';
+    container.querySelectorAll('.checklist-test-item[data-test-id]').forEach(card => {
+        const checked = card.querySelector('input[type="radio"]:checked');
+        const show = value === 'all' || (value === 'unrated' && !checked) || (value === 'fail' && checked && checked.value === 'fail');
+        card.hidden = !show;
+    });
+    container.querySelectorAll('.test-group').forEach(g => {
+        g.hidden = !Array.from(g.querySelectorAll('.checklist-test-item[data-test-id]')).some(c => !c.hidden);
+        if (value !== 'all' && !g.hidden) g.open = true;
+    });
+}
+document.addEventListener('change', (e) => {
+    if (!e.target.matches || !e.target.matches('.test-filter input')) return;
+    const container = e.target.closest('.detailed-checklist-container');
+    if (!container) return;
+    applyTestFilter(container);
+    const live = document.getElementById('status-message');
+    if (live) {
+        const shown = container.querySelectorAll('.checklist-test-item[data-test-id]:not([hidden])').length;
+        live.textContent = `Widoczne testy: ${shown}.`;
+    }
+});
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.test-groups-toggle');
+    if (!btn) return;
+    const container = btn.closest('.detailed-checklist-container');
+    if (!container) return;
+    const open = btn.dataset.state !== 'open';
+    container.querySelectorAll('.test-group').forEach(g => { g.open = open; });
+    btn.dataset.state = open ? 'open' : 'closed';
+    btn.textContent = open ? 'Zwiń grupy' : 'Rozwiń grupy';
+});
 
 /**
  * Sekcja objaśnień w arkuszu („Warunki wstępne”, „Jak to rozumieć?”) domyślnie zwinięta (uwaga PFRON 11).
@@ -3624,8 +3707,20 @@ document.getElementById('auditForm').onsubmit = (e) => {
                 let stringBuf = [];
                 let testItemIndex = 0;
 
+                // Grupy testów (pole „group”, np. wytyczna WCAG): kolejne testy o tej samej grupie trafiają do jednego bloku z licznikiem
+                const groupTotals = {};
+                arr.forEach(it => { if (it && typeof it === 'object' && it.type === 'test' && it.group) groupTotals[it.group] = (groupTotals[it.group] || 0) + 1; });
+                const groupNames = Object.keys(groupTotals);
+                let openGroup = null;
+                const closeGroup = () => { if (openGroup !== null) { parts.push('</div></details>'); openGroup = null; } };
+                if (groupNames.length > 1) {
+                    const total = groupNames.reduce((n, g) => n + groupTotals[g], 0);
+                    parts.push(renderTestToolbar(clauseId, total));
+                }
+
                 const flushStrings = () => {
                     if (stringBuf.length === 0) return;
+                    closeGroup();
                     let content = stringBuf.join('\n');
                     if (W.fixOrphans) content = W.fixOrphans(content);
                     if (W.parseMarkdown) content = W.parseMarkdown(content);
@@ -3641,6 +3736,11 @@ document.getElementById('auditForm').onsubmit = (e) => {
                 arr.forEach((item, idx) => {
                     if (item && typeof item === 'object' && item.type === 'test') {
                         flushStrings();
+                        if ((item.group || null) !== openGroup) closeGroup();
+                        if (item.group && openGroup === null) {
+                            parts.push(renderTestGroupStart(item.group, groupTotals[item.group]));
+                            openGroup = item.group;
+                        }
                         parts.push(renderTestCard(clauseId, item, testItemIndex));
                         testItemIndex++;
                     } else {
@@ -3648,6 +3748,7 @@ document.getElementById('auditForm').onsubmit = (e) => {
                     }
                 });
                 flushStrings();
+                closeGroup();
 
                 return parts.join('\n');
             };
