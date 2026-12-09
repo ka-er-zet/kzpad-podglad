@@ -3880,7 +3880,7 @@
       "1. Synchronizacja techniczna: fragment tekstu (np. zdanie, akapit) jest powiązany ze znacznikiem czasu w pliku audio (np. w EPUB metadane SMIL). Pozwala to wyróżnić czytany fragment i sterować dźwiękiem przez tekst.",
       "2. Aplikacja do odczytu: obsługuje synchronizację i nie ignoruje znaczników czasu zapisanych w pliku książki. Do oceny pliku wystarczy dowolny czytnik, który ten mechanizm obsługuje (np. Thorium Reader dla EPUB z Media Overlays); jeżeli żaden dostępny czytnik go nie obsługuje, test daje wynik „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.",
       "3. Osadzone wideo: jeżeli książka zawiera wideo z mową, sprawdza się napisy (próg 100 ms z C.7.1.2) i audiodeskrypcję, stosując analogię do klauzul dla oprogramowania i dokumentów.",
-      "Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+      "Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
     ],
     "evaluation": "Test funkcjonalny aplikacji do odczytu książek i plików z narracją oraz osadzonym wideo",
     "checklist": [
@@ -3920,7 +3920,7 @@
       "Przepis wymaga, aby plik książki był zbudowany tak, żeby technologia wspomagająca (np. czytnik ekranu) mogła go poprawnie odczytać i obsłużyć.",
       "1. Poprawność kodu: znaczniki w pliku (np. EPUB, HTML, struktura PDF) są kompletne, poprawnie zagnieżdżone i bez zduplikowanych atrybutów. Błędy składniowe mogą zatrzymać czytnik ekranu albo spowodować pominięcie treści. Dla HTML i XML norma uznaje to kryterium za spełnione, a praktyczne skutki błędów ujawnia próba odczytu.",
       "2. Elementy interaktywne: formularze, linki i odnośniki do przypisów zgłaszają programowo nazwę, rolę i wartość, a aplikacja do odczytu przekazuje je przez usługi dostępności platformy.",
-      "Semantykę nagłówków, list i tabel ocenia wymaganie z pkt 3. Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+      "Semantykę nagłówków, list i tabel ocenia wymaganie z pkt 3. Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
     ],
     "evaluation": "Inspekcja techniczna struktury pliku, walidacja zgodności ze standardami i test z czytnikiem ekranu",
     "checklist": [
@@ -3952,7 +3952,7 @@
       "2. Kolejność odczytu: treść jest odczytywana w kolejności zgodnej z układem wizualnym, szczególnie przy układzie wielokolumnowym i ramkach bocznych.",
       "3. Tytuł dokumentu: plik ma tytuł w metadanych, niezależny od nazwy pliku.",
       "4. Treść nietekstowa: obrazy niosące treść mają tekst alternatywny, a obrazy czysto dekoracyjne są pomijane przez technologię wspomagającą.",
-      "Informacje o dostępności zapisane w metadanych (np. schema:accessMode) ocenia wymaganie z pkt 6. Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+      "Informacje o dostępności zapisane w metadanych (np. schema:accessMode) ocenia wymaganie z pkt 6. Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
     ],
     "evaluation": "Inspekcja struktury pliku narzędziami walidacyjnymi i test z czytnikiem ekranu",
     "checklist": [
@@ -3998,7 +3998,7 @@
        "1. Nawigacja strukturalna: użytkownik porusza się po książce nie tylko strona po stronie, ale też przez działający spis treści i odnośniki (np. przypisy z powrotem), a kolejność fokusu jest logiczna.",
        "2. Układ dynamiczny: w pliku o układzie elastycznym tekst przelewa się do szerokości ekranu i po powiększeniu do 400% (szerokość 320 pikseli CSS) nie wymaga przewijania jednocześnie w poziomie i w pionie, a nawigacja nadal działa. Plik o układzie stałym (np. PDF) ocenia pkt 5 przez możliwość wyboru alternatywnego sposobu przedstawienia.",
        "3. Interfejs aplikacji do odczytu usługodawcy (jeżeli ją udostępnia): po powiększeniu elementy nawigacyjne pozostają widoczne i działają.",
-       "Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+       "Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
      ],
      "evaluation": "Test funkcjonalny aplikacji do odczytu z klawiaturą i czytnikiem ekranu, sprawdzenie metadanych układu",
      "checklist": [
@@ -4039,7 +4039,7 @@
        "1. Format stały (np. PDF): pliki o układzie stałym nie pozwalają na dowolną zmianę wyglądu, więc alternatywą jest ten sam tytuł w formacie elastycznym (np. EPUB, HTML) albo otagowany PDF, który przepływa w trybie reflow czytnika.",
        "2. Format elastyczny: plik i aplikacja pozwalają zmienić krój pisma, kolory i odstępy, a kod pliku nie blokuje preferencji użytkownika.",
        "3. Zmiana rozmiaru tekstu: po powiększeniu do 200% treść i funkcje pozostają dostępne.",
-       "Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+       "Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
      ],
      "evaluation": "Test funkcjonalny pliku i aplikacji do odczytu, inspekcja karty produktu",
      "checklist": [
@@ -4079,7 +4079,7 @@
       "Przepis wymaga, aby informacja o funkcjach i właściwościach dostępności książki była przekazywana za pośrednictwem metadanych, czyli była dostępna razem z plikiem lub w systemie dystrybucji, a nie tylko jako opis na stronie sklepu.",
       "1. Format EPUB: metadane dostępności zapisuje się w pliku, w słowniku Schema.org (wcześniej WebSchemas/Accessibility 2.0). Specyfikacja EPUB Accessibility 1.1 (W3C) wymaga trzech: accessMode (tryb odbioru: tekstowy, wizualny, słuchowy), accessibilityFeature (funkcje, np. teksty alternatywne, nawigacja strukturalna, możliwość zmiany wyglądu) i accessibilityHazard (zagrożenia, np. migające treści). Zaleca też accessibilitySummary (opis dla człowieka) i accessModeSufficient.",
       "2. Formaty bez metadanych dostępności w pliku (PDF, MOBI, AZW3): metadane dostępności są właściwością innych formatów, więc informację przekazuje się w metadanych książki w systemie dystrybucji lub na karcie produktu.",
-      "Norma EN 301 549 wskazuje ten słownik tylko jako dobrą praktykę (uwaga 2 do klauzuli 12.1.1), a wersja V4.1.1 zastępuje odwołanie słownikiem Schema.org Accessibility Properties for Discoverability. Norma EN 301 549 nie obejmuje książek elektronicznych (w wersji V4.1.1 wprost: Aneks ZB.5, uwaga 2), więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
+      "Norma EN 301 549 (V3.2.1) wskazuje ten słownik tylko jako dobrą praktykę (uwaga 2 do klauzuli 12.1.1). Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
     ],
     "evaluation": "Analiza metadanych narzędziami walidacyjnymi, inspekcja karty produktu",
     "checklist": [
