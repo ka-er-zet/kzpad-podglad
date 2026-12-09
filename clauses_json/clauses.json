@@ -1577,11 +1577,55 @@
     "form": {},
     "category": "accessibility_requirements"
   },
+  "U.23.1.0": {
+    "id": "U.23.1.0",
+    "title": "U.23.1.0 Zapewnienie spełniania wymagań dostępności przez producenta (Art. 23 ust. 1)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+    ],
+    "procedure": [
+      "Art. 23 ust. 1 ustawy nakłada na producenta obowiązek zapewnienia, że produkty wprowadzane do obrotu spełniają wymagania dostępności. Przy kontroli potwierdzają to dokumenty i oznaczenie, które producent miał sporządzić przed wprowadzeniem produktu do obrotu: ocena zgodności (ust. 2), dokumentacja techniczna (ust. 3), deklaracja zgodności (ust. 6 pkt 1) i znak CE (ust. 6 pkt 2).",
+      "Wymaganie sprawdza istnienie tych dokumentów i oznaczenia oraz ich kolejność w czasie: powstały przed pierwszym udostępnieniem produktu na rynku. Treść każdego dokumentu oceniają odrębne wymagania z Art. 23 i 24, a spełnianie szczegółowych wymagań dostępności produktu oceniają Art. 7–19."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Dokumenty zgodności sporządzone przed wprowadzeniem do obrotu",
+        "description": "**Co sprawdzasz:** Czy producent ma komplet dokumentów potwierdzających zapewnienie zgodności produktu (ocena zgodności, dokumentacja techniczna, deklaracja zgodności), czy produkt ma znak CE oraz czy dokumenty powstały przed pierwszym udostępnieniem produktu na rynku.\n**Narzędzia:** Dokumenty przedstawione przez producenta; produkt, jego opakowanie i dokumenty towarzyszące; dokument sprzedaży lub wysyłki (faktura, list przewozowy).\n**Jak to sprawdzić:**\n1. Ustal datę pierwszego udostępnienia produktu na rynku (faktura, dokument wysyłki, data pierwszej sprzedaży lub dostawy) i zapisz źródło tej daty.\n2. Poproś producenta o ocenę zgodności, dokumentację techniczną i deklarację zgodności badanego produktu.\n3. Sprawdź, czy każdy z tych dokumentów ma datę (albo historię wersji) wcześniejszą niż data z kroku 1.\n4. Sprawdź, czy produkt ma znak CE (na produkcie, tabliczce znamionowej, opakowaniu lub w dołączonych dokumentach).\n**Wymaganie jest spełnione, jeżeli** producent przedstawia ocenę zgodności, dokumentację techniczną i deklarację zgodności, każdy z tych dokumentów ma datę wcześniejszą niż pierwsze udostępnienie produktu na rynku, a produkt ma znak CE. Wynik jest negatywny, gdy brakuje któregoś z tych dokumentów, któryś z nich powstał później niż pierwsze udostępnienie produktu albo produkt nie ma znaku CE.\n**Podstawa:** Art. 23 ust. 1 ustawy; operacjonalizacja zapisów ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.23.2.0": {
+    "id": "U.23.2.0",
+    "title": "U.23.2.0 Ocena zgodności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+    ],
+    "procedure": [
+      "Ocena zgodności jest czynnością producenta, która poprzedza dokumentację techniczną i deklarację zgodności. Ustawa wskazuje jedyną dopuszczoną metodę: wewnętrzną kontrolę produkcji (Art. 23 ust. 2).",
+      "Przepis nie określa formy dokumentu z oceny. Dlatego ocenia się, czy producent potrafi wykazać, że ocenę przeprowadził: kto, kiedy, według jakich wymagań i z jakim wynikiem. Samo okazanie deklaracji zgodności nie wystarcza, bo deklaracja potwierdza wynik oceny, a nie jej przebieg."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Przebieg oceny zgodności",
+        "description": "**Co sprawdzasz:** Czy producent wykazuje, że przeprowadził ocenę zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji.\n**Narzędzia:** Dokumenty przedstawione przez producenta (protokół, raport, lista kontrolna lub notatka z oceny).\n**Jak to sprawdzić:**\n1. Poproś producenta o dokument lub opis oceny zgodności badanego produktu. Okazanie samej deklaracji zgodności nie wystarcza.\n2. Sprawdź, kto przeprowadził ocenę i kiedy oraz czy dokument dotyczy badanego produktu (nazwa, model, wersja).\n3. Sprawdź, czy ocena wymienia wymagania dostępności mające zastosowanie do produktu i podstawę oceny (normy, specyfikacje albo przyjęte rozwiązania).\n4. Sprawdź, czy ocena podaje wynik dla tych wymagań (spełnione, niespełnione, wyłączone na podstawie Art. 21 ustawy).\n**Wymaganie jest spełnione, jeżeli** producent przedstawia dokument lub opis oceny, z którego wynika, kto i kiedy ją przeprowadził, dla jakiego produktu, według jakich wymagań i z jakim wynikiem. Wynik jest negatywny, gdy producent nie przedstawia takiego dokumentu, okazuje wyłącznie deklarację zgodności albo ocena nie dotyczy badanego produktu.\n**Podstawa:** Art. 23 ust. 2 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
   "U.23.3.1": {
     "id": "U.23.3.1",
     "title": "U.23.3.1 Dokumentacja techniczna: ogólny opis produktu (Art. 23 ust. 3 pkt 1)",
     "preconditions": [
-      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3)."
+      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3 ustawy)."
     ],
     "procedure": [
       "Dokumentacja techniczna (Art. 23 ust. 3) nie jest tożsama z deklaracją zgodności (Art. 23 ust. 6 pkt 1 i Art. 24): deklaracja potwierdza wynik oceny zgodności, a dokumentacja jest materiałem, na podstawie którego tę zgodność można ocenić. Okazanie samej deklaracji nie zastępuje dokumentacji.",
@@ -1596,8 +1640,8 @@
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja ogólnego opisu produktu",
-        "description": "**Działanie:** Zażądaj udostępnienia dokumentacji technicznej badanego produktu (nie jest nią deklaracja zgodności) i odszukaj w niej ogólny opis produktu.\n**Sprawdzenie:** Czy dokumentacja zawiera ogólny opis produktu? Czy opis identyfikuje produkt (nazwa, typ lub model, wersja), pozwala ustalić jego przeznaczenie i podstawowe funkcje oraz to, które wymagania dostępności mają zastosowanie?\n**Interpretacja:** Opis jest WYSTARCZAJĄCY, gdy pozwala to ustalić: wynik POZYTYWNY. Brak dokumentacji, brak opisu, opis niedotyczący badanego produktu albo ogólnikowy (np. sama nazwa handlowa) jest NIEWYSTARCZAJĄCY: wynik NEGATYWNY."
+        "title": "Ogólny opis produktu w dokumentacji technicznej",
+        "description": "**Co sprawdzasz:** Czy dokumentacja techniczna produktu zawiera ogólny opis produktu na tyle wystarczający, by na jego podstawie ocenić zgodność z wymaganiami dostępności.\n**Narzędzia:** Dokumentacja techniczna przedstawiona przez producenta (nie jest nią deklaracja zgodności).\n**Jak to sprawdzić:**\n1. Poproś producenta o dokumentację techniczną badanego produktu i odszukaj w niej ogólny opis produktu. Deklaracja zgodności nie zastępuje dokumentacji.\n2. Sprawdź, czy opis dotyczy badanego produktu i go identyfikuje (nazwa, typ lub model, wersja).\n3. Sprawdź, czy opis pozwala ustalić przeznaczenie produktu i jego podstawowe funkcje.\n4. Sprawdź, czy z opisu wynika, które wymagania dostępności mają zastosowanie do produktu (np. czy ma interfejs użytkownika, elementy wizualne lub dźwiękowe, funkcję komunikacji).\n**Wymaganie jest spełnione, jeżeli** dokumentacja zawiera ogólny opis, który identyfikuje produkt, pozwala ustalić jego przeznaczenie i podstawowe funkcje oraz to, które wymagania dostępności mają zastosowanie. Wynik jest negatywny, gdy brakuje dokumentacji albo opisu, opis nie dotyczy badanego produktu albo jest ogólnikowy (np. sama nazwa handlowa).\n**Podstawa:** Art. 23 ust. 3 pkt 1 ustawy"
       }
     ],
     "notes": [],
@@ -1608,11 +1652,11 @@
     "id": "U.23.3.2",
     "title": "U.23.3.2 Dokumentacja techniczna: wykaz norm i specyfikacji albo opisy rozwiązań (Art. 23 ust. 3 pkt 2)",
     "preconditions": [
-      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3)."
+      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3 ustawy)."
     ],
     "procedure": [
       "Przepis przewiduje dwie drogi udokumentowania, jak produkt spełnia wymagania dostępności:",
-      "1. Zastosowanie norm zharmonizowanych lub specyfikacji technicznych (albo ich części): dokumentacja zawiera ich wykaz, np. PN-EN 301 549 V3.2.1. Gdy zastosowano tylko część normy lub specyfikacji, wykaz wskazuje, które to części.",
+      "1. Zastosowanie norm zharmonizowanych lub specyfikacji technicznych (albo ich części): dokumentacja zawiera ich wykaz, np. PN-EN 301 549 V3.2.1. To, które części normy zastosowano, ocenia odrębne wymaganie z Art. 23 ust. 4.",
       "2. Brak zastosowania takich norm lub specyfikacji (w całości albo dla niektórych wymagań): dokumentacja zawiera opisy rozwiązań przyjętych w celu spełniania odpowiednich wymagań dostępności.",
       "Wykaz w dokumentacji technicznej ocenia się niezależnie od wykazu w deklaracji zgodności (Art. 24 ust. 2). Rozbieżność między nimi nie jest sama w sobie naruszeniem tego przepisu, ale warto ją odnotować w komentarzu."
     ],
@@ -1620,8 +1664,52 @@
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja wykazu norm i specyfikacji albo opisów rozwiązań",
-        "description": "**Działanie:** Odszukaj w dokumentacji technicznej wykaz norm zharmonizowanych lub specyfikacji technicznych (albo ich części) stosowanych do produktu. Jeśli normy lub specyfikacje nie zostały zastosowane (w całości albo dla niektórych wymagań), odszukaj opisy rozwiązań przyjętych w celu spełniania odpowiednich wymagań dostępności.\n**Sprawdzenie:** Czy wykaz wskazuje konkretne dokumenty z numerem i wersją lub rokiem wydania (np. PN-EN 301 549 V3.2.1), a przy części normy, które części? Czy tam, gdzie norm nie zastosowano, opisy wskazują, jakich wymagań dotyczą i jakie rozwiązanie je spełnia (np. alternatywa dla komunikatu dźwiękowego)?\n**Interpretacja:** Spełniony jest wykaz albo opisy rozwiązań dla wszystkich mających zastosowanie wymagań: wynik POZYTYWNY. Brak wykazu i opisów, wykaz ogólnikowy („produkt jest zgodny z normami”) albo opisy, z których nie wynika, jak spełniono konkretne wymagania: wynik NEGATYWNY."
+        "title": "Wykaz norm i specyfikacji albo opisy rozwiązań",
+        "description": "**Co sprawdzasz:** Czy dokumentacja techniczna zawiera wykaz norm zharmonizowanych lub specyfikacji technicznych stosowanych do produktu, a tam, gdzie ich nie zastosowano, opisy przyjętych rozwiązań.\n**Narzędzia:** Dokumentacja techniczna przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Odszukaj w dokumentacji technicznej wykaz norm zharmonizowanych lub specyfikacji technicznych stosowanych do produktu.\n2. Sprawdź, czy każda pozycja wykazu ma numer oraz wersję lub rok wydania (np. PN-EN 301 549 V3.2.1).\n3. Ustal wymagania dostępności mające zastosowanie do produktu, których wykaz nie obejmuje, bo norm ani specyfikacji do nich nie zastosowano.\n4. Dla każdego takiego wymagania odszukaj opis rozwiązania: jakiego wymagania dotyczy i jak je spełniono (np. alternatywa dla komunikatu dźwiękowego).\n**Wymaganie jest spełnione, jeżeli** każde mające zastosowanie wymaganie dostępności jest objęte wykazem norm lub specyfikacji z numerem i wersją albo opisem rozwiązania. Wynik jest negatywny, gdy nie ma ani wykazu, ani opisów, wykaz jest ogólnikowy („produkt jest zgodny z normami”) albo opis nie wskazuje, jak spełniono konkretne wymaganie.\n**Podstawa:** Art. 23 ust. 3 pkt 2 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.23.4.0": {
+    "id": "U.23.4.0",
+    "title": "U.23.4.0 Dokumentacja techniczna: wskazanie zastosowanych części norm (Art. 23 ust. 4)",
+    "preconditions": [
+      "Producent sporządza dokumentację techniczną produktu w ramach wewnętrznej kontroli produkcji (Art. 23 ust. 2 i 3 ustawy).",
+      "Producent zastosował tylko część normy zharmonizowanej lub specyfikacji technicznej."
+    ],
+    "procedure": [
+      "Przepis uzupełnia ust. 3 pkt 2: jeżeli producent powołuje się na normę lub specyfikację tylko w części, dokumentacja wskazuje, które części zastosowano. Wykaz norm z numerem i wersją ocenia Art. 23 ust. 3 pkt 2, a tutaj ocenia się sam zakres zastosowania."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Wskazanie zastosowanych części normy",
+        "description": "**Co sprawdzasz:** Czy dokumentacja techniczna wskazuje, które części normy lub specyfikacji zastosowano, jeżeli zastosowano tylko ich część. Jeżeli producent powołuje normy w całości albo ich nie stosuje, test nie dotyczy.\n**Narzędzia:** Dokumentacja techniczna przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Odszukaj w dokumentacji wykaz norm i specyfikacji i ustal, które pozycje producent stosuje tylko w części. Jeżeli żadnej, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Dla każdej pozycji stosowanej w części sprawdź, czy wskazano konkretne części (numery rozdziałów, klauzul lub punktów).\n3. Sprawdź, czy wskazanie jest jednoznaczne (np. „rozdziały 5 i 11”, a nie „odpowiednie części”).\n**Wymaganie jest spełnione, jeżeli** dla każdej normy lub specyfikacji zastosowanej tylko w części dokumentacja wymienia jednoznacznie zastosowane części. Wynik jest negatywny, gdy dla takiej pozycji brak wskazania części albo wskazanie jest ogólnikowe.\n**Podstawa:** Art. 23 ust. 4 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.23.5.0": {
+    "id": "U.23.5.0",
+    "title": "U.23.5.0 Przechowywanie dokumentacji technicznej przez 5 lat (Art. 23 ust. 5)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+    ],
+    "procedure": [
+      "Przepis zobowiązuje producenta do przechowywania dokumentacji technicznej produktu przez 5 lat od dnia wprowadzenia produktu do obrotu, czyli od jego pierwszego udostępnienia na rynku.",
+      "Dla produktu wprowadzonego do obrotu dawniej niż 5 lat temu obowiązek przechowywania wygasł i test nie dotyczy. Sprawdza się, czy producent jest w stanie przedstawić dokumentację techniczną; jego treści tu się nie ocenia."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Dostępność dokumentacji technicznej w okresie 5 lat",
+        "description": "**Co sprawdzasz:** Czy producent przechowuje dokumentację techniczną i potrafi ją przedstawić dla produktu wprowadzonego do obrotu w ciągu ostatnich 5 lat.\n**Narzędzia:** Dokumenty przedstawione przez producenta; dokument sprzedaży lub wysyłki (faktura, list przewozowy).\n**Jak to sprawdzić:**\n1. Ustal datę pierwszego udostępnienia produktu na rynku (faktura, dokument wysyłki, data pierwszej sprzedaży lub dostawy) i zapisz źródło tej daty. Jeżeli od tej daty minęło więcej niż 5 lat, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o dokumentację techniczną badanego produktu i wskaż termin przedstawienia.\n3. Sprawdź, czy producent przedstawia dokument w wyznaczonym terminie i czy dotyczy on badanego produktu (nazwa, model, wersja).\n**Wymaganie jest spełnione, jeżeli** producent w wyznaczonym terminie przedstawia dokumentację techniczną badanego produktu wprowadzonego do obrotu w ciągu ostatnich 5 lat. Wynik jest negatywny, gdy producent nie potrafi jej przedstawić albo przedstawia dokument innego produktu lub innej wersji.\n**Podstawa:** Art. 23 ust. 5 ustawy"
       }
     ],
     "notes": [],
@@ -1632,27 +1720,24 @@
     "id": "U.23.6.1",
     "title": "U.23.6.1 Deklaracja zgodności (Art. 23 ust. 6 pkt 1)",
     "preconditions": [
-      "Produkt przeszedł procedurę wewnętrznej kontroli produkcji (Art. 23 ust. 2) i wynik tej oceny jest pozytywny.",
-      "Produkt został wprowadzony do obrotu"
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy).",
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny."
     ],
     "procedure": [
-      "Przepis weryfikuje sam fakt istnienia oraz poprawność formalną utworzenia dokumentu zwanego „deklaracją zgodności”. Zgodnie z brzmieniem przepisu, jeżeli wynik oceny zgodności jest pozytywny, producent ma bezwzględny obowiązek stworzenia takiego dokumentu.",
-      "Weryfikacji podlegają wyłącznie trzy rygory określone w tym punkcie:",
-      "1. Obecność: Deklaracja musi zostać sporządzona.",
-      "2. Forma: Dokument musi przyjąć formę pisemną, przy czym ustawa zrównuje postać papierową z postacią elektroniczną (np. plik tekstowy, plik PDF).",
-      "3. Czas powstania: Deklaracja musi zostać sporządzona przed wprowadzeniem produktu do obrotu (pierwszym udostępnieniem na rynku)."
+      "Przepis wymaga, by producent, jeżeli ocena zgodności wypadła pozytywnie, sporządził deklarację zgodności przed wprowadzeniem produktu do obrotu, w formie pisemnej, w postaci papierowej lub elektronicznej (Art. 23 ust. 6 pkt 1).",
+      "Ocenia się trzy rzeczy: czy deklaracja istnieje, czy ma formę pisemną (papierową albo elektroniczną, np. plik PDF) i czy została sporządzona przed pierwszym udostępnieniem produktu na rynku. Treść deklaracji ocenia Art. 24."
     ],
     "evaluation": "Inspekcja dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja istnienia i formy deklaracji zgodności",
-        "description": "**Działanie:** Zażądaj udostępnienia deklaracji zgodności dla badanego produktu.\n**Sprawdzenie:** Czy dokument istnieje i czy posiada wymaganą formę pisemną (postać papierowa lub plik elektroniczny)? Całkowity brak dokumentu lub dostarczenie go w formie innej niż pisemna skutkuje wynikiem NEGATYWNYM."
+        "title": "Istnienie i forma deklaracji zgodności",
+        "description": "**Co sprawdzasz:** Czy producent ma deklarację zgodności badanego produktu w formie pisemnej, w postaci papierowej lub elektronicznej.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta (wydruk lub plik).\n**Jak to sprawdzić:**\n1. Poproś producenta o deklarację zgodności badanego produktu.\n2. Sprawdź, czy to dokument w postaci papierowej albo elektronicznej (np. plik PDF), a nie ustne zapewnienie.\n3. Sprawdź, czy deklaracja dotyczy badanego produktu (nazwa, model, wersja).\n**Wymaganie jest spełnione, jeżeli** producent przedstawia deklarację zgodności badanego produktu w postaci papierowej lub elektronicznej. Wynik jest negatywny, gdy deklaracji nie ma, nie ma formy pisemnej albo dotyczy innego produktu.\n**Podstawa:** Art. 23 ust. 6 pkt 1 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja momentu sporządzenia deklaracji zgodności",
-        "description": "**Działanie:** Dokonaj analizy daty widniejącej na udostępnionej deklaracji zgodności i zestaw ją z datą wprowadzenia badanego produktu do obrotu.\n**Sprawdzenie:** Czy data sporządzenia (wystawienia) deklaracji jest wcześniejsza lub tożsama z datą rynkowego debiutu produktu? Sporządzenie dokumentu z datą późniejszą (post factum) stanowi naruszenie rygoru czasowego i skutkuje wynikiem NEGATYWNYM."
+        "title": "Moment sporządzenia deklaracji zgodności",
+        "description": "**Co sprawdzasz:** Czy deklaracja zgodności została sporządzona przed pierwszym udostępnieniem produktu na rynku.\n**Narzędzia:** Deklaracja zgodności; dokument sprzedaży lub wysyłki (faktura, list przewozowy).\n**Jak to sprawdzić:**\n1. Ustal datę pierwszego udostępnienia produktu na rynku (faktura, dokument wysyłki, data pierwszej sprzedaży lub dostawy) i zapisz źródło tej daty.\n2. Odczytaj datę sporządzenia deklaracji (data wydania w bloku podpisu). Gdy deklaracja nie ma daty, sprawdź historię wersji albo datę utworzenia pliku jako wskazówkę.\n3. Porównaj obie daty: data deklaracji ma być wcześniejsza niż data z kroku 1.\n4. Jeżeli obie daty są takie same albo deklaracja nie ma daty, poproś o dowód kolejności (np. wpis w systemie, godzina podpisu).\n**Wymaganie jest spełnione, jeżeli** data sporządzenia deklaracji jest wcześniejsza niż pierwsze udostępnienie produktu na rynku, a przy dacie takiej samej lub braku daty producent przedstawia dowód kolejności. Wynik jest negatywny, gdy deklaracja jest późniejsza niż to udostępnienie albo producent nie przedstawia takiego dowodu.\n**Podstawa:** Art. 23 ust. 6 pkt 1 ustawy; Art. 5 pkt 36 ustawy"
       }
     ],
     "notes": [],
@@ -1663,31 +1748,30 @@
     "id": "U.23.6.2",
     "title": "U.23.6.2 Oznakowanie CE (Art. 23 ust. 6 pkt 2)",
     "preconditions": [
-      "Produkt został poddany ocenie zgodności (zgodnie z Art. 23 ust. 2) i wynik tej oceny jest pozytywny.",
-      "Produkt został wprowadzony do obrotu (udostępniony na rynku)."
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy).",
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny."
     ],
     "procedure": [
-      "Wymóg ten dotyczy fizycznego oznaczenia produktu, potwierdzającego zgodność z ustawą o dostępności (oraz innymi dyrektywami).",
-      "1. **Lokalizacja podstawowa:** Znak CE musi znajdować się bezpośrednio na produkcie lub na jego tabliczce znamionowej.\n    * Wyjątek (Art. 23 ust. 7): Tylko jeśli umieszczenie znaku na produkcie jest niemożliwe (np. produkt jest zbyt mały) lub nieuzasadnione ze względu na charakter produktu (np. delikatna powierzchnia), znak CE można umieścić na opakowaniu oraz w dokumentach towarzyszących. Nie jest to wybór dowolny, lecz ostateczność.",
-      "2. **Cechy oznakowania:**\n    * Widoczne: Znak musi być łatwy do znalezienia przez użytkownika lub organ nadzoru (nie może być ukryty wewnątrz obudowy, chyba że dostęp do niego nie wymaga narzędzi).\n    * Czytelne: Musi zachować odpowiednie proporcje (zgodnie z wzorem ustawowym) i wielkość (zazwyczaj min. 5 mm, chyba że przepisy szczegółowe stanowią inaczej).\n    * Trwałe: Nie może dać się łatwo usunąć (np. zmyć wodą, zdrapać paznokciem) w przewidywanych warunkach użytkowania.",
-      "3. **Definicja znaku:** Oznakowanie CE musi być zgodne z wzorem określonym w rozporządzeniu (WE) nr 765/2008 (Art. 5 pkt 18 ustawy)."
+      "Przepis wymaga umieszczenia na produkcie lub jego tabliczce znamionowej, w sposób widoczny, czytelny i trwały, oznakowania CE (Art. 23 ust. 6 pkt 2). Oznakowanie CE rozumie się według rozporządzenia 765/2008 (Art. 5 pkt 18 ustawy).",
+      "Wzór graficzny znaku (litery „CE” i ich proporcje) określają przepisy unijne, a oficjalny plik graficzny udostępnia Komisja Europejska. Według informacji Komisji minimalna wysokość znaku wynosi 5 mm, chyba że przepisy dotyczące danego produktu stanowią inaczej, a litery mają jednakową wysokość i zachowane proporcje.",
+      "Gdy znaku nie ma na produkcie ani tabliczce, a producent powołuje się na wyjątek, zasadność tego wyjątku ocenia Art. 23 ust. 7."
     ],
-    "evaluation": "Inspekcja",
+    "evaluation": "Inspekcja wizualna produktu, opakowania i dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Obecność i lokalizacja",
-        "description": "- **Działanie:** Obejrzyj obudowę produktu i tabliczkę znamionową.\n- **Sprawdzenie:** Czy znajduje się tam znak CE?\n    - Jeśli TAK: Przejdź do *Widoczność i czytelność*.\n    - Jeśli NIE: Sprawdź, czy charakter produktu uzasadnia skorzystanie z wyjątku (Art. 23 ust. 7). Jeśli tak, sprawdź opakowanie i dokumenty. Jeśli nie (np. na laptopie jest miejsce), brak znaku na obudowie oznacza NEGATYWNY wynik testu."
+        "title": "Znak CE na produkcie lub tabliczce znamionowej",
+        "description": "**Co sprawdzasz:** Czy na produkcie albo jego tabliczce znamionowej jest znak CE.\n**Narzędzia:** Badany produkt; dobre oświetlenie.\n**Jak to sprawdzić:**\n1. Obejrzyj obudowę produktu i jego tabliczkę znamionową, także tył, spód i miejsca dostępne bez narzędzi.\n2. Ustal, czy jest tam znak CE.\n3. Jeżeli znaku tam nie ma, zapytaj producenta, czy powołuje się na wyjątek z Art. 23 ust. 7 ustawy.\n**Wymaganie jest spełnione, jeżeli** na produkcie lub tabliczce znamionowej jest znak CE. Gdy znaku tam nie ma, a producent powołuje się na wyjątek z Art. 23 ust. 7, wynik to „Nie dotyczy”, a zasadność wyjątku ocenia odrębne wymaganie. Wynik jest negatywny, gdy znaku nie ma na produkcie ani na tabliczce, a producent nie powołuje się na ten wyjątek.\n**Podstawa:** Art. 23 ust. 6 pkt 2 ustawy; Art. 5 pkt 18 ustawy (oznakowanie CE według rozporządzenia 765/2008)"
       },
       {
         "type": "test",
-        "title": "Widoczność i czytelność",
-        "description": "- **Działanie:** Spójrz na znak z normalnej odległości czytania.\n- **Sprawdzenie:**\n    - Czy litery C i E są wyraźne?\n    - Czy zachowane są proporcje (siatka modułowa)? Częstym błędem jest stosowanie znaku China Export (litery blisko siebie) zamiast Conformité Européenne (okręgi liter nakładają się na siebie).\n    - Czy znak nie jest zasłonięty przez inne elementy?"
+        "title": "Widoczność, czytelność i wygląd znaku CE",
+        "description": "**Co sprawdzasz:** Czy znak CE jest widoczny i czytelny oraz zgodny z oficjalnym wzorem graficznym, w tym ma wymaganą wysokość i proporcje.\n**Narzędzia:** Miarka lub suwmiarka; oficjalny plik graficzny znaku CE udostępniany przez Komisję Europejską (wydruk lub ekran); dobre oświetlenie.\n**Jak to sprawdzić:**\n1. Obejrzyj znak z normalnej odległości oglądania. Sprawdź, czy nic go nie zasłania i czy można go znaleźć bez rozbierania obudowy.\n2. Zmierz wysokość liter. Sprawdź, czy obie litery mają taką samą wysokość i co najmniej 5 mm (chyba że przepisy dotyczące produktu stanowią inaczej).\n3. Porównaj kształt i proporcje znaku z oficjalnym plikiem graficznym: litery nie są rozciągnięte, ściśnięte ani zniekształcone.\n**Wymaganie jest spełnione, jeżeli** znak jest widoczny i czytelny, litery mają jednakową wysokość co najmniej 5 mm (lub inną wymaganą przepisami dotyczącymi produktu), a kształt i proporcje odpowiadają oficjalnemu wzorowi. Wynik jest negatywny, gdy znak jest zasłonięty, nieczytelny, ma wysokość mniejszą niż wymagana albo zniekształcone proporcje.\n**Podstawa:** Art. 23 ust. 6 pkt 2 ustawy; Art. 5 pkt 18 ustawy (oznakowanie CE według rozporządzenia 765/2008); informacje Komisji Europejskiej o oznakowaniu CE (portal Your Europe)"
       },
       {
         "type": "test",
-        "title": "Trwałość (Test pocierania)",
-        "description": "- **Działanie:** Spróbuj potrzeć znak palcem lub wilgotną szmatką (w zależności od specyfiki materiału).\n- **Sprawdzenie:** Czy znak nie rozmazuje się, nie odkleja i nie blaknie? Tabliczka znamionowa nie powinna odpaść od produktu."
+        "title": "Trwałość znaku CE",
+        "description": "**Co sprawdzasz:** Czy znak CE jest trwały, czyli nie ściera się i nie odpada przy zwykłym użytkowaniu produktu.\n**Narzędzia:** Badany egzemplarz produktu; miękka sucha ściereczka i lekko wilgotna ściereczka (bez rozpuszczalników).\n**Jak to sprawdzić:**\n1. Na badanym egzemplarzu potrzyj znak przez kilkanaście sekund suchą, a potem lekko wilgotną ściereczką, bez nacisku i bez rozpuszczalników.\n2. Sprawdź, czy znak nie rozmazuje się, nie blaknie i nie odkleja, a tabliczka znamionowa nie odpada.\n3. Oceń, czy znak przetrwa przewidywalne warunki użytkowania produktu (dotyk, zwykłe czyszczenie).\n**Wymaganie jest spełnione, jeżeli** znak nie ulega zatarciu ani odklejeniu po tym sprawdzeniu i nie wygląda na łatwy do usunięcia w zwykłym użytkowaniu. Wynik jest negatywny, gdy znak się ściera, blaknie, odkleja albo tabliczka odpada.\n**Podstawa:** Art. 23 ust. 6 pkt 2 ustawy; Art. 5 pkt 18 ustawy (oznakowanie CE według rozporządzenia 765/2008)"
       }
     ],
     "notes": [],
@@ -1698,31 +1782,25 @@
     "id": "U.23.7.0",
     "title": "U.23.7.0 Oznakowanie CE na opakowaniu lub dokumentach (Art. 23 ust. 7)",
     "preconditions": [
-      "Występuje obiektywna przesłanka uniemożliwiająca znakowanie bezpośrednie:\n    - **Niemożliwość:** Np. produkt jest zbyt mały (mikro-czujnik), nie posiada ścianek (specyficzny kształt).\n    - **Nieuzasadnienie ze względu na charakter:** Np. oznakowanie mogłoby uszkodzić produkt (delikatna matryca), wpłynąć na jego funkcjonalność lub sterylność."
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy).",
+      "Znaku CE nie ma na produkcie ani na jego tabliczce znamionowej, a producent powołuje się na to, że umieszczenie go tam jest niemożliwe lub nieuzasadnione ze względu na charakter produktu."
     ],
     "procedure": [
-      "Przepis ten jest **wyjątkiem**, a nie alternatywą do wyboru przez producenta. Domyślnie znak CE musi być na produkcie (Art. 23 ust. 6). Dopiero gdy jest to technicznie niewykonalne, stosuje się ust. 7.",
-      "Kluczowe aspekty prawne:",
-      "1.  **Zasada kumulacji (Opakowanie + Dokumenty):** Przepis stanowi jasno: „na opakowaniu **i** w dołączonych do produktu dokumentach”. Oznacza to obowiązek podwójnego oznaczenia w trybie awaryjnym. Umieszczenie znaku tylko na opakowaniu (które użytkownik może wyrzucić) jest niewystarczające.",
-      "2.  **Jakość oznakowania:** Mimo przeniesienia lokalizacji znaku, nadal obowiązują wymogi z ust. 6 – znak musi być **widoczny, czytelny i trwały**. Wymiar znaku (zazwyczaj min. 5 mm) musi zostać zachowany, chyba że uniemożliwiają to rozmiary samego produktu (co w przypadku przeniesienia na dokumenty/opakowanie zazwyczaj nie ma miejsca).",
-      "3.  **Definicja oznakowania:** Oznakowanie musi być zgodne z wzorem określonym w rozporządzeniu (WE) nr 765/2008 (zgodnie z definicją w Art. 5 pkt 18 ustawy)."
+      "Ust. 7 jest wyjątkiem od ust. 6 pkt 2. Znak CE umieszcza się wtedy na opakowaniu i w dołączonych do produktu dokumentach, ale tylko gdy umieszczenie go na produkcie lub tabliczce jest niemożliwe albo nieuzasadnione ze względu na charakter produktu.",
+      "Przepis nie wylicza takich przypadków. Tester ocenia w konkretnym przypadku, czy wielkość, kształt, materiał lub przeznaczenie produktu uniemożliwiają znakowanie albo czy znakowanie byłoby nieuzasadnione (np. uszkodziłoby produkt).",
+      "Znak ma być na opakowaniu i w dokumentach łącznie, nie alternatywnie, oraz nadal widoczny, czytelny i trwały."
     ],
-    "evaluation": "Inspekcja wizualna produktu, opakowania oraz analiza dokumentacji",
+    "evaluation": "Inspekcja wizualna produktu, opakowania i dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja zasadności odstępstwa (Brak obiektywnej możliwości oznakowania produktu)",
-        "description": "**Działanie:** Dokonaj inspekcji wizualnej samego produktu.\n**Analiza:** Należy ocenić, czy fizyczny charakter produktu (jego bryła, materiał, dostępna przestrzeń na obudowie) faktycznie uniemożliwia umieszczenie na nim znaku CE.\n**Interpretacja:** Jeżeli badany produkt to np. stacjonarny terminal płatniczy lub interaktywny kiosk informacyjny, a znaku CE nie ma na jego obudowie (został przeniesiony wyłącznie do instrukcji), stanowi to naruszenie Art. 23 ust. 6. W takich przypadkach nie zachodzi przesłanka „niemożliwości”. Jeśli natomiast produkt to np. douszna słuchawka bezprzewodowa (zbyt mała powierzchnia nośna), zastosowanie wyjątku jest uzasadnione i uprawnia do przejścia do kolejnego kroku weryfikacji."
+        "title": "Zasadność odstępstwa od znakowania produktu",
+        "description": "**Co sprawdzasz:** Czy cechy produktu uzasadniają umieszczenie znaku CE poza produktem.\n**Narzędzia:** Badany produkt; uzasadnienie producenta; miarka.\n**Jak to sprawdzić:**\n1. Poproś producenta o uzasadnienie, dlaczego znaku CE nie ma na produkcie ani na tabliczce.\n2. Obejrzyj produkt: wielkość, kształt, materiał i dostępną powierzchnię.\n3. Oceń, czy uzasadnienie zgadza się z cechami produktu (np. produkt jest tak mały, że nie mieści znaku wymaganej wysokości, albo znakowanie uszkodziłoby produkt).\n4. Jako wskazówkę porównaj z innymi oznaczeniami na produkcie: jeżeli mieści się na nim np. numer seryjny lub dane producenta, trudno uznać, że znaku CE nie da się umieścić.\n**Wymaganie jest spełnione, jeżeli** uzasadnienie producenta zgadza się z cechami produktu i pokazuje, że znakowanie na produkcie jest niemożliwe lub nieuzasadnione. Wynik jest negatywny, gdy produkt ma miejsce na znak, a producent nie wskazuje powodu, albo powód jest sprzeczny z cechami produktu.\n**Podstawa:** Art. 23 ust. 7 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja kumulatywnego oznakowania (Opakowanie i Dokumenty)",
-        "description": "**Warunek:** Uznano za uzasadnione skorzystanie z wyjątku określonego w Art. 23 ust. 7.\n**Działanie:** Dokonaj inspekcji opakowania jednostkowego produktu oraz przeanalizuj dołączoną do niego dokumentację (np. instrukcję obsługi, kartę gwarancyjną).\n**Sprawdzenie:** Należy zweryfikować, czy znak CE został umieszczony jednocześnie w obu tych miejscach.\n**Interpretacja:** Znak CE umieszczony wyłącznie na pudełku (z brakiem w dokumentacji) lub wyłącznie w dokumentacji (z brakiem na pudełku) stanowi bezpośrednie naruszenie wymogu ustawowego definiującego obecność znaku „na opakowaniu **i** w (...) dokumentach”. Wynik NEGATYWNY."
-      },
-      {
-        "type": "test",
-        "title": "Weryfikacja jakości graficznej i trwałości oznakowania zastępczego",
-        "description": "**Działanie:** Dokonaj oceny wizualnej znaku CE naniesionego na opakowanie oraz wydrukowanego w dokumentacji.\n**Sprawdzenie:** Należy zweryfikować parametry znaku:\n1. Czy znak jest czytelny i nie został zniekształcony (czy zachowano rygorystyczne proporcje okręgów liter C i E)?\n2. Czy znak CE na opakowaniu jest trwały (tzn. czy nie jest to luźna naklejka, która z łatwością odpada z opakowania podczas transportu lub standardowej eksploatacji)?\n**Interpretacja:** Brak czytelności, zachowania proporcji lub nietrwałość nośnika skutkuje wynikiem NEGATYWNYM."
+        "title": "Znak CE na opakowaniu i w dokumentach",
+        "description": "**Co sprawdzasz:** Czy znak CE jest umieszczony zarówno na opakowaniu, jak i w dołączonych do produktu dokumentach oraz czy spełnia wymagania widoczności, czytelności, trwałości i wyglądu.\n**Narzędzia:** Opakowanie jednostkowe; dołączone dokumenty (instrukcja, karta gwarancyjna); miarka lub suwmiarka; oficjalny plik graficzny znaku CE udostępniany przez Komisję Europejską.\n**Jak to sprawdzić:**\n1. Sprawdź, czy znak CE jest na opakowaniu.\n2. Sprawdź, czy znak CE jest w dołączonych do produktu dokumentach.\n3. W obu miejscach zmierz wysokość liter (co najmniej 5 mm, chyba że przepisy dotyczące produktu stanowią inaczej) i porównaj proporcje z oficjalnym plikiem graficznym.\n4. Sprawdź trwałość znaku na opakowaniu (nie jest luźną naklejką łatwo odpadającą) i czytelność znaku w dokumentach.\n**Wymaganie jest spełnione, jeżeli** znak CE jest zarówno na opakowaniu, jak i w dołączonych dokumentach, ma wymaganą wysokość i proporcje oraz jest czytelny i trwały. Wynik jest negatywny, gdy znaku brakuje w którymś z tych miejsc (samo opakowanie albo same dokumenty nie wystarczają) albo któryś znak jest nieczytelny, zniekształcony lub nietrwały.\n**Podstawa:** Art. 23 ust. 7 ustawy; Art. 23 ust. 6 pkt 2 ustawy; Art. 5 pkt 18 ustawy"
       }
     ],
     "notes": [],
@@ -1733,43 +1811,25 @@
     "id": "U.24.1.0",
     "title": "U.24.1.0 Sporządzenie deklaracji zgodności zgodnie z przepisami (Art. 24 ust.1)",
     "preconditions": [
-      "Produkt przeszedł pozytywnie procedurę oceny zgodności (np. wewnętrzną kontrolę produkcji).",
-      "Deklaracja jest sporządzona w formie pisemnej (papierowej lub elektronicznej)."
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny.",
+      "Producent sporządził deklarację zgodności (Art. 23 ust. 6 pkt 1 ustawy)."
     ],
     "procedure": [
-      "Przepis ten narzuca sztywną strukturę dokumentu. Deklaracja zgodności UE nie jest dowolnym oświadczeniem woli, lecz sformalizowanym dokumentem prawnym, który musi zawierać elementy określone w Załączniku III do Decyzji 768/2008/WE.",
-      "Zgodnie z wzorem (Załącznik III), deklaracja musi zawierać następujące punkty:",
-      "1. Identyfikator produktu: „Nr ... (niepowtarzalny identyfikator produktu)”. Może to być numer partii, serii lub typu.",
-      "2. Podmiot odpowiedzialny: Nazwa i adres producenta lub jego upoważnionego przedstawiciela.",
-      "3. Klauzula odpowiedzialności: Oświadczenie o treści: „Niniejsza deklaracja zgodności wydana zostaje na wyłączną odpowiedzialność producenta” (jest to element krytyczny prawnie).",
-      "4. Przedmiot deklaracji: Opis pozwalający na identyfikowalność (np. nazwa, model). Może zawierać zdjęcie, jeśli jest to stosowne.",
-      "5. Deklaracja zgodności z prawem: Oświadczenie: „Wymieniony powyżej przedmiot niniejszej deklaracji jest zgodny z odnośnymi wymaganiami unijnego prawodawstwa harmonizacyjnego”. W tym miejscu należy przywołać Ustawę z dnia 26 kwietnia 2024 r. (lub Dyrektywę 2019/882).",
-      "6. Odniesienia do norm: Wyszczególnienie zastosowanych norm zharmonizowanych (np. „PN-EN 301 549 V3.2.1”) lub innych specyfikacji technicznych, w odniesieniu do których deklarowana jest zgodność. Należy podać datę/wersję normy.",
-      "7. Jednostka notyfikowana (opcjonalnie): Jeśli w procedurze brała udział jednostka notyfikowana (np. przy ocenie systemu jakości), należy podać jej nazwę, numer i numer certyfikatu.",
-      "8. Informacje dodatkowe: Miejsce na wpisanie np. wyłączeń wynikających z art. 21 ustawy (nieproporcjonalne obciążenie).",
-      "9. Podpis: Miejsce i data wydania, imię, nazwisko, stanowisko oraz podpis osoby upoważnionej."
+      "Art. 24 ust. 1 wymaga, by deklarację sporządzić zgodnie z przepisami o systemach oceny zgodności i nadzoru rynku oraz zgodnie z załącznikiem III do decyzji 768/2008/WE.",
+      "Wzór z załącznika III zawiera: 1) niepowtarzalny identyfikator produktu, 2) nazwę i adres producenta lub jego upoważnionego przedstawiciela, 3) oświadczenie, że deklarację wydano na wyłączną odpowiedzialność producenta, 4) przedmiot deklaracji (identyfikacja produktu pozwalająca na jego identyfikowalność, może zawierać zdjęcie), 5) oświadczenie, że przedmiot deklaracji jest zgodny z odnośnym unijnym prawodawstwem harmonizacyjnym, 6) odniesienia do norm zharmonizowanych albo specyfikacji, według których deklaruje się zgodność, 7) w stosownych przypadkach jednostkę notyfikowaną (przy wewnętrznej kontroli produkcji zwykle nie występuje), 8) informacje dodatkowe oraz blok podpisu (miejsce i data wydania, imię i nazwisko, funkcja, podpis).",
+      "Wykaz norm z punktu 6 ocenia Art. 24 ust. 2, informację o wyłączeniach z punktu 8 ocenia Art. 24 ust. 3, a podpis Art. 24 ust. 6."
     ],
     "evaluation": "Inspekcja dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja struktury (Zgodność z Załącznikiem III Decyzji 768/2008/WE)",
-        "description": "**Działanie:** Wykorzystując udostępnioną przez podmiot deklarację zgodności (dostarczoną w formie pliku elektronicznego lub fizycznego wydruku), przeanalizuj ją i porównaj punkt po punkcie z listą wymogów.\n**Sprawdzenie:** Należy zweryfikować czy dokument spełnia kluczowe wymogi formalne:\n1. Czy dokument zawiera frazę „na wyłączną odpowiedzialność producenta”?\n2. Czy produkt jest w dokumencie jednoznacznie zidentyfikowany (numer/model)?\n3. Czy dokument jest podpisany (wskazano datę, miejsce oraz imię i nazwisko osoby upoważnionej)?"
+        "title": "Struktura deklaracji zgodnie ze wzorem",
+        "description": "**Co sprawdzasz:** Czy deklaracja zgodności zawiera elementy wymagane przez wzór z załącznika III do decyzji 768/2008/WE.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta (wydruk lub plik).\n**Jak to sprawdzić:**\n1. Przejdź po deklaracji punkt po punkcie według wzoru z załącznika III.\n2. Sprawdź punkty 1–4: identyfikator produktu, nazwa i adres producenta, oświadczenie o wyłącznej odpowiedzialności producenta, przedmiot deklaracji.\n3. Sprawdź punkty 5, 6 i 8: oświadczenie o zgodności z prawodawstwem harmonizacyjnym, odniesienia do norm lub specyfikacji, informacje dodatkowe. Punkt 7 (jednostka notyfikowana) oceń tylko, jeżeli dotyczy.\n4. Sprawdź, czy deklaracja dotyczy badanego produktu.\n**Wymaganie jest spełnione, jeżeli** deklaracja zawiera punkty 1–6 i 8 wzoru (a punkt 7, jeżeli dotyczy) oraz dotyczy badanego produktu. Wynik jest negatywny, gdy brakuje któregokolwiek z tych punktów, np. oświadczenia „na wyłączną odpowiedzialność producenta” albo identyfikatora produktu.\n**Podstawa:** Art. 24 ust. 1 ustawy; załącznik III do decyzji 768/2008/WE"
       },
       {
         "type": "test",
-        "title": "Weryfikacja podstawy prawnej",
-        "description": "**Działanie:** Przeanalizuj sekcję dokumentu odwołującą się do przepisów harmonizacyjnych.\n**Sprawdzenie:** Czy w sekcji dotyczącej wymogów prawodawstwa unijnego wymieniono właściwą ustawę o dostępności (lub Dyrektywę 2019/882)?\n**Interpretacja:** Powołanie się w dokumencie wyłącznie na inne akty prawne (np. Dyrektywę niskonapięciową LVD 2014/35/EU lub dyrektywę o kompatybilności elektromagnetycznej EMC 2014/30/EU), przy jednoczesnym pominięciu przepisów o dostępności, oznacza, że produkt formalnie nie posiada deklaracji zgodności w rozumieniu Art. 24, co skutkuje wynikiem NEGATYWNYM."
-      },
-      {
-        "type": "test",
-        "title": "Weryfikacja norm (Standardy techniczne)",
-        "description": "**Działanie:** Przeanalizuj sekcję dokumentu zawierającą wykaz norm lub specyfikacji technicznych, do których odnosi się deklaracja.\n**Sprawdzenie:** Czy wymieniono konkretne normy (np. EN 301 549) wraz z ich numerami wersji lub rokiem wydania?\n**Interpretacja:** Zgodnie z reżimem prawnym, odniesienia muszą być „precyzyjne, kompletne i jasno zdefiniowane”. Ogólne, lakoniczne stwierdzenie „zgodny z normami” jest niewystarczające z punktu widzenia oceny dowodowej i skutkuje wynikiem NEGATYWNYM."
-      },
-      {
-        "type": "test",
-        "title": "Spójność (Wymóg pojedynczej deklaracji)",
-        "description": "**Działanie:** Sprawdź kompletność dokumentacji w przypadku produktów podlegających pod wiele reżimów prawnych (np. smartfon podlegający pod dyrektywę radiową RED 2014/53/EU oraz ustawę o dostępności).\n**Sprawdzenie:** Czy producent udostępnił jedną, wspólną deklarację obejmującą wszystkie te wymagania, czy też posługuje się osobnymi dokumentami dla każdego z aktów prawnych?\n**Interpretacja:** Przepisy narzucają ścisły obowiązek sporządzenia **pojedynczej deklaracji** (która może mieć formę obszernego dossier), sumującej wszystkie akty prawne powiązane ze znakiem CE dla danego produktu."
+        "title": "Powołanie przepisów o dostępności w deklaracji",
+        "description": "**Co sprawdzasz:** Czy deklaracja powołuje przepisy o dostępności jako te, z którymi produkt jest zgodny.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Odszukaj w deklaracji punkt 5 (zgodność z unijnym prawodawstwem harmonizacyjnym).\n2. Sprawdź, czy wymieniono akt dotyczący dostępności: ustawę z 26 kwietnia 2024 r. o zapewnianiu spełniania wymagań dostępności niektórych produktów i usług przez podmioty gospodarcze albo dyrektywę (UE) 2019/882.\n3. Jeżeli wymieniono tylko inne akty (np. dyrektywę niskonapięciową 2014/35/UE lub o kompatybilności elektromagnetycznej 2014/30/UE), uznaj, że przepisów o dostępności nie powołano.\n**Wymaganie jest spełnione, jeżeli** w deklaracji powołano ustawę o dostępności albo dyrektywę 2019/882. Wynik jest negatywny, gdy deklaracja powołuje wyłącznie inne akty, a przepisów o dostępności nie powołuje.\n**Podstawa:** Art. 24 ust. 1 ustawy; załącznik III do decyzji 768/2008/WE"
       }
     ],
     "notes": [],
@@ -1780,31 +1840,30 @@
     "id": "U.24.2.0",
     "title": "U.24.2.0 Wykazanie spełniania wymagań dostępności w deklaracji zgodności (Art. 24 ust.2)",
     "preconditions": [
-      "Podmiot sporządził deklarację zgodności UE dla produktu objętego ustawą (zgodnie z Art. 23 ust. 6 pkt 1).",
-      "Produkt podlega konkretnym wymaganiom dostępności określonym w Art. 7–11 ustawy (lub kryteriom funkcjonalnym z Art. 19)."
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny.",
+      "Producent sporządził deklarację zgodności (Art. 23 ust. 6 pkt 1 ustawy)."
     ],
     "procedure": [
-      "Przepis ten obliguje producenta do wskazania w dokumencie prawnym konkretnych podstaw technicznych, które posłużyły do oceny produktu. Nie wystarczy ogólne oświadczenie \"produkt jest dostępny\". „Wykazanie spełniania wymagań” realizuje się poprzez powołanie na konkretne dokumenty odniesienia.",
-      "1. Wskazanie norm (Zasada domniemania zgodności): Zgodnie z Art. 20 ust. 1 ustawy, zgodność z normami zharmonizowanymi (np. EN 301 549) daje prawne domniemanie zgodności z wymaganiami ustawy. Dlatego w deklaracji zgodności, w sekcji dotyczącej norm, producent musi wymienić konkretne normy dostępności, z których skorzystał.",
-      "2. Specyfikacje techniczne: Jeśli producent nie zastosował norm zharmonizowanych (lub zastosował je tylko częściowo), musi w deklaracji wskazać inne specyfikacje techniczne, w odniesieniu do których deklarowana jest zgodność (zgodnie z pkt 6 Załącznika III do Decyzji 768/2008/WE).",
-      "3. Precyzja: Odniesienia muszą być precyzyjne – zawierać numer normy oraz jej wersję/datę wydania (np. \"V3.2.1 (2021-03)\"), aby jednoznacznie określić, według jakich kryteriów produkt był oceniany."
+      "W deklaracji producent wykazuje spełnianie odpowiednich wymagań dostępności (Art. 24 ust. 2). Nie wystarcza ogólne oświadczenie „produkt jest dostępny”: wykazanie polega na powołaniu konkretnych dokumentów odniesienia w punkcie 6 wzoru deklaracji.",
+      "Zgodnie z Art. 20 ust. 1 zgodność z odpowiednimi postanowieniami norm zharmonizowanych lub specyfikacji technicznych daje domniemanie spełnienia wymagań w zakresie, w jakim są nimi objęte. Producent może więc wskazać normy zharmonizowane (np. PN-EN 301 549 V3.2.1) albo, gdy ich nie zastosował lub zastosował tylko część, inne specyfikacje techniczne.",
+      "Odniesienia mają być jednoznaczne: numer oraz wersja lub rok wydania."
     ],
     "evaluation": "Inspekcja dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja obecności norm dostępności (Pkt 6 wzoru deklaracji)",
-        "description": "**Działanie:** Odczytaj wykaz norm umieszczony w deklaracji zgodności (sekcja odpowiadająca pkt 6 z Załącznika III Decyzji 768/2008/WE).\n**Sprawdzenie:** Czy na liście powołanych dokumentów odniesienia znajduje się norma EN 301 549 (lub jej krajowy odpowiednik PN-EN 301 549)?\n**Interpretacja:** Wynik jest pozytywny, jeżeli deklaracja wymienia wspólnie np. normy bezpieczeństwa (LVD 2014/35/EU), kompatybilności (EMC 2014/30/EU) oraz właściwą normę dostępności. Powołanie się na Ustawę o dostępności wyłącznie w ogólnym nagłówku deklaracji, przy jednoczesnym pozostawieniu w wykazie tylko norm elektrycznych lub radiowych, oznacza brak technicznego wykazania spełniania wymagań dostępności i skutkuje wynikiem NEGATYWNYM."
+        "title": "Norma lub specyfikacja dotycząca dostępności w deklaracji",
+        "description": "**Co sprawdzasz:** Czy deklaracja powołuje normę zharmonizowaną dotyczącą dostępności (np. EN 301 549).\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Odczytaj wykaz norm i specyfikacji w deklaracji (punkt 6 wzoru).\n2. Sprawdź, czy wśród pozycji jest norma dotycząca dostępności (EN 301 549 albo jej krajowy odpowiednik PN-EN 301 549).\n3. Jeżeli w wykazie są wyłącznie normy dotyczące innych zagadnień (bezpieczeństwo elektryczne, kompatybilność elektromagnetyczna, radiowe), uznaj, że normy dotyczącej dostępności nie powołano.\n**Wymaganie jest spełnione, jeżeli** w wykazie jest norma dotycząca dostępności. Wynik jest negatywny, gdy w wykazie są wyłącznie normy dotyczące innych zagadnień, a deklaracja nie wskazuje normy dostępności. Jeżeli deklaracja powołuje inną specyfikację dostępności zamiast normy, ten test nie dotyczy.\n**Podstawa:** Art. 24 ust. 2 ustawy; Art. 20 ust. 1 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja aktualności zastosowanych norm",
-        "description": "**Działanie:** Zidentyfikuj wersję lub rok wydania powołanej w dokumencie normy dotyczącej dostępności.\n**Sprawdzenie:** Czy wskazana iteracja normy jest aktualna i zharmonizowana z dyrektywą UE dla danego okresu (np. wersja V3.2.1)?\n**Interpretacja:** Użycie wersji jednoznacznie przestarzałej (np. V1.1.2) może powodować, że wykazanie zgodności z obecnie obowiązującymi przepisami staje się nieskuteczne w ujęciu dowodowym."
+        "title": "Jednoznaczność odniesień do norm w deklaracji",
+        "description": "**Co sprawdzasz:** Czy normy i specyfikacje dotyczące dostępności są wskazane jednoznacznie (numer oraz wersja lub rok wydania).\n**Narzędzia:** Deklaracja zgodności; wykaz norm zharmonizowanych publikowany w Dzienniku Urzędowym Unii Europejskiej (do porównania wersji).\n**Jak to sprawdzić:**\n1. Odczytaj pozycje dotyczące dostępności w wykazie deklaracji.\n2. Sprawdź, czy każda ma numer oraz wersję lub rok wydania (np. V3.2.1, 2021).\n3. Porównaj wersję z wykazem norm zharmonizowanych obowiązującym w dniu pierwszego udostępnienia produktu na rynku. Jeżeli wersji w wykazie nie ma, odnotuj w komentarzu, że domniemanie z Art. 20 ust. 1 nie przysługuje, a producent powinien wykazać zgodność w inny sposób.\n**Wymaganie jest spełnione, jeżeli** każda pozycja dotycząca dostępności ma numer oraz wersję lub rok wydania. Wynik jest negatywny, gdy odniesienia są ogólnikowe (np. „zgodny z normami”) albo pozbawione wersji lub roku.\n**Podstawa:** Art. 24 ust. 2 ustawy; Art. 20 ust. 1 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja innych specyfikacji (w przypadku braku normy EN 301 549)",
-        "description": "**Warunek:** W ramach pierwszego testu (*Weryfikacja obecności norm dostępności*) ustalono, że na liście odniesień w deklaracji nie ma normy EN 301 549.\n**Działanie:** Przeanalizuj pozostałe pozycje techniczne wpisane do deklaracji zgodności.\n**Sprawdzenie:** Czy w dokumencie wprost wskazano i zidentyfikowano inne specyfikacje techniczne, które merytorycznie pokrywają odpowiednie wymagania dostępności dla danego produktu (wynikające z Art. 7-11 ustawy)?\n**Interpretacja:** Jeśli pole specyfikacji jest puste lub zawiera zbiór norm całkowicie niezwiązanych z zakresem dostępności interfejsu/funkcjonalności, bezwzględny wymóg z Art. 24 ust. 2 nie zostaje spełniony. Wynik NEGATYWNY."
+        "title": "Inne specyfikacje dostępności, gdy w deklaracji brak normy",
+        "description": "**Co sprawdzasz:** Czy deklaracja wskazuje inne specyfikacje techniczne dotyczące dostępności, jeżeli nie powołuje normy zharmonizowanej. Jeżeli powołuje taką normę, test nie dotyczy.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Sprawdź w wykazie deklaracji, czy jest norma dotycząca dostępności. Jeżeli jest, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Odczytaj pozostałe pozycje wykazu.\n3. Sprawdź, czy co najmniej jedna z nich dotyczy dostępności produktu (nie tylko bezpieczeństwa czy kompatybilności elektromagnetycznej) i jest zidentyfikowana nazwą, numerem lub wersją.\n**Wymaganie jest spełnione, jeżeli** deklaracja wskazuje co najmniej jedną zidentyfikowaną specyfikację techniczną dotyczącą dostępności. Wynik jest negatywny, gdy pole jest puste albo zawiera wyłącznie pozycje niezwiązane z dostępnością.\n**Podstawa:** Art. 24 ust. 2 ustawy; Art. 20 ust. 1 ustawy"
       }
     ],
     "notes": [],
@@ -1815,27 +1874,116 @@
     "id": "U.24.3.0",
     "title": "U.24.3.0 Informacje o niespełnionych wymaganiach dostępności w przypadku wyłączeń (Art. 24 ust.3)",
     "preconditions": [
-      "Producent przeprowadził formalną ocenę zgodnie z Art. 21 ust. 2 ustawy.",
-      "Wynik oceny wykazał, że spełnienie konkretnych wymagań dostępności stanowiłoby nieproporcjonalne obciążenie lub wymagałoby zasadniczej zmiany podstawowych właściwości produktu.",
+      "Producent przeprowadził ocenę zgodnie z Art. 21 ust. 2 ustawy.",
+      "Wynik oceny wykazał, że spełnienie konkretnych wymagań dostępności wymagałoby zasadniczej zmiany podstawowych właściwości produktu albo stanowiłoby nieproporcjonalne obciążenie.",
       "Producent skorzystał z prawa do niespełnienia tych wymagań."
     ],
     "procedure": [
-      "Przepis ten nakłada obowiązek transparentności. Producent nie może zadeklarować ogólnej „zgodności z ustawą”, jeśli produkt posiada braki w dostępności, nawet jeśli te braki są prawnie usprawiedliwione.",
-      "1. Jawność wyłączeń: Deklaracja zgodności jest dokumentem publicznym. Jeśli producent skorzystał z wyjątku (np. nie zamontował funkcji głosowych w terminalu samoobsługowym, bo uznał to za nieproporcjonalny koszt), musi to wyraźnie napisać w deklaracji.",
-      "2. Precyzja: Przepis wymaga podania informacji, które wymagania nie są spełnione. Nie wystarczy ogólna fraza „zastosowano art. 21”. Należy wskazać konkretne punkty normy (np. „Nie spełniono wymogu 5.1.3.1 – Wyjście audio, ze względu na nieproporcjonalne obciążenie”).",
-      "3. Miejsce w dokumencie: Zgodnie z wzorem deklaracji (Załącznik III do Decyzji 768/2008/WE), właściwym miejscem na te dane jest punkt 8: „Informacje dodatkowe”."
+      "Jeżeli w wyniku oceny z Art. 21 ust. 2 producent nie jest obowiązany spełniać wymagań dostępności, deklaracja zawiera informację, które wymagania dostępności nie są spełnione (Art. 24 ust. 3).",
+      "Nie wystarcza ogólna formuła („skorzystano z Art. 21”): informacja ma wskazywać konkretne niespełnione wymagania. Wzór deklaracji (załącznik III do decyzji 768/2008/WE) przewiduje na to punkt 8, „informacje dodatkowe”.",
+      "Dokumentację przebiegu oceny producent sporządza (Art. 21 ust. 5), przechowuje 5 lat (ust. 6) i przekazuje organowi na jego żądanie (ust. 7)."
     ],
-    "evaluation": "Inspekcja dokumentacji i weryfikacja krzyżowa",
+    "evaluation": "Inspekcja dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Inspekcja deklaracji pod kątem jawności i precyzji wyłączeń",
-        "description": "**Działanie:** Dokonaj analitycznego przeglądu udostępnionej deklaracji zgodności (czynność ta może być inicjatorem kontroli, elementem weryfikacji skargi lub następstwem inspekcji fizycznej), ze szczególnym uwzględnieniem sekcji „Informacje dodatkowe” (Pkt 8 wzoru).\n**Sprawdzenie:** Należy zweryfikować stan dokumentu w oparciu o następujące kryteria analityczne:\n1. Jeśli producent zgłasza wyłączenia, czy precyzyjnie identyfikuje konkretne, niespełnione wymagania dostępności dla danego produktu (np. wskazuje wprost na brak wyjścia słuchawkowego w interaktywnym terminalu informacyjnym)? \n2. Czy deklaracja jest spójna z pozostałymi ustaleniami?\n**Interpretacja:** \n- Błąd precyzji: Jeżeli producent wpisał jedynie ogólnikową formułę (np. \"skorzystano z wyłączeń art. 21\") bez wyszczególnienia konkretnych wymogów, dokument jest wadliwy. Wynik NEGATYWNY.\n- Zatajenie informacji: Jeżeli deklaracja nie zawiera żadnych wyłączeń, a równoległe ustalenia kontrolera (treść weryfikowanej skargi, dokumentacja techniczna, lub późniejsza inspekcja produktu) wykazują obiektywne niespełnienie wymogów w oparciu o nieproporcjonalne obciążenie, stanowi to bezprawne wprowadzenie w błąd. Wynik NEGATYWNY."
+        "title": "Wskazanie niespełnionych wymagań w deklaracji",
+        "description": "**Co sprawdzasz:** Czy deklaracja wskazuje konkretne wymagania dostępności, których producent nie spełnia na podstawie wyłączenia z Art. 21.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Odszukaj w deklaracji, zwłaszcza w punkcie 8 (informacje dodatkowe), informację o wyłączeniach.\n2. Sprawdź, czy deklaracja wskazuje, które wymagania nie są spełnione (np. brak wyjścia słuchawkowego w terminalu informacyjnym albo konkretne klauzule normy).\n3. Sprawdź, czy wskazanie nie ogranicza się do ogólnikowej formuły („skorzystano z wyłączeń z Art. 21”).\n**Wymaganie jest spełnione, jeżeli** deklaracja wskazuje konkretne niespełnione wymagania dostępności. Wynik jest negatywny, gdy producent korzysta z wyłączeń, a deklaracja o nich milczy albo zawiera tylko ogólnikową formułę.\n**Podstawa:** Art. 24 ust. 3 ustawy; Art. 21 ust. 2 ustawy"
       },
       {
         "type": "test",
-        "title": "Spójność z oceną nieproporcjonalnego obciążenia (Weryfikacja krzyżowa wewnętrzna)",
-        "description": "**Warunek:** Organ nadzoru zażądał od podmiotu gospodarczego i uzyskał dostęp do wewnętrznej dokumentacji przebiegu oceny nieproporcjonalnego obciążenia (zgodnie z prawem z Art. 21 ust. 5).\n**Działanie:** Zestaw wykaz niespełnionych wymagań zawarty w wewnętrznej „Dokumentacji przebiegu oceny” z listą wyłączeń opublikowaną w publicznej Deklaracji Zgodności.\n**Sprawdzenie:** Czy wszystkie wymagania zidentyfikowane w ocenie wewnętrznej jako niemożliwe do spełnienia, zostały rzetelnie przepisane do deklaracji publicznej?\n**Interpretacja:** Rozbieżność między tymi dwoma dokumentami i zatajenie w publicznej deklaracji informacji o niespełnionych wymogach, które producent sam zidentyfikował wewnętrznie, stanowi rażące naruszenie dyspozycji Art. 24 ust. 3 i skutkuje wynikiem NEGATYWNYM."
+        "title": "Spójność deklaracji z dokumentacją oceny wyłączeń",
+        "description": "**Co sprawdzasz:** Czy lista niespełnionych wymagań w deklaracji obejmuje wszystkie wymagania, które producent uznał za niemożliwe do spełnienia w dokumentacji oceny. Jeżeli kontrolujący nie ma dostępu do dokumentacji oceny, test nie dotyczy.\n**Narzędzia:** Deklaracja zgodności; dokumentacja przebiegu oceny z Art. 21 ust. 5 ustawy (przedstawiona przez producenta lub przekazana organowi na żądanie).\n**Jak to sprawdzić:**\n1. Uzyskaj dokumentację przebiegu oceny nieproporcjonalnego obciążenia lub zasadniczej zmiany (Art. 21 ust. 5). Jeżeli nie możesz jej uzyskać, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Zestaw wymagania uznane w dokumentacji za niemożliwe do spełnienia z listą w deklaracji.\n3. Sprawdź, czy każde wymaganie z dokumentacji jest w deklaracji.\n**Wymaganie jest spełnione, jeżeli** wszystkie wymagania wyłączone w dokumentacji oceny są wymienione w deklaracji. Wynik jest negatywny, gdy któreś wymaganie, które producent sam uznał za niespełnione, nie jest wskazane w deklaracji.\n**Podstawa:** Art. 24 ust. 3 ustawy; Art. 21 ust. 5 i 7 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.24.4.0": {
+    "id": "U.24.4.0",
+    "title": "U.24.4.0 Aktualizacja deklaracji zgodności (Art. 24 ust. 4)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy).",
+      "Producent sporządził deklarację zgodności (Art. 23 ust. 6 pkt 1 ustawy).",
+      "Od sporządzenia deklaracji zmieniły się funkcje lub właściwości produktu (np. nowa wersja oprogramowania lub sprzętu)."
+    ],
+    "procedure": [
+      "Przepis wymaga aktualizacji deklaracji zgodności przy każdej zmianie funkcji lub właściwości produktu (Art. 24 ust. 4). Sprawdza się, czy deklaracja odpowiada produktowi w jego obecnej wersji.",
+      "Dowodem jest historia zmian produktu (wydania, aktualizacje oprogramowania), zestawiona z wersją i datą deklaracji."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Aktualność deklaracji po zmianach produktu",
+        "description": "**Co sprawdzasz:** Czy deklaracja zgodności została zaktualizowana po zmianach funkcji lub właściwości produktu. Jeżeli producent nie ma historii zmian albo produkt się nie zmienił, test nie dotyczy.\n**Narzędzia:** Deklaracja zgodności; historia zmian produktu (notatki wydań, wersje oprogramowania i sprzętu) przedstawiona przez producenta.\n**Jak to sprawdzić:**\n1. Poproś producenta o historię zmian produktu. Jeżeli jej nie ma albo produkt od sporządzenia deklaracji się nie zmienił, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Wskaż zmiany funkcji lub właściwości od daty pierwszej deklaracji (nowe funkcje, zmiana interfejsu, zmiana komponentów wpływających na dostępność).\n3. Sprawdź, czy deklaracja ma datę lub numer wersji nie wcześniejszy niż ostatnia z tych zmian i czy wskazuje aktualną wersję produktu.\n**Wymaganie jest spełnione, jeżeli** deklaracja ma datę lub numer wersji nie wcześniejszy niż ostatnia zmiana funkcji lub właściwości produktu i identyfikuje aktualną wersję produktu. Wynik jest negatywny, gdy deklaracja jest starsza niż ostatnia taka zmiana albo dotyczy innej wersji produktu.\n**Podstawa:** Art. 24 ust. 4 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.24.5.0": {
+    "id": "U.24.5.0",
+    "title": "U.24.5.0 Jedna deklaracja zgodności dla produktu podlegającego kilku przepisom (Art. 24 ust. 5)",
+    "preconditions": [
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny.",
+      "Dla produktu przepisy prawa wymagają sporządzenia więcej niż jednej deklaracji zgodności (np. dla wyrobu radiowego oraz dla wymagań dostępności)."
+    ],
+    "procedure": [
+      "Przepis wymaga jednej deklaracji zgodności, która uwzględnia wszystkie wymagania wynikające z przepisów nakazujących deklarację i wskazuje te przepisy (Art. 24 ust. 5). Producent nie może posługiwać się osobnymi deklaracjami dla poszczególnych aktów prawnych."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Jedna deklaracja obejmująca wszystkie przepisy",
+        "description": "**Co sprawdzasz:** Czy produkt podlegający kilku przepisom wymagającym deklaracji ma jedną deklarację zgodności, która wymienia wszystkie te przepisy. Jeżeli produkt podlega tylko jednemu takiemu przepisowi, test nie dotyczy.\n**Narzędzia:** Deklaracja zgodności; dokumentacja i oznaczenia produktu wskazujące, jakim przepisom produkt podlega (np. dyrektywa radiowa 2014/53/UE).\n**Jak to sprawdzić:**\n1. Ustal z dokumentacji i oznaczeń produktu, jakie akty prawne wymagają deklaracji zgodności. Jeżeli tylko jeden, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o deklarację zgodności produktu.\n3. Sprawdź, czy producent przedstawia jedną deklarację, a w niej, w punkcie 5 wzoru, wymieniono wszystkie akty ustalone w kroku 1.\n4. Sprawdź, czy producent nie posługuje się osobnymi deklaracjami dla poszczególnych aktów.\n**Wymaganie jest spełnione, jeżeli** producent przedstawia jedną deklarację zgodności wymieniającą wszystkie przepisy nakazujące deklarację dla tego produktu. Wynik jest negatywny, gdy dla poszczególnych aktów są osobne deklaracje albo jedna deklaracja pomija któryś z przepisów.\n**Podstawa:** Art. 24 ust. 5 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.24.6.0": {
+    "id": "U.24.6.0",
+    "title": "U.24.6.0 Podpisanie deklaracji zgodności (Art. 24 ust. 6)",
+    "preconditions": [
+      "Producent dokonał oceny zgodności produktu z wymaganiami dostępności metodą wewnętrznej kontroli produkcji (Art. 23 ust. 2 ustawy), a wynik oceny jest pozytywny.",
+      "Producent sporządził deklarację zgodności (Art. 23 ust. 6 pkt 1 ustawy)."
+    ],
+    "procedure": [
+      "Przez sporządzenie i podpisanie deklaracji producent przyjmuje odpowiedzialność za zgodność produktu z wymaganiami dostępności (Art. 24 ust. 6). Sprawdza się, czy deklaracja jest podpisana, a osoba podpisująca jest zidentyfikowana i działa w imieniu producenta. Ocena skutków prawnych podpisu nie należy do kontroli."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Podpis i dane osoby podpisującej deklarację",
+        "description": "**Co sprawdzasz:** Czy deklaracja zgodności jest podpisana, a osoba podpisująca jest zidentyfikowana (imię i nazwisko, funkcja) i działa w imieniu producenta.\n**Narzędzia:** Deklaracja zgodności przedstawiona przez producenta (wydruk lub plik).\n**Jak to sprawdzić:**\n1. Odszukaj blok podpisu deklaracji (miejsce i data wydania, imię i nazwisko, funkcja, podpis).\n2. Sprawdź, czy wpisano imię i nazwisko oraz funkcję osoby podpisującej.\n3. Sprawdź, czy deklaracja ma podpis (odręczny albo elektroniczny).\n4. Sprawdź, czy blok podpisu wskazuje producenta, w imieniu którego podpisano, zgodnego z nazwą producenta z punktu 2 deklaracji.\n**Wymaganie jest spełnione, jeżeli** blok podpisu zawiera miejsce i datę wydania, imię i nazwisko oraz funkcję osoby podpisującej, jej podpis i nazwę producenta zgodną z punktem 2 deklaracji. Wynik jest negatywny, gdy brakuje któregoś z tych elementów, np. deklaracja jest niepodpisana.\n**Podstawa:** Art. 24 ust. 6 ustawy; załącznik III do decyzji 768/2008/WE"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.24.7.0": {
+    "id": "U.24.7.0",
+    "title": "U.24.7.0 Przechowywanie deklaracji zgodności przez 5 lat (Art. 24 ust. 7)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+    ],
+    "procedure": [
+      "Przepis zobowiązuje producenta do przechowywania deklaracji zgodności przez 5 lat od dnia wprowadzenia produktu do obrotu, czyli od jego pierwszego udostępnienia na rynku.",
+      "Dla produktu wprowadzonego do obrotu dawniej niż 5 lat temu obowiązek przechowywania wygasł i test nie dotyczy. Sprawdza się, czy producent jest w stanie przedstawić deklarację zgodności; jego treści tu się nie ocenia."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Dostępność deklaracji zgodności w okresie 5 lat",
+        "description": "**Co sprawdzasz:** Czy producent przechowuje deklarację zgodności i potrafi ją przedstawić dla produktu wprowadzonego do obrotu w ciągu ostatnich 5 lat.\n**Narzędzia:** Dokumenty przedstawione przez producenta; dokument sprzedaży lub wysyłki (faktura, list przewozowy).\n**Jak to sprawdzić:**\n1. Ustal datę pierwszego udostępnienia produktu na rynku (faktura, dokument wysyłki, data pierwszej sprzedaży lub dostawy) i zapisz źródło tej daty. Jeżeli od tej daty minęło więcej niż 5 lat, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o deklarację zgodności badanego produktu i wskaż termin przedstawienia.\n3. Sprawdź, czy producent przedstawia dokument w wyznaczonym terminie i czy dotyczy on badanego produktu (nazwa, model, wersja).\n**Wymaganie jest spełnione, jeżeli** producent w wyznaczonym terminie przedstawia deklarację zgodności badanego produktu wprowadzonego do obrotu w ciągu ostatnich 5 lat. Wynik jest negatywny, gdy producent nie potrafi jej przedstawić albo przedstawia dokument innego produktu lub innej wersji.\n**Podstawa:** Art. 24 ust. 7 ustawy"
       }
     ],
     "notes": [],
@@ -1843,40 +1991,38 @@
     "category": "service_provider_obligations"
   },
    "U.26.1.0": {
-    "id": "U.26.1.0",
-    "title": "U.26.1.0 Identyfikacja produktu (Art. 26 ust.1)",
-    "preconditions": [
-      "Produkt jest wprowadzany do obrotu."
-    ],
-    "procedure": [
-      "Przepis ten dotyczy identyfikowalności (traceability) produktu. Jest to fundament nadzoru rynku, umożliwiający powiązanie konkretnego egzemplarza urządzenia z jego dokumentacją techniczną i deklaracją zgodności.",
-      "Analiza prawna w oparciu o Ustawę i \"Blue Guide\" (Wskazówki dotyczące wdrażania przepisów UE):",
-      "1. Swoboda wyboru identyfikatora: Producent ma swobodę wyboru elementu identyfikującego (może to być nazwa typu, numer partii, numer serii, model, SKU). Kluczowym warunkiem jest to, aby wybrany element zapewniał jednoznaczne powiązanie z Deklaracją Zgodności UE.",
-      "2. Hierarchia lokalizacji (Zasada i Wyjątek):\n    - Zasada: Identyfikator musi znajdować się na produkcie.\n    - Wyjątek: Przeniesienie identyfikatora na opakowanie lub do dokumentu jest dopuszczalne tylko wtedy, gdy umieszczenie go na produkcie jest niemożliwe ze względu na:\n        - Wielkość: Produkt jest zbyt mały, by zmieścić czytelny tekst (np. czujniki, małe akcesoria).\n        - Charakter produktu: Np. powierzchnia nie pozwala na trwałe znakowanie (jest chropowata, sferyczna) lub znakowanie mogłoby uszkodzić produkt.\n    - Niedopuszczalne uzasadnienia: Producent nie może przenieść oznakowania na opakowanie ze względów estetycznych (design) lub ekonomicznych (koszt nadruku).",
-      "3. Spójność: Ten sam identyfikator (np. numer modelu \"XYZ-123\") musi znajdować się na produkcie i w Deklaracji Zgodności."
-    ],
-    "evaluation": "Inspekcja fizyczna oraz weryfikacja dokumentacji",
-    "checklist": [
-      {
-        "type": "test",
-        "title": "Weryfikacja istnienia i lokalizacji identyfikatora",
-        "description": "**Działanie:** Dokonaj fizycznej inspekcji obudowy produktu (np. terminala samoobsługowego, czytnika książek elektronicznych). W przypadku braku oznaczenia bezpośrednio na produkcie, dokonaj inspekcji opakowania oraz dołączonych dokumentów.\n**Sprawdzenie:** Należy zweryfikować, czy ciąg znaków umożliwiający identyfikację (np. model, numer partii) w ogóle istnieje na którymkolwiek z nośników.\n**Interpretacja:** \n- Całkowity brak identyfikatora skutkuje wynikiem NEGATYWNYM.\n- Odnalezienie identyfikatora na obudowie skutkuje wynikiem POZYTYWNYM (można przejść do testu: *Weryfikacja spójności identyfikatora z Deklaracją Zgodności*).\n- Odnalezienie identyfikatora wyłącznie na opakowaniu lub w dokumentach wymaga weryfikacji zasadności odstępstwa (test: *Weryfikacja obiektywnych przesłanek odstępstwa od znakowania bezpośredniego*)."
-      },
-      {
-        "type": "test",
-        "title": "Weryfikacja obiektywnych przesłanek odstępstwa od znakowania bezpośredniego",
-        "description": "**Warunek:** W poprzednim teście (*Weryfikacja istnienia i lokalizacji identyfikatora*) stwierdzono brak identyfikatora na produkcie i jego jednoczesną obecność na pudełku lub w instrukcji.\n**Działanie:** Dokonaj analitycznej oceny gabarytów fizycznych oraz specyfiki materiałowej obudowy badanego urządzenia.\n**Sprawdzenie:** Czy fizyczny charakter produktu bezwzględnie uniemożliwia trwałe i czytelne naniesienie oznaczenia na obudowie?\n**Interpretacja:** Przeniesienie identyfikatora na opakowanie w przypadku urządzeń posiadających wystarczającą wielkość i powierzchnię techniczną (np. konsumenckie urządzenia końcowe z interaktywnymi zdolnościami obliczeniowymi, terminale samoobsługowe) z powoływaniem się na argumenty estetyczne lub ekonomiczne, stanowi rażące naruszenie dyspozycji Art. 26 ust. 1. Skutkuje to wynikiem NEGATYWNYM."
-      },
-      {
-        "type": "test",
-        "title": "Weryfikacja spójności identyfikatora z Deklaracją Zgodności (Traceability)",
-        "description": "**Działanie:** Zestaw ze sobą odczytany z produktu (lub z opakowania) ciąg znaków z udostępnioną przez podmiot deklaracją zgodności dla danego urządzenia.\n**Sprawdzenie:** Należy rygorystycznie zweryfikować, czy identyfikator fizyczny jest literalnie tożsamy z wartością wskazaną w punkcie 1 lub 4 Deklaracji Zgodności.\n**Interpretacja:** Rozbieżność w oznaczeniach (np. na produkcie widnieje ciąg \"Model A123\", podczas gdy w deklaracji wpisano jedynie ogólne oznaczenie \"Seria B\") przerywa łańcuch dowodowy i uniemożliwia przypisanie oceny zgodności do konkretnego egzemplarza na rynku. Stanowi to naruszenie zasady identyfikowalności i skutkuje wynikiem NEGATYWNYM."
-      }
-    ],
-    "notes": [],
-    "form": {},
-    "category": "service_provider_obligations"
-  },
+     "id": "U.26.1.0",
+     "title": "U.26.1.0 Identyfikacja produktu (Art. 26 ust.1)",
+     "preconditions": [
+       "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+     ],
+     "procedure": [
+       "Producent umieszcza na produkcie nazwę typu, numer partii, numer serii lub inne informacje umożliwiające jego identyfikację. Wyboru elementu dokonuje producent, a wybrany element ma pozwalać na jednoznaczne powiązanie produktu z deklaracją zgodności i dokumentacją.",
+       "Identyfikator umieszcza się na produkcie. Gdy jest to niemożliwe ze względu na wielkość lub charakter produktu, umieszcza się go na opakowaniu lub w dokumencie dołączonym do produktu (Art. 26 ust. 1).",
+       "Przepis nie wymienia przypadków niemożliwości. Tester ocenia w konkretnym przypadku, czy wielkość lub charakter produktu uniemożliwiają znakowanie."
+     ],
+     "evaluation": "Inspekcja wizualna produktu, opakowania i dokumentacji",
+     "checklist": [
+       {
+         "type": "test",
+         "title": "Obecność i miejsce identyfikatora produktu",
+         "description": "**Co sprawdzasz:** Czy produkt ma identyfikator (nazwa typu, numer partii, numer serii lub inna informacja) i gdzie jest umieszczony.\n**Narzędzia:** Badany produkt; jego opakowanie i dołączone dokumenty; dobre oświetlenie.\n**Jak to sprawdzić:**\n1. Obejrzyj obudowę produktu i tabliczkę znamionową i odszukaj identyfikator (nazwa typu, numer partii, numer serii, model).\n2. Jeżeli na produkcie go nie ma, sprawdź opakowanie i dołączone dokumenty.\n3. Zapisz, w którym miejscu znalazłeś identyfikator.\n**Wymaganie jest spełnione, jeżeli** identyfikator jest umieszczony na produkcie albo, gdy to niemożliwe, na opakowaniu lub w dołączonym dokumencie. Wynik jest negatywny, gdy identyfikatora nie ma w żadnym z tych miejsc.\n**Podstawa:** Art. 26 ust. 1 ustawy"
+       },
+       {
+         "type": "test",
+         "title": "Zasadność umieszczenia identyfikatora poza produktem",
+         "description": "**Co sprawdzasz:** Czy cechy produktu uzasadniają umieszczenie identyfikatora na opakowaniu lub w dokumencie zamiast na produkcie. Jeżeli identyfikator jest na produkcie, test nie dotyczy.\n**Narzędzia:** Badany produkt; uzasadnienie producenta; miarka.\n**Jak to sprawdzić:**\n1. Jeżeli identyfikator jest na produkcie, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o uzasadnienie, dlaczego identyfikatora nie ma na produkcie.\n3. Obejrzyj produkt: wielkość, kształt, materiał i dostępną powierzchnię.\n4. Oceń, czy wielkość lub charakter produktu uniemożliwiają naniesienie identyfikatora (np. produkt jest za mały, powierzchnia nie pozwala na trwałe oznaczenie).\n**Wymaganie jest spełnione, jeżeli** wielkość lub charakter produktu uniemożliwiają umieszczenie identyfikatora na produkcie. Wynik jest negatywny, gdy produkt ma miejsce na identyfikator, a producent umieścił go poza produktem bez uzasadnienia wynikającego z wielkości lub charakteru produktu.\n**Podstawa:** Art. 26 ust. 1 ustawy"
+       },
+       {
+         "type": "test",
+         "title": "Powiązanie identyfikatora z deklaracją zgodności",
+         "description": "**Co sprawdzasz:** Czy identyfikator na produkcie (lub opakowaniu, dokumencie) pozwala jednoznacznie powiązać produkt z deklaracją zgodności.\n**Narzędzia:** Produkt, opakowanie i dokumenty; deklaracja zgodności.\n**Jak to sprawdzić:**\n1. Odczytaj identyfikator z produktu (lub opakowania, dokumentu).\n2. Odszukaj w deklaracji punkt 1 (identyfikator produktu) i punkt 4 (przedmiot deklaracji).\n3. Porównaj: sprawdź, czy z deklaracji jednoznacznie wynika, że dotyczy ona produktu o tym identyfikatorze (np. ten sam model lub numer typu, a nie ogólne oznaczenie serii, które go nie obejmuje).\n**Wymaganie jest spełnione, jeżeli** z porównania wynika, że deklaracja dotyczy produktu o tym identyfikatorze. Wynik jest negatywny, gdy identyfikator na produkcie nie pozwala powiązać go z deklaracją (np. na produkcie „Model A123”, a w deklaracji tylko „Seria B”).\n**Podstawa:** Art. 26 ust. 1 ustawy"
+       }
+     ],
+     "notes": [],
+     "form": {},
+     "category": "service_provider_obligations"
+   },
   "U.26.2.0": {
     "id": "U.26.2.0",
     "title": "U.26.2.0 Dane producenta (Art. 26 ust.2)",
@@ -1884,28 +2030,46 @@
       "Produkt jest wprowadzany do obrotu na terytorium Rzeczypospolitej Polskiej."
     ],
     "procedure": [
-      "Wymóg ten służy zapewnieniu skutecznego nadzoru rynku i możliwości kontaktu konsumenta z podmiotem odpowiedzialnym. Składa się z trzech kluczowych elementów: zakresu danych, ich lokalizacji oraz języka.",
-      "Analiza prawna w oparciu o Ustawę i \"Blue Guide\" (Wskazówki dotyczące wdrażania przepisów UE):",
-      "1. Zakres danych (Tożsamość): Producent musi podać:\n    - Nazwę (firmę) lub imię i nazwisko.\n    - Zarejestrowaną nazwę handlową lub znak towarowy (jeśli posiada). Znak towarowy jest elementem wyróżniającym (logo, słowo), ale nie zastępuje adresu.\n    - Jeden punkt kontaktowy (Adres): Adres musi wskazywać „pojedynczy punkt”, w którym można skontaktować się z producentem. Nie musi to być adres fabryki, może to być adres biura lub upoważnionego przedstawiciela, ale musi to być adres fizyczny (pocztowy) – sama strona internetowa nie jest wystarczająca.",
-      "2. Lokalizacja (Zasada i Wyjątek):\n    - Domyślnie dane muszą znajdować się na produkcie.\n    - Przeniesienie na opakowanie lub do dokumentu jest możliwe wyłącznie w przypadku niemożliwości technicznej (zbyt mały produkt) lub ze względu na charakter produktu (np. produkt sterylny, sypki). Względy estetyczne nie są uzasadnieniem dla pominięcia danych na produkcie.",
-      "3. Wymóg językowy: Ustawa wprost stanowi, że dane kontaktowe są podawane w języku polskim. Jest to wymóg surowszy niż w ogólnych przepisach unijnych (które mówią o języku zrozumiałym dla użytkowników). Oznacza to, że np. opis pola (\"Adres:\", \"Producent:\") powinien być zrozumiały dla polskiego odbiorcy."
+      "Producent umieszcza na produkcie (a gdy jest to niemożliwe ze względu na wielkość lub charakter produktu, na opakowaniu lub w dokumencie dołączonym do produktu): swoje imię i nazwisko albo nazwę (firmę), zarejestrowaną nazwę handlową lub zarejestrowany znak towarowy, jeżeli je posiada, oraz dane kontaktowe, w tym wskazanie jednego punktu kontaktowego z producentem. Dane kontaktowe podaje się w języku polskim (Art. 26 ust. 2).",
+      "Przepis nie wylicza, co tworzy dane kontaktowe, ani nie wymaga wprost adresu pocztowego; wymaga wskazania jednego punktu kontaktowego. Adres pocztowy wskazuje się tu jako praktykę, nie jako wymóg ustawy."
     ],
-    "evaluation": "Inspekcja wizualna produktu, opakowania oraz dokumentacji towarzyszącej",
+    "evaluation": "Inspekcja wizualna produktu, opakowania i dokumentacji",
     "checklist": [
       {
         "type": "test",
-        "title": "Weryfikacja istnienia i kompletności danych (Pojedynczy Punkt Kontaktowy)",
-        "description": "**Działanie:** Dokonaj inspekcji fizycznej obudowy produktu. W przypadku braku danych na produkcie, przeszukaj opakowanie jednostkowe oraz dołączoną dokumentację. Zidentyfikuj główny blok danych producenta.\n**Sprawdzenie:** Czy w zidentyfikowanym bloku informacyjnym podano pełną nazwę (firmę) producenta oraz jego pojedynczy, fizyczny adres pocztowy (wskazujący konkretny punkt kontaktowy)?\n**Interpretacja:** Ograniczenie danych kontaktowych wyłącznie do adresu strony internetowej lub adresu e-mail, jak również podanie wielu różnych adresów fizycznych bez wskazania, który z nich stanowi główny punkt dla organów nadzoru, stanowi bezpośrednie naruszenie wymogów ustawy i skutkuje wynikiem NEGATYWNYM."
+        "title": "Dane producenta i jeden punkt kontaktowy",
+        "description": "**Co sprawdzasz:** Czy na produkcie (lub opakowaniu, w dokumencie) są dane producenta: nazwa lub imię i nazwisko, nazwa handlowa lub znak towarowy (jeżeli je ma) oraz dane kontaktowe ze wskazanym jednym punktem kontaktowym.\n**Narzędzia:** Badany produkt; jego opakowanie i dołączone dokumenty.\n**Jak to sprawdzić:**\n1. Odszukaj blok danych producenta na produkcie, a jeżeli go tam nie ma, na opakowaniu i w dokumentach.\n2. Sprawdź, czy podano imię i nazwisko albo nazwę (firmę) producenta oraz zarejestrowaną nazwę handlową lub znak towarowy, jeżeli producent je ma.\n3. Sprawdź, czy podano dane kontaktowe (np. adres pocztowy, e-mail, numer telefonu) i wskazano z nich jeden punkt kontaktowy z producentem.\n**Wymaganie jest spełnione, jeżeli** podano nazwę producenta, nazwę handlową lub znak towarowy (jeżeli je ma) i dane kontaktowe z jednym wskazanym punktem kontaktowym. Wynik jest negatywny, gdy brakuje nazwy producenta, danych kontaktowych albo wskazania jednego punktu kontaktowego (np. kilka różnych kontaktów bez wskazania głównego).\n**Podstawa:** Art. 26 ust. 2 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja lokalizacji danych i zasadności odstępstwa (Zasada vs Wyjątek)",
-        "description": "**Warunek:** W trakcie testu *Weryfikacja istnienia i kompletności danych*ustalono, że wymagane dane kontaktowe i identyfikacyjne nie znajdują się bezpośrednio na produkcie, lecz przeniesiono je na opakowanie lub do instrukcji.\n**Działanie:** Dokonaj analitycznej oceny gabarytów oraz specyfiki budowy badanego urządzenia.\n**Sprawdzenie:** Czy obiektywne warunki techniczne i fizyczne (np. mikroskopijny rozmiar urządzenia) faktycznie uniemożliwiały trwałe naniesienie danych na obudowę?\n**Interpretacja:** Zaniechanie znakowania bezpośredniego w przypadku urządzeń posiadających odpowiednią powierzchnię nośną (np. konsumencki system sprzętu komputerowego, czytnik książek elektronicznych, terminal samoobsługowy), z powoływaniem się przez producenta na aspekty estetyczne (czystość designu), stanowi naruszenie rygoru lokalizacyjnego ustawy. Skutkuje to wynikiem NEGATYWNYM."
+        "title": "Miejsce umieszczenia danych producenta",
+        "description": "**Co sprawdzasz:** Czy dane producenta są na produkcie, a jeżeli nie, czy cechy produktu uzasadniają umieszczenie ich na opakowaniu lub w dokumencie. Jeżeli dane są na produkcie, test nie dotyczy.\n**Narzędzia:** Badany produkt; uzasadnienie producenta; miarka.\n**Jak to sprawdzić:**\n1. Jeżeli dane producenta są na produkcie, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o uzasadnienie, dlaczego danych nie ma na produkcie.\n3. Obejrzyj produkt: wielkość, kształt, materiał i dostępną powierzchnię.\n4. Oceń, czy wielkość lub charakter produktu uniemożliwiają naniesienie danych (np. produkt jest za mały, znakowanie uszkodziłoby go).\n**Wymaganie jest spełnione, jeżeli** wielkość lub charakter produktu uniemożliwiają umieszczenie danych producenta na produkcie. Wynik jest negatywny, gdy produkt ma miejsce na dane, a producent umieścił je poza produktem bez uzasadnienia wynikającego z wielkości lub charakteru produktu.\n**Podstawa:** Art. 26 ust. 2 ustawy"
       },
       {
         "type": "test",
-        "title": "Weryfikacja rygoru językowego danych kontaktowych",
-        "description": "**Warunek:** W teście *Weryfikacja istnienia i kompletności danych* odnaleziono dane producenta.\n**Działanie:** Przeanalizuj sformułowania i identyfikatory użyte do opisania tych danych.\n**Sprawdzenie:** Czy opisy wskazujące na rolę podmiotu i jego lokalizację są sporządzone w języku polskim?\n**Interpretacja:** Przepis określa bezwzględny wymóg języka polskiego dla danych kontaktowych. Zastosowanie przez producenta zagranicznego wyłącznie obcojęzycznych opisów (np. lakonicznego nagłówka \"Manufacturer\" / \"Address\"), uniemożliwiających lub znacząco utrudniających polskiemu konsumentowi identyfikację charakteru tych danych, skutkuje wynikiem NEGATYWNYM."
+        "title": "Język polski danych kontaktowych",
+        "description": "**Co sprawdzasz:** Czy dane kontaktowe producenta są podane w języku polskim.\n**Narzędzia:** Dane producenta z produktu, opakowania lub dokumentu.\n**Jak to sprawdzić:**\n1. Odszukaj dane kontaktowe producenta.\n2. Sprawdź, czy opisy pól i informacje towarzyszące (np. „Producent”, „Adres”, godziny pracy, sposoby kontaktu) są po polsku. Nazwy własne i adresy mogą zostać w oryginale.\n3. Oceń, czy polski odbiorca bez trudu rozpozna, co jest nazwą producenta, a co danymi kontaktowymi.\n**Wymaganie jest spełnione, jeżeli** opisy danych kontaktowych są w języku polskim, a polski odbiorca rozpoznaje, co jest czym. Wynik jest negatywny, gdy dane kontaktowe mają wyłącznie obcojęzyczne opisy (np. „Manufacturer”, „Address”), które utrudniają ich rozpoznanie.\n**Podstawa:** Art. 26 ust. 2 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.26.3.0": {
+    "id": "U.26.3.0",
+    "title": "U.26.3.0 Dołączenie lub publiczne udostępnienie instrukcji i informacji (Art. 26 ust. 3)",
+    "preconditions": [
+      "Badany produkt został wprowadzony do obrotu, czyli po raz pierwszy udostępniony na rynku (Art. 5 pkt 36 ustawy)."
+    ],
+    "procedure": [
+      "Przepis wymaga, by producent dołączył do produktu albo udostępnił publicznie instrukcje, ostrzeżenia, etykiety i informacje, o których mowa w Art. 7 ust. 1. Sprawdza się obecność i dostęp do nich; ich dostępność (kanały sensoryczne, czytelność, formaty) ocenia Art. 7."
+    ],
+    "evaluation": "Inspekcja wizualna produktu, opakowania i dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Dołączenie lub publiczne udostępnienie instrukcji i informacji",
+        "description": "**Co sprawdzasz:** Czy instrukcje, ostrzeżenia, etykiety i informacje dla użytkownika są dołączone do produktu albo udostępnione publicznie.\n**Narzędzia:** Badany produkt, opakowanie i dołączone dokumenty; przeglądarka internetowa (gdy instrukcje są na stronie).\n**Jak to sprawdzić:**\n1. Sprawdź opakowanie i dołączone dokumenty (instrukcja obsługi, ostrzeżenia, etykiety).\n2. Jeżeli instrukcji nie dołączono, sprawdź, czy na produkcie lub opakowaniu jest informacja o miejscu ich publicznego udostępnienia (np. adres strony internetowej).\n3. Otwórz wskazane miejsce i sprawdź, czy są tam instrukcje i informacje dotyczące badanego produktu (model, wersja).\n**Wymaganie jest spełnione, jeżeli** instrukcje, ostrzeżenia, etykiety i informacje są dołączone do produktu albo dostępne publicznie w miejscu wskazanym na produkcie lub opakowaniu i dotyczą badanego produktu. Wynik jest negatywny, gdy ich nie dołączono i nie udostępniono publicznie, miejsce udostępnienia nie jest wskazane albo wskazane miejsce nie zawiera materiałów badanego produktu.\n**Podstawa:** Art. 26 ust. 3 ustawy; Art. 7 ust. 1 ustawy"
       }
     ],
     "notes": [],
