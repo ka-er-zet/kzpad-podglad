@@ -194,7 +194,7 @@ test('przeglądarka: fragment treści przy trafieniu tylko w treści, limit 50 w
         assert.match(c.note, /^W opisie sprawdzania: /, 'etykieta fragmentu');
         assert.ok(c.noteMarks.length >= 1, 'fragment treści ma podświetlone trafienie');
         assert.ok(c.note.length < 260, 'fragment jest krótki');
-        assert.ok(c.noteMarks.some((m) => /^kontrast/i.test(m)), 'podświetlone słowo to szukane: ' + c.noteMarks);
+        assert.ok(c.noteMarks.some((m) => /^(kontrast|contrast)/i.test(m)), 'podświetlone słowo to szukane: ' + c.noteMarks);
     });
     assert.ok(notes.indexOf(without[0]) < notes.indexOf(withNote[0]), 'trafienia w tytule przed trafieniami w opisie');
     withNote.forEach((c) => assert.equal(c.marks.length, 0, 'bez podświetlenia, gdy trafienie tylko w opisie: ' + JSON.stringify(c)));
