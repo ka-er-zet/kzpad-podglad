@@ -1990,6 +1990,52 @@
     "form": {},
     "category": "service_provider_obligations"
   },
+  "U.25.1.0": {
+    "id": "U.25.1.0",
+    "title": "U.25.1.0 Procedury utrzymania zgodności produkcji seryjnej (Art. 25 ust. 1)",
+    "preconditions": [
+      "Badany produkt jest wytwarzany seryjnie (w partiach lub seriach)."
+    ],
+    "procedure": [
+      "Przepis wymaga, by producent zapewnił istnienie procedur, które pozwalają utrzymać zgodność kolejnych egzemplarzy produktu z wymaganiami dostępności (Art. 25 ust. 1). Chodzi o to, by produkty z kolejnych partii lub serii miały te same cechy dostępności co produkt, dla którego przeprowadzono ocenę zgodności.",
+      "Ustawa nie określa formy ani zakresu procedur: mogą to być procedury produkcyjne lub kontroli jakości, instrukcje stanowiskowe albo kontrola wyrobu gotowego. Ocenia się, czy istnieją i czy obejmują cechy produktu istotne dla dostępności.",
+      "Przy produkcie wytwarzanym jednorazowo (jeden egzemplarz) wynik to „Nie dotyczy”."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Istnienie procedur utrzymania zgodności produkcji seryjnej",
+        "description": "**Co sprawdzasz:** Czy producent ma procedury pozwalające zachować w kolejnych partiach lub seriach zgodność produktu z wymaganiami dostępności.\n**Narzędzia:** Dokumenty przedstawione przez producenta (procedury produkcyjne lub kontroli jakości, instrukcje, protokoły kontroli); dokumentacja techniczna produktu.\n**Jak to sprawdzić:**\n1. Ustal, czy produkt jest wytwarzany seryjnie. Jeżeli jest wytwarzany jednorazowo, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Poproś producenta o procedury lub opis postępowania, które zapewniają zgodność kolejnych partii lub serii produktu z wymaganiami dostępności.\n3. Sprawdź, czy dokumenty dotyczą badanego produktu albo grupy produktów, do której należy (nazwa, typ, model).\n4. Odszukaj w dokumentacji technicznej cechy produktu istotne dla dostępności (np. rozmiar i położenie elementów obsługi, parametry sygnałów dźwiękowych i wizualnych, oprogramowanie).\n5. Sprawdź, czy procedury obejmują kontrolę przynajmniej części tych cech w produkcji (np. kontrolę wyrobu gotowego lub kontrolę wersji oprogramowania).\n**Wymaganie jest spełnione, jeżeli** producent przedstawia procedury lub opis postępowania dotyczące badanego produktu i obejmujące kontrolę cech istotnych dla dostępności w produkcji seryjnej. Wynik jest negatywny, gdy producent nie ma takich procedur, procedury dotyczą wyłącznie innych zagadnień (np. bezpieczeństwa elektrycznego) albo nie obejmują produktu.\n**Podstawa:** Art. 25 ust. 1 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
+  "U.25.2.0": {
+    "id": "U.25.2.0",
+    "title": "U.25.2.0 Uwzględnianie zmian w procedurach produkcji seryjnej (Art. 25 ust. 2)",
+    "preconditions": [
+      "Badany produkt jest wytwarzany seryjnie (w partiach lub seriach).",
+      "Producent sporządził deklarację zgodności (Art. 23 ust. 6 pkt 1 ustawy)."
+    ],
+    "procedure": [
+      "Procedury z Art. 25 ust. 1 mają uwzględniać dwa rodzaje zmian: zmiany w projekcie produktu lub jego właściwościach oraz zmiany w normach zharmonizowanych lub specyfikacjach technicznych, na podstawie których zadeklarowano zgodność produktu z wymaganiami dostępności (Art. 25 ust. 2).",
+      "Sprawdza się, czy procedury przewidują reagowanie na zmiany obu rodzajów (np. zmiana komponentu lub oprogramowania, nowa wersja normy powołanej w deklaracji). To, czy deklaracja została zaktualizowana po zmianie produktu, ocenia odrębne wymaganie z Art. 24 ust. 4."
+    ],
+    "evaluation": "Inspekcja dokumentacji",
+    "checklist": [
+      {
+        "type": "test",
+        "title": "Zmiany projektu, właściwości produktu i norm w procedurach",
+        "description": "**Co sprawdzasz:** Czy procedury producenta przewidują uwzględnianie zmian w projekcie lub właściwościach produktu oraz zmian w normach i specyfikacjach, na podstawie których zadeklarowano zgodność.\n**Narzędzia:** Procedury producenta; deklaracja zgodności; historia zmian produktu lub wykaz zmian norm, jeżeli producent je prowadzi.\n**Jak to sprawdzić:**\n1. Ustal, czy produkt jest wytwarzany seryjnie. Jeżeli jest wytwarzany jednorazowo, wynik to „Nie dotyczy” z uzasadnieniem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n2. Odczytaj z deklaracji zgodności normy i specyfikacje, na podstawie których zadeklarowano zgodność.\n3. Poproś producenta o procedury (te same co przy Art. 25 ust. 1) i odszukaj w nich sposób postępowania przy zmianie projektu lub właściwości produktu (np. zmiana komponentu, oprogramowania, obudowy).\n4. Odszukaj w procedurach sposób postępowania przy zmianie normy lub specyfikacji z kroku 2 (np. nowa wersja normy, zmiana wykazu norm zharmonizowanych).\n5. Jeżeli producent przedstawia historię zmian, sprawdź na jednym przykładzie, czy zmiana została uwzględniona zgodnie z procedurą.\n**Wymaganie jest spełnione, jeżeli** procedury przewidują postępowanie przy zmianie projektu lub właściwości produktu oraz przy zmianie norm lub specyfikacji z deklaracji. Wynik jest negatywny, gdy procedury pomijają któryś z tych dwóch rodzajów zmian albo producent nie potrafi wskazać, jak je uwzględnia.\n**Podstawa:** Art. 25 ust. 2 ustawy"
+      }
+    ],
+    "notes": [],
+    "form": {},
+    "category": "service_provider_obligations"
+  },
    "U.26.1.0": {
      "id": "U.26.1.0",
      "title": "U.26.1.0 Identyfikacja produktu (Art. 26 ust.1)",
