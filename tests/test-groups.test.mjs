@@ -59,6 +59,11 @@ test('A7: grupy testów z licznikami, filtr i zwijanie', async () => {
     await row.locator('.test-filter input[value="fail"]').check();
     assert.equal(await row.locator('.checklist-test-item[data-test-id]:not([hidden])').count(), 1);
     assert.equal(await row.locator('.test-group:not([hidden])').count(), 1);
+    // filtry „Spełnione” i „Nie dotyczy”
+    await row.locator('.test-filter input[value="pass"]').check();
+    assert.equal(await row.locator('.checklist-test-item[data-test-id]:not([hidden])').count(), 1);
+    await row.locator('.test-filter input[value="na"]').check();
+    assert.equal(await row.locator('.checklist-test-item[data-test-id]:not([hidden])').count(), 1);
     await row.locator('.test-filter input[value="all"]').check();
     assert.equal(await row.locator('.checklist-test-item[hidden]').count(), 0);
     assert.equal(await row.locator('.test-group[hidden]').count(), 0);

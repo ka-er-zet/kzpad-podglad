@@ -3209,7 +3209,9 @@ function renderTestToolbar(clauseId, total) {
             <legend>Pokaż testy</legend>
             <label><input type="radio" name="test-filter-${safe}" value="all" checked> Wszystkie</label>
             <label><input type="radio" name="test-filter-${safe}" value="unrated"> Bez oceny</label>
+            <label><input type="radio" name="test-filter-${safe}" value="pass"> Spełnione</label>
             <label><input type="radio" name="test-filter-${safe}" value="fail"> Niespełnione</label>
+            <label><input type="radio" name="test-filter-${safe}" value="na"> Nie dotyczy</label>
         </fieldset>
         <button type="button" class="outline secondary test-groups-toggle" data-state="closed">Rozwiń grupy</button>
     </div>`;
@@ -3242,7 +3244,7 @@ function applyTestFilter(container) {
     const value = container.querySelector('.test-filter input:checked')?.value || 'all';
     container.querySelectorAll('.checklist-test-item[data-test-id]').forEach(card => {
         const checked = card.querySelector('input[type="radio"]:checked');
-        const show = value === 'all' || (value === 'unrated' && !checked) || (value === 'fail' && checked && checked.value === 'fail');
+        const show = value === 'all' || (value === 'unrated' ? !checked : (checked && checked.value === value));
         card.hidden = !show;
     });
     container.querySelectorAll('.test-group').forEach(g => {
