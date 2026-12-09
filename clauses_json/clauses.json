@@ -6874,7 +6874,7 @@
     "title": "C.8.3.2.3.3 Ograniczony (< 635 mm) dostęp z przodu",
     "preconditions": [
       "1. TIK jest urządzeniem stacjonarnym.",
-      "2. Integralna część stacjonarnej TIK tworzy przeszkodę o głębokości mniejszej niż 510 mm (20 cali), ale nie większej niż 635 mm (25 cali)."
+      "2. Integralna część stacjonarnej TIK tworzy przeszkodę o głębokości nie mniejszej niż 510 mm (20 cali), ale mniejszej niż 635 mm (25 cali)."
     ],
     "procedure": [
       "1. Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK."
@@ -6884,7 +6884,9 @@
       "**Ograniczony (< 635 mm) dostęp z przodu:** Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK.",
       "![Ilustracja ograniczonego dostępu z przodu, pokazująca wymiary dla przeszkód o głębokości mniejszej niż 510 mm i między 510 a 635 mm](img/8_3_2_3_3.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „przeszkoda o głębokości mniejszej niż 510 mm, ale nie większej niż 635 mm”; teraz: „przeszkoda o głębokości nie mniejszej niż 510 mm, ale mniejszej niż 635 mm”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -6946,14 +6948,16 @@
       "3. Pod jakąkolwiek przeszkodą zintegrowaną z urządzeniem TIK znajduje się przestrzeń, która jest mniejsza niż 230 mm (9 cali) nad podłogą."
     ],
     "procedure": [
-      "1. Sprawdź, czy przestrzeń na stopy nie znajduje się niżej niż 635 mm (25 cali) pod przeszkodą."
+      "1. Sprawdź, czy przestrzeń na stopy nie sięga więcej niż 635 mm (25 cali) pod przeszkodą."
     ],
     "evaluation": "Kontrola i pomiar",
     "checklist": [
       "**Przestrzeń na stopy (a):** Sprawdź, czy przestrzeń na stopy rozciąga się maksymalnie 635 mm (25 cali) pod całą przeszkodą.",
       "![Ilustracja przestrzeni na stopy, pokazująca wymiary głębokości i wysokości](img/8_3_2_5.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy przestrzeń na stopy nie znajduje się niżej niż 635 mm (25 cali) pod przeszkodą.”; teraz: „Sprawdź, czy przestrzeń na stopy nie sięga więcej niż 635 mm (25 cali) pod przeszkodą”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -6980,14 +6984,16 @@
       "3. Pod jakąkolwiek przeszkodą zintegrowaną z urządzeniem TIK znajduje się przestrzeń, która jest mniejsza niż 230 mm (9 cali) nad podłogą."
     ],
     "procedure": [
-      "1. Sprawdź, czy przestrzeń na stopy znajduje się niżej niż 430 (17 cali) mm pod przeszkodą i 230 mm (9 cali) nad podłogą."
+      "1. Sprawdź, czy przestrzeń na stopy ma co najmniej 430 mm (17 cali) głębokości i 230 mm (9 cali) nad podłogą pod przeszkodą."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
       "**Przestrzeń na stopy (b):** Sprawdź, czy przestrzeń na stopy zapewnia miejsce co najmniej 430 mm (17 cali) głębokie i 230 mm (9 cali) nad podłogą pod przeszkodą.",
       "![Ilustracja przestrzeni na stopy, pokazująca wymiary głębokości i wysokości](img/8_3_2_5.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy przestrzeń na stopy znajduje się niżej niż 430 (17 cali) mm pod przeszkodą i 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy przestrzeń na stopy ma co najmniej 430 mm (17 cali) głębokości i 230 mm (9 cali) nad podłogą pod przeszkodą”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -7048,14 +7054,16 @@
       "3. Przestrzeń na kolana pod przeszkodą znajduje się na wysokości od 230 mm (9 cali) do 685 mm (25 cali) nad podłogą."
     ],
     "procedure": [
-      "1. Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą."
+      "1. Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga mniej niż 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
       "**Przestrzeń na kolana (a):** Sprawdź, czy przestrzeń na kolana rozciąga się nie więcej niż 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą.",
       "![Ilustracja przestrzeni na kolana, pokazująca wymiary głębokości i wysokości](img/8_3_2_6.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga mniej niż 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -7191,7 +7199,9 @@
       "**Wyjaśnienie:** Dla dostępu z boku, części mogą być wyżej, ale nie przekraczając 1 220 mm.",
       "**Jak mierzyć:** Zmierz od poziomu podłogi do najwyższego punktu części obsługiwanej dostępnej z boku."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** warunek wstępny mówi o przeszkodzie węższej niż 510 mm, a tekst główny 8.3.3.1 normy EN 301 549 V3.2.1 o przeszkodzie mniejszej niż 255 mm. To niespójność samej normy; w aplikacji stosuje się wartość z procedury."
+    ],
     "form": {
       "inputs": [
         {
@@ -7217,14 +7227,17 @@
       "2. Dostęp z boku jest nieograniczony lub ograniczony przez element będący integralną częścią stacjonarnej TIK o szerokości mniejszej niż 510 mm (20 cali)."
     ],
     "procedure": [
-      "1. Sprawdź, czy dostęp z boku, od dołu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się wyżej niż 380 mm (15 cali) nad podłogą w przestrzeni dostępu."
+      "1. Sprawdź, czy dostęp z boku, od dołu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się niżej niż 380 mm (15 cali) nad podłogą w przestrzeni dostępu."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
       "**Nieograniczony dostęp z boku, od dołu:** Sprawdź, czy dostęp z boku, od dołu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się niżej niż 380 mm (15 cali) nad podłogą w przestrzeni dostępu.",
       "![Ilustracja nieograniczonego dostępu z boku, pokazująca wymiary wysokości dla dostępu od góry i od dołu](img/8_3_3_2.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „nie znajduje się wyżej niż 380 mm”; teraz: „nie znajduje się niżej niż 380 mm”).",
+      "**Uwaga do tekstu:** warunek wstępny mówi o przeszkodzie węższej niż 510 mm (tak samo w procedurze C.8.3.3.1), a tekst główny 8.3.2 i 8.3.3 normy EN 301 549 V3.2.1 (klauzule 8.3.3.1 i 8.3.3.2) o przeszkodzie mniejszej niż 255 mm. To niespójność samej normy; w aplikacji stosuje się wartość z procedury."
+    ],
     "form": {
       "inputs": [
         {
@@ -7795,7 +7808,7 @@
       "1. TIK jest stroną internetową."
     ],
     "procedure": [
-      "11. Sprawdź, czy strona internetowa spełnia kryterium sukcesu [WCAG 2.1 – 1.2.2 Napisy rozszerzone (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-nagranie)."
+      "1. Sprawdź, czy strona internetowa spełnia kryterium sukcesu [WCAG 2.1 – 1.2.2 Napisy rozszerzone (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-nagranie)."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -8176,7 +8189,6 @@
       "1. TIK jest stroną internetową."
     ],
     "procedure": [
-      "1. TIK jest stroną internetową.",
       "1. Sprawdź, czy strona internetowa spełnia kryterium sukcesu WCAG 2.1 – 1.4.4 Zmiana rozmiaru tekstu."
     ],
     "evaluation": "Inspekcja",
@@ -9372,7 +9384,7 @@
     "id": "C.10.1.2.1",
     "title": "C.10.1.2.1 Tylko audio lub tylko wideo (nagranie)",
     "preconditions": [
-      "11. TIK jest dokumentem nieinternetowym."
+      "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
       "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.1 Tylko audio lub tylko wideo (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#tylko-audio-lub-tylko-wideo-nagranie)"
@@ -9408,7 +9420,7 @@
       "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
-      "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.2 Napisy rozszerzone (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-nagranie)"
+      "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.2.2 Napisy rozszerzone (nagranie)](https://www.w3.org/Translations/WCAG21-pl/#napisy-rozszerzone-nagranie)"
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -9539,7 +9551,7 @@
       "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
-      "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.1 Informacje i relacje](https://www.w3.org/Translations/WCAG21-pl/#informacje-i-relacje)"
+      "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.1 Informacje i relacje](https://www.w3.org/Translations/WCAG21-pl/#informacje-i-relacje)"
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -9605,7 +9617,7 @@
       "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
-      "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.3 Właściwości zmysłowe](https://www.w3.org/Translations/WCAG21-pl/#w-asciwosci-zmys-owe)"
+      "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 1.3.3 Właściwości zmysłowe](https://www.w3.org/Translations/WCAG21-pl/#w-asciwosci-zmys-owe)"
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -10285,7 +10297,7 @@
       "1. TIK jest dokumentem nieinternetowym."
     ],
     "procedure": [
-      "11. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.4.6 Nagłówki i etykiety](https://www.w3.org/Translations/WCAG21-pl/#nag-owki-i-etykiety)"
+      "1. Sprawdź, czy dokument spełnia kryterium sukcesu [WCAG 2.1 – 2.4.6 Nagłówki i etykiety](https://www.w3.org/Translations/WCAG21-pl/#nag-owki-i-etykiety)"
     ],
     "evaluation": "Inspekcja",
     "checklist": [
