@@ -779,7 +779,7 @@
     {
       "id": "A23-01-00",
       "article": "Art. 23 ust. 1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent zapewnia, że produkty, które wprowadza do obrotu, spełniają wymagania dostępności",
       "product_mappings": {
         "p01": "",
@@ -808,7 +808,7 @@
     {
       "id": "A23-02-00",
       "article": "Art. 23 ust. 2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent dokonuje oceny zgodności produktu z wymaganiami dostępności na podstawie wewnętrznej kontroli produkcji",
       "product_mappings": {
         "p01": "",
@@ -837,7 +837,7 @@
     {
       "id": "A23-03-01",
       "article": "Art. 23 ust. 3 pkt 1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Dokumentacja techniczna produktu, sporządzona w ramach wewnętrznej kontroli produkcji, zawiera ogólny opis produktu",
       "product_mappings": {
         "p01": "",
@@ -866,7 +866,7 @@
     {
       "id": "A23-03-02",
       "article": "Art. 23 ust. 3 pkt 2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Dokumentacja techniczna zawiera wykaz norm zharmonizowanych lub specyfikacji technicznych albo ich części stosowanych do produktu albo opisy rozwiązań przyjętych w celu spełniania odpowiednich wymagań dostępności, w przypadku gdy takie normy zharmonizowane lub specyfikacje techniczne albo ich części nie zostały zastosowane",
       "product_mappings": {
         "p01": "",
@@ -895,7 +895,7 @@
     {
       "id": "A23-04-00",
       "article": "Art. 23 ust. 4",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "W przypadku zastosowania części norm zharmonizowanych lub specyfikacji technicznych w dokumentacji technicznej produktu określa się, które części zostały zastosowane",
       "product_mappings": {
         "p01": "",
@@ -924,7 +924,7 @@
     {
       "id": "A23-05-00",
       "article": "Art. 23 ust. 5",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent przechowuje dokumentację techniczną produktu przez okres 5 lat od dnia wprowadzenia do obrotu tego produktu",
       "product_mappings": {
         "p01": "",
@@ -953,7 +953,7 @@
     {
       "id": "A23-06-01",
       "article": "Art. 23 ust. 6 pkt 1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Jeżeli z dokonanej oceny zgodności produktu, o której mowa w ust. 2, wynika, że produkt spełnia wymagania dostępności, przed jego wprowadzeniem do obrotu producent sporządza w formie pisemnej, w postaci papierowej lub elektronicznej deklarację zgodności potwierdzającą zgodność produktu z wymaganiami dostępności, zwaną dalej „deklaracją zgodności”",
       "product_mappings": {
         "p01": "",
@@ -982,7 +982,7 @@
     {
       "id": "A23-06-02",
       "article": "Art. 23 ust. 6 pkt 2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Na produkcie lub jego tabliczce znamionowej w sposób widoczny, czytelny i trwały zostało umieszczone oznakowanie CE",
       "product_mappings": {
         "p01": "",
@@ -1011,7 +1011,7 @@
     {
       "id": "A23-07-00",
       "article": "Art. 23 ust. 7",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "W przypadku gdy umieszczenie na produkcie lub jego tabliczce znamionowej oznakowania CE w sposób, o którym mowa w ust. 6 pkt 2, jest niemożliwe lub nieuzasadnione ze względu na charakter produktu, oznakowanie CE umieszcza się na opakowaniu i w dołączonych do produktu dokumentach w sposób, o którym mowa w ust. 6 pkt 2. ",
       "product_mappings": {
         "p01": "",
@@ -1040,7 +1040,7 @@
     {
       "id": "A24-01-00",
       "article": "Art. 24 ust.1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Deklaracja została sporządzona zgodnie z przepisami o systemach oceny zgodności i nadzoru rynku oraz załącznikiem III do decyzji Parlamentu Europejskiego i Rady nr 768/2008/WE z dnia 9 lipca 2008 r. w sprawie wspólnych ram dotyczących wprowadzania produktów do obrotu",
       "product_mappings": {
         "p01": "",
@@ -1069,7 +1069,7 @@
     {
       "id": "A24-02-00",
       "article": "Art. 24 ust.2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "W deklaracji zgodności wykazane jest spełnianie odpowiednich wymagań dostępności",
       "product_mappings": {
         "p01": "",
@@ -1098,7 +1098,7 @@
     {
       "id": "A24-03-00",
       "article": "Art. 24 ust.3",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Jeśli w deklaracji powołano się na wyłączenie ze względu na wprowadzenia zasadniczej zmiany podstawowych właściwości produktu lub nadmierne obciążenie, zawiera ona informacje, które wymagania dostępności nie są spełnione",
       "product_mappings": {
         "p01": "",
@@ -1127,7 +1127,7 @@
     {
       "id": "A24-04-00",
       "article": "Art. 24 ust. 4",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent aktualizuje deklarację zgodności każdorazowo w przypadku zmiany funkcji lub właściwości produktu",
       "product_mappings": {
         "p01": "",
@@ -1156,7 +1156,7 @@
     {
       "id": "A24-05-00",
       "article": "Art. 24 ust. 5",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "W przypadku gdy dla danego produktu przepisy prawa wymagają sporządzenia więcej niż jednej deklaracji zgodności, jest sporządzana jedna deklaracja zgodności uwzględniająca wszystkie wymagania wynikające z tych przepisów prawa wraz ze wskazaniem tych przepisów",
       "product_mappings": {
         "p01": "",
@@ -1185,7 +1185,7 @@
     {
       "id": "A24-06-00",
       "article": "Art. 24 ust. 6",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Przez sporządzenie i podpisanie deklaracji zgodności producent przyjmuje odpowiedzialność za zgodność produktu z wymaganiami dostępności",
       "product_mappings": {
         "p01": "",
@@ -1214,7 +1214,7 @@
     {
       "id": "A24-07-00",
       "article": "Art. 24 ust. 7",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent przechowuje deklarację zgodności przez okres 5 lat od dnia wprowadzenia do obrotu danego produktu",
       "product_mappings": {
         "p01": "",
@@ -1243,7 +1243,7 @@
     {
       "id": "A25-01-00",
       "article": "Art. 25 ust. 1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent zapewnia istnienie procedur pozwalających na utrzymanie zgodności produktów w ramach produkcji seryjnej z wymaganiami dostępności",
       "product_mappings": {
         "p01": "",
@@ -1272,7 +1272,7 @@
     {
       "id": "A25-02-00",
       "article": "Art. 25 ust. 2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent uwzględnia w procedurach zmiany w projekcie produktu lub jego właściwościach oraz zmiany w normach zharmonizowanych lub specyfikacjach technicznych, na podstawie których zadeklarowano zgodność",
       "product_mappings": {
         "p01": "",
@@ -1301,7 +1301,7 @@
     {
       "id": "A26-01-00",
       "article": "Art. 26 ust.1",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent umieszcza na produkcie, a w przypadku gdy jest to niemożliwe ze względu na wielkość lub charakter produktu – na opakowaniu lub w dokumencie dołączonym do produktu, nazwę typu, numer partii, numer serii lub inne informacje umożliwiające jego identyfikację.",
       "product_mappings": {
         "p01": "",
@@ -1330,7 +1330,7 @@
     {
       "id": "A26-02-00",
       "article": "Art. 26 ust.2",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent umieszcza na produkcie, a w przypadku gdy jest to niemożliwe ze względu na wielkość lub charakter produktu – na opakowaniu lub w dokumencie dołączonym do produktu, swoje imię i nazwisko lub nazwę (firmę) oraz zarejestrowaną nazwę handlową lub zarejestrowany znak towarowy, jeżeli je posiada, oraz swoje dane kontaktowe, w tym wskazanie jednego punktu kontaktowego z producentem. Dane kontaktowe są podawane w języku polskim.",
       "product_mappings": {
         "p01": "",
@@ -1359,7 +1359,7 @@
     {
       "id": "A26-03-00",
       "article": "Art. 26 ust. 3",
-      "category": "Oznakowanie CE, deklaracja zgodności i identyfikacja (Art. 23, 24, 26)",
+      "category": "Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26)",
       "requirement": "Producent dołącza do produktu lub udostępnia publicznie instrukcje, ostrzeżenia, etykiety oraz informacje, o których mowa w art. 7 ust. 1",
       "product_mappings": {
         "p01": "",
