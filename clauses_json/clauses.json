@@ -7404,14 +7404,16 @@
       "3. Przestrzeń na kolana pod przeszkodą znajduje się na wysokości od 230 mm (9 cali) do 685 mm (25 cali) nad podłogą."
     ],
     "procedure": [
-      "1. Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 205 mm (9 cali) pod przeszkodą na wysokości 685 mm (25 cali) nad podłogą."
+      "1. Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 205 mm (8 cali) pod przeszkodą na wysokości 685 mm (27 cali) nad podłogą."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
       "**Przestrzeń na kolana (c):** Sprawdź, czy przestrzeń na kolana rozciąga się co najmniej 205 mm (8 cali) pod przeszkodą na wysokości 685 mm (27 cali) nad podłogą.",
       "![Ilustracja przestrzeni na kolana, pokazująca wymiary głębokości i wysokości](img/8_3_2_6.png)"
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** wymaganie 8.3.2.6 c) (EN 301 549 V3.2.1 i PN-ETSI) mówi „co najmniej 205 mm (8 cali)” na wysokości „685 mm (27 cali)”. Procedura C.8.3.2.6.c w EN ma „więcej niż 205 mm (9 cali) … 685 mm (25 cali)”, a w PN-ETSI „co najmniej 205 mm (9 cali) … 685 mm (25 cali)”. Aplikacja stosuje wymaganie (milimetry są we wszystkich wersjach takie same, a wartości w calach w procedurze są błędnie przeliczone). Warunki wstępne klauzul C.8.3.2.6.a–d mają „685 mm (25 cali)”, tak jak treść normy, choć 685 mm to ok. 27 cali."
+    ],
     "form": {
       "inputs": [
         {
