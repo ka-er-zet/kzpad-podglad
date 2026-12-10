@@ -4690,7 +4690,7 @@
     ],
     "procedure": [
       "1. Sprawdź, czy wyjście mowy jest zapewniane jako alternatywa dla treści nietekstowej.",
-      "2. Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna.",
+      "2. Sprawdź, czy treść nietekstowa nie jest czystą dekoracją.",
       "3. Sprawdź, czy treść nietekstowa nie jest wyłącznie używana do formatowania wizualnego.",
       "4. Sprawdź, czy wyjście mowy jest zgodne z wytycznymi dotyczącymi \"tekstu alternatywnego\" opisanymi w kryterium sukcesu [WCAG 2.1 dla wytycznej 1.1.1](https://www.w3.org/Translations/WCAG21-pl/#non-text-content)."
     ],
@@ -4702,7 +4702,9 @@
       "**Dostęp do nagrania:** Zanotuj, jak użytkownik uruchamia i uzyskuje dostęp do takiego nagrania.",
       "**Braki i nieścisłości:** Zapisz braki lub nieścisłości w opisie treści nietekstowych."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu inne sformułowanie (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna”; teraz: „Sprawdź, czy treść nietekstowa nie jest czystą dekoracją”). W oryginale angielskim jest „not pure decoration”, tak samo jak w treści wymagania."
+    ],
     "form": {
       "inputs": [
         {
@@ -11127,7 +11129,7 @@
     ],
     "procedure": [
       "1. Sprawdź, czy wyjście mowy jest zapewniane jako alternatywa dla treści nietekstowej.",
-      "2. Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna.",
+      "2. Sprawdź, czy treść nietekstowa nie jest czystą dekoracją.",
       "3. Sprawdź, czy treść nietekstowa nie jest wyłącznie używana do formatowania wizualnego.",
       "4. Sprawdź, czy wyjście mowy jest zgodne z wytycznymi dotyczącymi \"tekstu alternatywnego\" opisanego w kryterium sukcesu WCAG 2.1 dla wytycznej [WCAG 2.1 – 1.1.1 Treść nietekstowa](https://www.w3.org/Translations/WCAG21-pl/#tresc-nietekstowa)."
     ],
@@ -11137,7 +11139,9 @@
       "**Kryterium sukcesu (WCAG 2.1 – 1.1.1):** Treść nietekstowa ma alternatywne przedstawienie, chyba że spełnia definicję treści dekoracyjnej lub jest niezbędna ze względów funkcjonalnych.",
       "**Uwaga:** Dotyczy treści w funkcjonalności zamkniętej; pamiętaj, że wybory realizacji (m.in. mowa) muszą być zrozumiałe i wierne treści."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu inne sformułowanie (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna”; teraz: „Sprawdź, czy treść nietekstowa nie jest czystą dekoracją”). W oryginale angielskim jest „not pure decoration”, tak samo jak w treści wymagania."
+    ],
     "form": {
       "inputs": [
         {
@@ -11849,7 +11853,7 @@
     ],
     "procedure": [
       "1. Sprawdź, czy wyjście mowy jest zapewniane jako alternatywa dla treści nietekstowej.",
-      "2. Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna.",
+      "2. Sprawdź, czy treść nietekstowa nie jest czystą dekoracją.",
       "3. Sprawdź, czy treść nietekstowa nie jest wyłącznie używana do formatowania wizualnego.",
       "4. Sprawdź, czy wyjście mowy jest zgodne z wytycznymi dotyczącymi \"tekstu alternatywnego\" opisanego w kryterium sukcesu WCAG 2.1 dla wytycznej [WCAG 2.1 – 1.1.1 Treść nietekstowa](https://www.w3.org/Translations/WCAG21-pl/#tres-nietekstowa)."
     ],
@@ -11860,7 +11864,9 @@
       "**Kryterium sukcesu (WCAG 2.1 – 1.4.5):** Obrazy tekstu nie zastępują tekstu funkcjonalnego bez zapewnienia jego alternatywy; w aplikacjach zamkniętych wyjście mowy jest równoważne tekstowi w obrazie.",
       "**Uwaga:** Wyjątki dotyczą logotypów i elementów dekoracyjnych; w sytuacjach, gdzie obraz tekstu jest jedyną opcją, upewnij się, że istnieje alternatywa dostępna programowo."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu inne sformułowanie (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy treść nietekstowa jest rzeczywiście istotna i potrzebna”; teraz: „Sprawdź, czy treść nietekstowa nie jest czystą dekoracją”). W oryginale angielskim jest „not pure decoration”, tak samo jak w treści wymagania."
+    ],
     "form": {
       "inputs": [
         {
