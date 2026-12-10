@@ -4273,7 +4273,7 @@
        "3. Interfejs aplikacji do odczytu usługodawcy (jeżeli ją udostępnia): po powiększeniu elementy nawigacyjne pozostają widoczne i działają.",
        "Norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych, więc powołane klauzule C.* służą jako analogia do dokumentów i oprogramowania, a testy są operacjonalizacją zapisów ustawy."
      ],
-     "evaluation": "Test funkcjonalny aplikacji do odczytu z klawiaturą i czytnikiem ekranu, sprawdzenie metadanych układu",
+     "evaluation": "Test funkcjonalny aplikacji do odczytu z klawiaturą i czytnikiem ekranu",
      "checklist": [
        {
          "type": "test",
@@ -4289,11 +4289,6 @@
          "type": "test",
          "title": "Interfejs aplikacji do odczytu po powiększeniu",
          "description": "**Co sprawdzasz:** Czy powiększenie tekstu nie pogarsza działania interfejsu aplikacji do odczytu usługodawcy i czy elementy nawigacyjne pozostają dostępne. Jeżeli usługodawca nie udostępnia własnej aplikacji do odczytu, test nie dotyczy.\n**Narzędzia:** aplikacja do odczytu książek elektronicznych udostępniona przez usługodawcę.\n**Jak to sprawdzić:**\n1. Powiększ tekst w aplikacji usługodawcy do 200%.\n2. Sprawdź przyciski zmiany stron, ikonę menu, spis treści i pasek postępu.\n3. Sprawdź, czy elementy nawigacyjne pozostają na ekranie, działają i nie nakładają się na treść książki.\n**Wymaganie jest spełnione, jeżeli** elementy nawigacyjne pozostają widoczne i działają po powiększeniu. Elementy nakładające się na treść albo niedostępne po powiększeniu oznaczają wynik negatywny.\n**Podstawa:** Art. 17 pkt 4 ustawy; operacjonalizacja zapisów ustawy; norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych"
-       },
-       {
-         "type": "test",
-         "title": "Informacja o rodzaju układu",
-         "description": "**Co sprawdzasz:** Czy opis książki lub jej metadane mówią, czy układ jest elastyczny, czy stały, co pozwala konsumentowi ocenić, czy książka dopasuje się do jego potrzeb.\n**Narzędzia:** Karta produktu w systemie dystrybucji, metadane pliku (EPUB: Ace by DAISY, czyli Accessibility Checker for EPUB, albo Thorium Reader).\n**Jak to sprawdzić:**\n1. Otwórz kartę produktu u usługodawcy albo metadane książki.\n2. Sprawdź, czy jest informacja o układzie (elastyczny, ang. reflowable, albo stały, ang. fixed-layout).\n**Wymaganie jest spełnione, jeżeli** informacja o rodzaju układu jest podana. Brak tej informacji oznacza wynik negatywny.\n**Podstawa:** Art. 17 pkt 4 ustawy; operacjonalizacja zapisów ustawy; norma EN 301 549 (V3.2.1) nie zawiera wymagań dla książek elektronicznych"
        }
      ],
      "notes": [],
