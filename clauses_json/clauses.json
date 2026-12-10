@@ -2948,7 +2948,11 @@
       "Usługodawca udostępnia informacje wymienione w art. 12 ust. 2 pkt 1 (opis usługi, instrukcje obsługi produktów, informacje o funkcjach dostępności) w postaci elektronicznej (np. jako dokument elektroniczny lub na stronie internetowej)."
     ],
     "procedure": [
-      "Przepis ten nakłada wymóg stosowania czterech zasad dostępności wyłącznie do elektronicznych nośników informacji o usłudze i produkcie. Zgodnie z normą EN 301 549, elektroniczna informacja o produkcie lub usłudze musi spełniać następujące rygory:",
+      "Przedmiot oceny: informacje, które usługodawca ma udzielić według Art. 12 ust. 2 pkt 1 (o usłudze, o produktach wykorzystywanych w usłudze, o funkcjach dostępności i ich współpracy z technologiami wspomagającymi oraz informacje niezbędne do korzystania z usługi), gdy udziela ich w postaci elektronicznej. Oceniasz samą informację, a nie całą stronę internetową ani całą aplikację.",
+      "Na czym się skupić: każdą taką informację oceniaj w postaci, w jakiej ją udostępniono, czyli jako stronę internetową, dokument elektroniczny (np. PDF, DOCX) albo ekran w aplikacji. Sprawdzaj, czy można ją odczytać, obsłużyć i zrozumieć za pomocą technologii wspomagających.",
+      "Czego tu nie oceniasz: jednolitości całej witryny lub aplikacji (spójna nawigacja, spójne oznaczanie elementów) ani stron, które nie zawierają informacji z pkt 1. To sprawdza się przy ocenie stron internetowych i aplikacji mobilnych (Art. 12 ust. 2 pkt 3).",
+      "Bez dublowania: informacja będąca stroną w ocenianej witrynie lub ekranem w ocenianej aplikacji nie wymaga drugiego audytu. Wykorzystaj wynik oceny witryny lub aplikacji (pkt 3), jeżeli ta strona lub ekran znalazły się w badanej próbce. Dokument elektroniczny, którego nie ma w witrynie lub aplikacji, oceniasz tylko tutaj.",
+      "Cztery zasady, według których oceniasz informację:",
       "1. Postrzegalność: Treść informacji elektronicznej musi być możliwa do odczytania przez technologie asystujące (posiadać strukturę nagłówków, teksty alternatywne dla grafik i schematów).",
       "2. Funkcjonalność: Użytkownik musi mieć możliwość zapoznania się z informacją używając wyłącznie interfejsu klawiatury.",
       "3. Zrozumiałość: Elektroniczny dokument lub strona internetowa musi mieć zdefiniowany programowo język, co warunkuje jego poprawne odczytanie przez syntezator mowy.",
@@ -2988,7 +2992,10 @@
       "Usługodawca wykorzystuje do oferowania lub świadczenia usług stronę internetową lub aplikację mobilną."
     ],
     "procedure": [
-      "Przepis nakłada na usługodawcę obowiązek zapewnienia jednolitości oraz technicznej dostępności cyfrowych kanałów usługowych. Weryfikacja polega na pełnym audycie strony internetowej lub aplikacji mobilnej: lista zawiera 50 testów, po jednym na każde kryterium sukcesu WCAG 2.1 na poziomach A i AA, które wskazuje norma EN 301 549 (wersja 3.2.1) w rozdziale 9 (strony) i 11 (aplikacje). Testy są ułożone według numerów kryteriów.",
+      "Przedmiot oceny: cała strona internetowa lub aplikacja mobilna usługodawcy jako kanał usługi, a nie pojedyncze informacje.",
+      "Na czym się skupić: na jednolitości i dostępności całości. Sprawdzaj, czy te same elementy (nawigacja, oznaczenia, wzorce działania) są w tych samych miejscach i działają tak samo na wszystkich stronach lub ekranach oraz czy da się przejść całe procesy od początku do końca (np. rejestracja, zakup, kontakt). Badaj próbkę reprezentatywną: stronę główną, kluczowe procesy, strony z formularzami oraz strony lub ekrany z informacjami z Art. 12 ust. 2 pkt 1.",
+      "Czego tu nie oceniasz: dokumentów elektronicznych do pobrania (np. PDF, DOCX). Te ocenia się przy informacjach (Art. 12 ust. 2 pkt 2).",
+      "Przepis nakłada na usługodawcę obowiązek zapewnienia jednolitości oraz technicznej dostępności cyfrowych kanałów usługowych. Weryfikacja polega na pełnym audycie strony internetowej lub aplikacji mobilnej: lista zawiera 51 testów: 50 po jednym na każde kryterium sukcesu WCAG 2.1 na poziomach A i AA, które wskazuje norma EN 301 549 (wersja 3.2.1) w rozdziale 9 (strony) i 11 (aplikacje), oraz jeden test zaawansowany dla aplikacji mobilnych (usługi dostępności platformy). Testy są ułożone według numerów kryteriów.",
       "Kryteria układają się w cztery ustawowe zasady:",
       "1. Zrozumiałość (w tym jednolitość i instrukcje): kryteria 3.1 (język), 3.2 (przewidywalność, spójna nawigacja i identyfikacja) oraz 3.3 (pomoc przy wprowadzaniu danych: błędy, etykiety, instrukcje).",
       "2. Funkcjonalność: kryteria 2.1 (obsługa klawiaturą), 2.2 (czas), 2.3 (błyski), 2.4 (nawigacja, fokus) oraz 2.5 (gesty i sposoby obsługi).",
