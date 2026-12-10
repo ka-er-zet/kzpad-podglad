@@ -24,7 +24,7 @@ async function sheetWithGroups(p) {
 }
 
 const rate = (p, idx, val) => p.evaluate(([i, v]) => {
-    const row = [...document.querySelectorAll('.requirement-row')].find((r) => r.querySelector('.test-group'));
+    const row = [...document.querySelectorAll('.requirement-row')].find((r) => r.querySelector('.test-group') && r.textContent.includes('jednolitość stron internetowych'));
     const card = row.querySelectorAll('.checklist-test-item[data-test-id]')[i];
     card.querySelector(`input[value="${v}"]`).click();
 }, [idx, val]);
@@ -36,7 +36,7 @@ test('A7: grupy testów z licznikami, filtr i zwijanie', async () => {
     await p.goto(url);
     await sheetWithGroups(p);
 
-    const row = p.locator('.requirement-row', { has: p.locator('.test-group') }).first();
+    const row = p.locator('.requirement-row', { has: p.locator('.test-group'), hasText: 'jednolitość stron internetowych' }).first();
     assert.equal(await row.locator('.test-group').count(), 13, '13 grup (wytyczne WCAG)');
     assert.equal(await row.locator('.checklist-test-item[data-test-id]').count(), 51, '51 testów');
     assert.equal(await row.locator('.test-group-title').first().textContent(), '1.1 Alternatywy tekstowe');
