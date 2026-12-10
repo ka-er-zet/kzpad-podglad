@@ -6031,7 +6031,7 @@
     ],
     "procedure": [
       "1. Sprawdź, czy TIK współdziała z&nbsp;„referencyjnym terminalem obsługującym komunikację RTT” z&nbsp;wykorzystaniem protokołu VOIP z&nbsp;protokołem inicjowania sesji (SIP) oraz z&nbsp;wykorzystaniem RTT zgodnej z&nbsp;dokumentem IETF RFC 4103.",
-      "2. Jeśli TIK współpracuje z&nbsp;innymi TIK wykorzystującymi podsystem IP Multimedia (IMS) do wdrożenia VOIP , należy sprawdzić, czy przestrzega on"
+      "2. Jeśli TIK współpracuje z&nbsp;innymi TIK wykorzystującymi podsystem IP Multimedia (IMS) do wdrożenia VOIP , należy sprawdzić, czy przestrzega on zestawu protokołów zawartych w ETSI TS 126 114, ETSI TS 122 173 i ETSI TS 134 229, które określają sposób zastosowania IETF RFC 4103."
     ],
     "evaluation": "Test",
     "checklist": [
@@ -14120,7 +14120,7 @@
       "1. Usługa polega na przekazywaniu tekstu."
     ],
     "procedure": [
-      "1. Sprawdź, czy usługa umożliwia interakcję między użytkownikami tekstu"
+      "1. Sprawdź, czy usługa umożliwia interakcję między użytkownikami tekstu a użytkownikami mowy w wyniku konwersji między tymi dwoma trybami komunikacji."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
