@@ -3079,6 +3079,96 @@
         "group": "1.4 Rozróżnialność",
         "title": "1.4.13 Treść spod kursora lub fokusu",
         "description": "**Co sprawdzasz:** Czy treść pojawiająca się po najechaniu kursorem lub po fokusie (np. podpowiedź) można odrzucić, na nią najechać i nie znika sama.\n**Narzędzia:** Dokument w programie odbiorcy; mysz i klawiatura.\n**Jak to sprawdzić:**\n1. Znajdź w dokumencie elementy, które po najechaniu myszą lub zaznaczeniu klawiszem Tab pokazują dodatkową treść (podpowiedzi pól formularza). Jeżeli ich nie ma, test nie dotyczy.\n2. Wywołaj treść i sprawdź: czy można ją zamknąć klawiszem Esc bez przesuwania kursora; czy można na nią najechać kursorem, a ona nie znika; czy zostaje widoczna, dopóki nie zostanie odrzucona lub fokus się nie zmieni.\n**Wymaganie jest spełnione, jeżeli** dodatkowa treść można odrzucić, można na nią najechać i nie znika samoczynnie. Niespełnienie któregokolwiek z tych warunków oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (postrzegalność); WCAG 2.1, kryterium 1.4.13 (poziom AA); C.10.1.4.13."
+      },
+      {
+        "type": "test",
+        "group": "2.1 Dostępność z klawiatury",
+        "title": "2.1.1 Klawiatura",
+        "description": "**Co sprawdzasz:** Czy wszystkie elementy interaktywne dokumentu (odnośniki, pola formularza, przyciski, multimedia) można obsłużyć samą klawiaturą.\n**Narzędzia:** Adobe Acrobat Reader (bezpłatny czytnik plików PDF) lub program edytora tekstu; klawiatura.\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera elementów interaktywnych, test nie dotyczy.\n2. Odłóż mysz i obsługuj dokument wyłącznie klawiaturą: Tab przechodzi do następnego elementu interaktywnego, Shift+Tab do poprzedniego, Enter lub Spacja uruchamia element.\n3. Przejdź kolejno przez wszystkie odnośniki, pola formularza i przyciski. Sprawdź, czy każdy z nich można osiągnąć klawiszem Tab i uruchomić albo wypełnić klawiaturą.\n4. Dla pól listy rozwijanej i pól wyboru sprawdź, czy wartość można zmienić klawiszami strzałek i Spacji.\n**Wymaganie jest spełnione, jeżeli** każdy element interaktywny można osiągnąć i obsłużyć samą klawiaturą. Element dostępny tylko myszą oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.1.1 (poziom A); C.10.2.1.1."
+      },
+      {
+        "type": "test",
+        "group": "2.1 Dostępność z klawiatury",
+        "title": "2.1.2 Brak pułapki na klawiaturę",
+        "description": "**Co sprawdzasz:** Czy fokus klawiatury nie zostaje uwięziony w żadnym elemencie dokumentu i można z niego wyjść klawiaturą.\n**Narzędzia:** Adobe Acrobat Reader (bezpłatny czytnik plików PDF) lub program edytora tekstu; klawiatura.\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera elementów interaktywnych, test nie dotyczy.\n2. Przejdź klawiszem Tab przez cały dokument, zwracając uwagę na odtwarzacze multimediów, pola z listą i inne elementy złożone.\n3. Dla każdego elementu, na który wszedł fokus, sprawdź, czy da się z niego wyjść klawiszami Tab, Shift+Tab lub Esc. Jeżeli wyjście wymaga innego klawisza, dokument powinien o tym informować.\n4. Jeżeli fokus utknął i nie da się go ruszyć klawiaturą, zanotuj element.\n**Wymaganie jest spełnione, jeżeli** z każdego elementu można wyjść klawiaturą standardowymi klawiszami albo wskazanym w dokumencie sposobem. Uwięziony fokus oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.1.2 (poziom A); C.10.2.1.2."
+      },
+      {
+        "type": "test",
+        "group": "2.1 Dostępność z klawiatury",
+        "title": "2.1.4 Skróty klawiszowe pojedynczym znakiem",
+        "description": "**Co sprawdzasz:** Czy skróty klawiszowe oparte na jednym znaku (litera, cyfra, znak) w dokumencie można wyłączyć, zmienić albo działają tylko przy fokusie na elemencie.\n**Narzędzia:** Dokument w programie odbiorcy; klawiatura.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument lub jego opis definiuje własne skróty klawiszowe z jednego znaku. Zwykłe skróty programu (np. Ctrl+F) nie liczą się. Jeżeli dokument nie ma własnych skrótów, test nie dotyczy.\n2. Dla każdego takiego skrótu sprawdź, czy można go wyłączyć, zmienić klawisz albo czy działa tylko wtedy, gdy fokus jest na danym elemencie.\n**Wymaganie jest spełnione, jeżeli** każdy jednoznakowy skrót można wyłączyć lub zmienić albo działa tylko przy fokusie na elemencie. Skrót działający zawsze i niemożliwy do wyłączenia oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.1.4 (poziom A); C.10.2.1.4."
+      },
+      {
+        "type": "test",
+        "group": "2.2 Wystarczająca ilość czasu",
+        "title": "2.2.1 Dostosowanie czasu",
+        "description": "**Co sprawdzasz:** Czy limity czasu w dokumencie można wyłączyć, dostosować lub wydłużyć.\n**Narzędzia:** Dokument w programie odbiorcy.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument ma limit czasu (np. formularz, który wygasa po upływie czasu, automatyczne wylogowanie). Zwykle dokumenty go nie mają. Jeżeli limitu nie ma, test nie dotyczy.\n2. Dla każdego limitu sprawdź, czy użytkownik może go wyłączyć albo wydłużyć co najmniej dziesięciokrotnie, albo dostaje ostrzeżenie z co najmniej 20 sekundami na przedłużenie (np. prostym działaniem).\n3. Wyjątki: czas rzeczywisty (np. aukcja), limit dłuższy niż 20 godzin i limit niezbędny do działania.\n**Wymaganie jest spełnione, jeżeli** każdy limit czasu można wyłączyć lub wydłużyć albo użytkownik jest ostrzegany i może go przedłużyć. Limit bez takiej możliwości oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.2.1 (poziom A); C.10.2.2.1."
+      },
+      {
+        "type": "test",
+        "group": "2.2 Wystarczająca ilość czasu",
+        "title": "2.2.2 Wstrzymywanie, zatrzymywanie, ukrywanie",
+        "description": "**Co sprawdzasz:** Czy ruchome, migające, przewijane lub samoczynnie odświeżane treści trwające dłużej niż 5 sekund można wstrzymać, zatrzymać lub ukryć.\n**Narzędzia:** Dokument w programie odbiorcy.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument zawiera treści, które poruszają się, migają, przewijają się albo aktualizują samoczynnie (animacje, osadzone wideo bez ręcznego startu). Jeżeli nie, test nie dotyczy.\n2. Dla każdej takiej treści, która startuje sama i trwa dłużej niż 5 sekund, sprawdź, czy ma przycisk wstrzymania, zatrzymania lub ukrycia albo można ją wyłączyć w inny sposób.\n3. Wyjątek: ruch niezbędny do działania treści.\n**Wymaganie jest spełnione, jeżeli** każda taka treść ma mechanizm wstrzymania, zatrzymania lub ukrycia. Brak mechanizmu oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.2.2 (poziom A); C.10.2.2.2."
+      },
+      {
+        "type": "test",
+        "group": "2.3 Napady i reakcje fizyczne",
+        "title": "2.3.1 Trzy błyski lub wartości poniżej progu",
+        "description": "**Co sprawdzasz:** Czy żaden element dokumentu nie błyska więcej niż trzy razy w ciągu sekundy.\n**Narzędzia:** Dokument w programie odbiorcy; w razie wątpliwości narzędzie PEAT (Photosensitive Epilepsy Analysis Tool, https://trace.umd.edu/peat/) i nagranie ekranu.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument zawiera animacje, osadzone wideo lub inne elementy, które mogą błyskać. Jeżeli nie, test nie dotyczy.\n2. Odtwórz każdy taki element i oceń, czy któryś rozjaśnia się i ściemnia więcej niż trzy razy na sekundę, zwłaszcza w dużym fragmencie ekranu.\n3. W razie wątpliwości nagraj ekran i przeanalizuj nagranie w narzędziu PEAT, które wskazuje przekroczenie progów.\n**Wymaganie jest spełnione, jeżeli** żaden element nie błyska więcej niż trzy razy na sekundę (albo błysk jest poniżej progów dla ogólnych i czerwonych błysków). Przekroczenie progu oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.3.1 (poziom A); C.10.2.3.1."
+      },
+      {
+        "type": "test",
+        "group": "2.4 Możliwość nawigacji",
+        "title": "2.4.2 Tytuł strony",
+        "description": "**Co sprawdzasz:** Czy dokument ma tytuł opisujący jego temat lub cel i czy program odbiorcy go wyświetla.\n**Narzędzia:** Adobe Acrobat Reader (bezpłatny czytnik plików PDF) lub program edytora tekstu.\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał.\n2. PDF: w Acrobat Reader wybierz menu Plik, Właściwości i na zakładce „Opis” odczytaj pole „Tytuł”. Na zakładce „Początkowy widok” sprawdź, czy w polu „Pokaż” wybrano tytuł dokumentu, a nie nazwę pliku. Sprawdź też, czy pasek tytułu okna pokazuje tytuł.\n3. Plik edytora tekstu: otwórz Plik, Informacje i odczytaj pole „Tytuł” we właściwościach.\n4. Oceń, czy tytuł opisuje temat lub cel dokumentu. Nazwa pliku jest wystarczająca tylko wtedy, gdy trafnie opisuje dokument.\n**Wymaganie jest spełnione, jeżeli** dokument ma tytuł opisujący jego temat lub cel, a w PDF jest on wyświetlany zamiast nazwy pliku. Brak tytułu, tytuł ogólny (np. „Dokument1”) albo nazwa pliku niewiele mówiąca oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.4.2 (poziom A); C.10.2.4.2."
+      },
+      {
+        "type": "test",
+        "group": "2.4 Możliwość nawigacji",
+        "title": "2.4.3 Kolejność fokusu",
+        "description": "**Co sprawdzasz:** Czy kolejność, w jakiej klawisz Tab przechodzi po elementach interaktywnych, jest logiczna.\n**Narzędzia:** Adobe Acrobat Reader (bezpłatny czytnik plików PDF) lub program edytora tekstu; klawiatura.\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera elementów interaktywnych, test nie dotyczy.\n2. Naciskaj klawisz Tab i zapisuj kolejność elementów, na które trafia fokus.\n3. Porównaj ją z kolejnością logiczną i wizualną (zazwyczaj od góry do dołu i od lewej do prawej, a w formularzu zgodnie z kolejnością pól).\n**Wymaganie jest spełnione, jeżeli** kolejność fokusu odpowiada kolejności logicznej, a znaczenie i obsługa dokumentu nie ulegają zmianie. Kolejność, która przeskakuje po dokumencie i zmienia sens lub obsługę, oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.4.3 (poziom A); C.10.2.4.3."
+      },
+      {
+        "type": "test",
+        "group": "2.4 Możliwość nawigacji",
+        "title": "2.4.4 Cel linku (w kontekście)",
+        "description": "**Co sprawdzasz:** Czy z treści odnośnika lub jego otoczenia wynika, dokąd on prowadzi.\n**Narzędzia:** NVDA (Non-Visual Desktop Access, bezpłatny czytnik ekranu na Windows) z Adobe Acrobat Reader (bezpłatny czytnik plików PDF).\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera odnośników, test nie dotyczy.\n2. Włącz NVDA i naciśnij NVDA+F7, aby wyświetlić listę odnośników. Przejrzyj, czy każdy odnośnik czytany osobno jest zrozumiały.\n3. Dla odnośników niejasnych (np. „kliknij tutaj”, „więcej”) sprawdź, czy cel wynika z otaczającego zdania lub akapitu.\n4. Wybierz kilka odnośników i sprawdź, czy prowadzą zgodnie z opisem.\n**Wymaganie jest spełnione, jeżeli** cel każdego odnośnika wynika z jego treści albo z otoczenia. Odnośnik, którego celu nie da się ustalić, oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.4.4 (poziom A); C.10.2.4.4."
+      },
+      {
+        "type": "test",
+        "group": "2.4 Możliwość nawigacji",
+        "title": "2.4.6 Nagłówki i etykiety",
+        "description": "**Co sprawdzasz:** Czy nagłówki i etykiety pól opisują temat sekcji lub cel pola.\n**Narzędzia:** NVDA (Non-Visual Desktop Access, bezpłatny czytnik ekranu na Windows) z Adobe Acrobat Reader (bezpłatny czytnik plików PDF).\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał.\n2. Wyświetl listę nagłówków (NVDA+F7, lista nagłówków) i sprawdź, czy każdy nagłówek wskazuje, o czym jest sekcja.\n3. Jeżeli dokument ma formularz, przejdź klawiszem Tab po polach i sprawdź, czy etykiety wskazują, co wpisać.\n4. Sprawdź, czy nagłówki i etykiety nie są dublowane w sposób uniemożliwiający rozróżnienie (np. wiele sekcji „Informacje”).\n**Wymaganie jest spełnione, jeżeli** nagłówki i etykiety opisują temat lub cel. Nagłówek lub etykieta pusta, myląca albo niemożliwa do rozróżnienia oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.4.6 (poziom AA); C.10.2.4.6."
+      },
+      {
+        "type": "test",
+        "group": "2.4 Możliwość nawigacji",
+        "title": "2.4.7 Widoczny fokus",
+        "description": "**Co sprawdzasz:** Czy element z fokusem klawiatury jest wyraźnie widoczny.\n**Narzędzia:** Adobe Acrobat Reader (bezpłatny czytnik plików PDF) lub program edytora tekstu; klawiatura.\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera elementów interaktywnych, test nie dotyczy.\n2. Naciskaj klawisz Tab i przy każdym kroku sprawdź, czy widać, który element ma fokus (ramka, zmiana koloru tła lub tekstu, podkreślenie).\n3. Sprawdź, czy wskaźnik jest widoczny na różnych tłach (jasnym i ciemnym).\n**Wymaganie jest spełnione, jeżeli** każdy element interaktywny ma widoczny wskaźnik fokusu. Element, na którym fokus jest niewidoczny, oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.4.7 (poziom AA); C.10.2.4.7."
+      },
+      {
+        "type": "test",
+        "group": "2.5 Sposoby obsługi",
+        "title": "2.5.1 Gesty wskaźnika",
+        "description": "**Co sprawdzasz:** Czy funkcje dokumentu wymagające gestów wielopunktowych lub gestów po ścieżce można obsłużyć także prostym dotknięciem lub kliknięciem.\n**Narzędzia:** Telefon lub tablet z czytnikiem dokumentu albo komputer.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument sam definiuje działania wymagające gestów (np. przeciągnięcie, szczypnięcie, narysowanie ścieżki). Powiększanie widoku lub przewijanie, które zapewnia program, nie liczą się. Jeżeli takich funkcji nie ma, test nie dotyczy.\n2. Dla każdej takiej funkcji sprawdź, czy można ją wykonać także pojedynczym dotknięciem lub kliknięciem (np. przyciskiem).\n**Wymaganie jest spełnione, jeżeli** każda funkcja wymagająca gestu wielopunktowego lub po ścieżce ma prostą alternatywę. Brak alternatywy bez uzasadnienia oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.5.1 (poziom A); C.10.2.5.1."
+      },
+      {
+        "type": "test",
+        "group": "2.5 Sposoby obsługi",
+        "title": "2.5.2 Anulowanie wskaźnika",
+        "description": "**Co sprawdzasz:** Czy funkcje uruchamiane pojedynczym wskaźnikiem (mysz, palec) można anulować albo uruchamiają się dopiero po puszczeniu.\n**Narzędzia:** Dokument w programie odbiorcy; mysz lub ekran dotykowy.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument ma przyciski, pola lub odnośniki uruchamiane wskaźnikiem. Jeżeli nie, test nie dotyczy.\n2. Dla kilku przycisków: naciśnij i przytrzymaj przycisk, przesuń wskaźnik poza przycisk i puść. Funkcja nie powinna się uruchomić.\n3. Sprawdź też, czy samo naciśnięcie bez puszczenia niczego nie wykonuje albo czy działanie można cofnąć.\n**Wymaganie jest spełnione, jeżeli** funkcja uruchamia się przy puszczeniu wskaźnika nad elementem, można ją anulować albo cofnąć. Uruchomienie samym naciśnięciem bez możliwości anulowania oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.5.2 (poziom A); C.10.2.5.2."
+      },
+      {
+        "type": "test",
+        "group": "2.5 Sposoby obsługi",
+        "title": "2.5.3 Etykieta w nazwie",
+        "description": "**Co sprawdzasz:** Czy widoczna etykieta przycisku lub pola jest zawarta w jego nazwie odczytywanej przez czytnik ekranu.\n**Narzędzia:** NVDA (Non-Visual Desktop Access, bezpłatny czytnik ekranu na Windows) z Adobe Acrobat Reader (bezpłatny czytnik plików PDF).\n**Jak to sprawdzić:**\n1. Ustal format dokumentu (PDF albo plik edytora tekstu, np. DOCX, ODT) i otwórz go w programie, w którym odbiorca będzie go czytał. Jeżeli dokument nie zawiera przycisków ani pól z etykietą tekstową, test nie dotyczy.\n2. Dla każdego przycisku i pola z widoczną etykietą przejdź na nie klawiszem Tab z włączonym NVDA i zapisz, jak czytnik je nazywa.\n3. Porównaj: nazwa dostępna ma zawierać dokładny tekst widocznej etykiety (np. widoczne „Wyślij”, nazwa „Wyślij formularz” jest poprawna, a „Przycisk 3” nie).\n**Wymaganie jest spełnione, jeżeli** nazwa każdego elementu zawiera tekst widocznej etykiety. Nazwa niezawierająca etykiety oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.5.3 (poziom A); C.10.2.5.3."
+      },
+      {
+        "type": "test",
+        "group": "2.5 Sposoby obsługi",
+        "title": "2.5.4 Aktywacja ruchem",
+        "description": "**Co sprawdzasz:** Czy funkcje uruchamiane ruchem urządzenia lub użytkownika można obsłużyć także przez interfejs i wyłączyć.\n**Narzędzia:** Telefon lub tablet z czytnikiem dokumentu.\n**Jak to sprawdzić:**\n1. Sprawdź, czy dokument ma funkcje uruchamiane ruchem (potrząśnięcie, przechylenie). Dokumenty prawie ich nie mają. Jeżeli takich funkcji nie ma, test nie dotyczy.\n2. Dla każdej takiej funkcji sprawdź, czy ma przycisk lub inną metodę i czy ruch można wyłączyć.\n**Wymaganie jest spełnione, jeżeli** funkcje uruchamiane ruchem można wykonać także przez interfejs, a reakcję na ruch wyłączyć. Brak alternatywy oznacza wynik negatywny.\n**Podstawa:** Art. 12 ust. 2 pkt 2 ustawy (funkcjonalność); WCAG 2.1, kryterium 2.5.4 (poziom A); C.10.2.5.4."
       }
     ],
     "notes": [],
