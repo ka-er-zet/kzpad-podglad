@@ -4893,7 +4893,7 @@
       "**Problemy z regulacją:** Zanotuj wszelkie problemy uniemożliwiające podniesienie lub obniżenie poziomu dźwięku."
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy istnieje przynajmniej jeden niewizualny tryb działania do kontroli głosu”; teraz: „Sprawdź, czy istnieje przynajmniej jeden niewizualny tryb działania do kontroli głośności”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „Sprawdź, czy istnieje przynajmniej jeden niewizualny tryb działania do kontroli głosu”; teraz: „Sprawdź, czy istnieje przynajmniej jeden niewizualny tryb działania do kontroli głośności”)."
     ],
     "form": {
       "inputs": [
@@ -7124,7 +7124,7 @@
       "![Ilustracja ograniczonego dostępu z przodu, pokazująca wymiary dla przeszkód o głębokości mniejszej niż 510 mm i między 510 a 635 mm](img/8_3_2_3_3.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „przeszkoda o głębokości mniejszej niż 510 mm, ale nie większej niż 635 mm”; teraz: „przeszkoda o głębokości nie mniejszej niż 510 mm, ale mniejszej niż 635 mm”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „przeszkoda o głębokości mniejszej niż 510 mm, ale nie większej niż 635 mm”; teraz: „przeszkoda o głębokości nie mniejszej niż 510 mm, ale mniejszej niż 635 mm”)."
     ],
     "form": {
       "inputs": [
@@ -7195,7 +7195,7 @@
       "![Ilustracja przestrzeni na stopy, pokazująca wymiary głębokości i wysokości](img/8_3_2_5.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy przestrzeń na stopy nie znajduje się niżej niż 635 mm (25 cali) pod przeszkodą.”; teraz: „Sprawdź, czy przestrzeń na stopy nie sięga więcej niż 635 mm (25 cali) pod przeszkodą”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „Sprawdź, czy przestrzeń na stopy nie znajduje się niżej niż 635 mm (25 cali) pod przeszkodą.”; teraz: „Sprawdź, czy przestrzeń na stopy nie sięga więcej niż 635 mm (25 cali) pod przeszkodą”)."
     ],
     "form": {
       "inputs": [
@@ -7231,7 +7231,7 @@
       "![Ilustracja przestrzeni na stopy, pokazująca wymiary głębokości i wysokości](img/8_3_2_5.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy przestrzeń na stopy znajduje się niżej niż 430 (17 cali) mm pod przeszkodą i 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy przestrzeń na stopy ma co najmniej 430 mm (17 cali) głębokości i 230 mm (9 cali) nad podłogą pod przeszkodą”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „Sprawdź, czy przestrzeń na stopy znajduje się niżej niż 430 (17 cali) mm pod przeszkodą i 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy przestrzeń na stopy ma co najmniej 430 mm (17 cali) głębokości i 230 mm (9 cali) nad podłogą pod przeszkodą”)."
     ],
     "form": {
       "inputs": [
@@ -7301,7 +7301,7 @@
       "![Ilustracja przestrzeni na kolana, pokazująca wymiary głębokości i wysokości](img/8_3_2_6.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga mniej niż 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga co najmniej 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą.”; teraz: „Sprawdź, czy zapewniona jest przestrzeń na kolana, która sięga mniej niż 635 mm (25 cali) pod przeszkodą na wysokości 230 mm (9 cali) nad podłogą”)."
     ],
     "form": {
       "inputs": [
@@ -7474,7 +7474,7 @@
       "![Ilustracja nieograniczonego dostępu z boku, pokazująca wymiary wysokości dla dostępu od góry i od dołu](img/8_3_3_2.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1 (wcześniej: „nie znajduje się wyżej niż 380 mm”; teraz: „nie znajduje się niżej niż 380 mm”).",
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ oficjalne tłumaczenie PN-ETSI EN 301 549 V3.2.1 ma tu błąd (wcześniej, tak jak w PN-ETSI: „nie znajduje się wyżej niż 380 mm”; teraz: „nie znajduje się niżej niż 380 mm”).",
       "**Uwaga do tekstu:** warunek wstępny mówi o przeszkodzie węższej niż 510 mm (tak samo w procedurze C.8.3.3.1), a tekst główny 8.3.2 i 8.3.3 normy EN 301 549 V3.2.1 (klauzule 8.3.3.1 i 8.3.3.2) o przeszkodzie mniejszej niż 255 mm. To niespójność samej normy; w aplikacji stosuje się wartość z procedury."
     ],
     "form": {
