@@ -823,39 +823,39 @@
     "category": "accessibility_requirements"
   },
    "U.8.0.2": {
-    "id": "U.8.0.2",
-    "title": "U.8.0.2 Wymagania ogólne interfejsu – ruchy i siła (Art. 8 pkt 2)",
-    "preconditions": [
-      "Produkt jest urządzeniem stacjonarnym (np. bankomat, biletomat, kiosk informacyjny), do którego użytkownik musi fizycznie podejść.",
-      "Produkt posiada elementy mechaniczne wymagające obsługi (przyciski, dźwignie, sloty na karty)."
-    ],
-    "procedure": [
-      "Przepis dotyczy wszystkich trybów pracy produktu. Ustawa wymienia dwa ograniczenia: tryby pracy nie mogą wymagać wykonywania ruchów o dużym zasięgu ani użycia dużej siły fizycznej.",
-      "1. **Ruchy o dużym zasięgu (urządzenia stacjonarne):** co najmniej jeden element obsługowy każdego rodzaju musi być w zasięgu osoby siedzącej, w przedziale od 380 mm do 1220 mm nad podłogą w przestrzeni dostępu. Gdy część urządzenia tworzy przeszkodę, obowiązują niższe limity wysokości (zależne od głębokości przeszkody i kierunku dostępu) oraz wolna powierzchnia podłogi pod przeszkodą.",
-      "2. **Duża siła fizyczna:** jeżeli element wymaga siły większej niż 22,2 N, musi istnieć alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N. Pomiaru dokonuje się siłomierzem (push/pull gauge)."
-    ],
-    "evaluation": "Inspekcja, Pomiary fizyczne i Testy funkcjonalne",
-    "checklist": [
-      {
-        "type": "test",
-        "title": "Zasięg w przód i z boku bez przeszkód (urządzenia stacjonarne)",
-        "description": "**Co sprawdzasz:** Czy elementy obsługowe urządzenia stacjonarnego są w zasięgu osoby siedzącej, bez sięgania zbyt wysoko lub zbyt nisko.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne (np. bankomat, biletomat, kiosk), do którego użytkownik musi podejść, a żadna część urządzenia nie utrudnia dostępu. Jeżeli występuje przeszkoda, zastosuj następny test.\n**Jak to sprawdzić:**\n1. Wyodrębnij rodzaje elementów obsługowych (np. przyciski, klawiatura, ekran dotykowy, otwór na kartę, odbiornik biletów lub gotówki).\n2. Dla każdego rodzaju zmierz wysokość elementów nad podłogą w przestrzeni dostępu (z przodu, a gdy dostęp jest z boku, także z boku).\n3. Sprawdź, czy co najmniej jeden element każdego rodzaju znajduje się nie wyżej niż 1220 mm i nie niżej niż 380 mm nad podłogą.\n**Wymaganie jest spełnione, jeżeli** dla każdego rodzaju elementu obsługowego co najmniej jeden element mieści się w przedziale 380–1220 mm. Wynik jest negatywny, jeżeli dla któregoś rodzaju wszystkie elementy są wyżej lub niżej.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.1 (zasięg w przód, góra), C.8.3.2.2 (zasięg w przód, dół), C.8.3.3.1 (zasięg z boku, góra) i C.8.3.3.2 (zasięg z boku, dół)."
-      },
-      {
-        "type": "test",
-        "title": "Zasięg nad przeszkodą (urządzenia stacjonarne)",
-        "description": "**Co sprawdzasz:** Czy elementy obsługowe są w zasięgu, gdy część urządzenia (blat, półka, obudowa) oddala użytkownika od panelu.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne, w którym integralna część urządzenia tworzy przeszkodę utrudniającą dostęp do elementów obsługowych. Jeżeli przeszkody nie ma, wynik: „Nie dotyczy”.\n**Jak to sprawdzić:**\n1. Zmierz głębokość przeszkody (z przodu i z boku).\n2. Zmierz wysokość elementów obsługowych nad powierzchnią kontaktu urządzenia z podłożem. Co najmniej jeden element każdego rodzaju musi być w zasięgu:\n   - przeszkoda z przodu poniżej 510 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z przodu od 510 mm do 635 mm: nie wyżej niż 1120 mm;\n   - przeszkoda z boku do 255 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z boku od 255 mm do 610 mm: nie wyżej niż 1170 mm.\n3. Sprawdź, czy pod przeszkodą jest wolna powierzchnia podłogi sięgająca co najmniej na głębokość zasięgu nad przeszkodą, tak aby użytkownik mógł się zbliżyć do panelu.\n**Wymaganie jest spełnione, jeżeli** elementy obsługowe mieszczą się w podanych limitach, a pod przeszkodą jest wolna przestrzeń. Wynik jest negatywny, jeżeli limit jest przekroczony albo brakuje wolnej powierzchni.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.3.1 (wolna powierzchnia podłogi), C.8.3.2.3.2 i C.8.3.2.3.3 (przeszkoda z przodu), C.8.3.3.3.1 i C.8.3.3.3.2 (przeszkoda z boku)."
-      },
-      {
-        "type": "test",
-        "title": "Siła potrzebna do obsługi elementów mechanicznych",
-        "description": "**Co sprawdzasz:** Czy obsługa elementów mechanicznych (przyciski, klawisze, elementy ruchome) nie wymaga dużej siły, a jeżeli wymaga, czy jest alternatywa.\n**Narzędzia:** Siłomierz (push/pull gauge).\n**Jak to sprawdzić:**\n1. Zidentyfikuj elementy mechaniczne wymagające obsługi (przyciski, klawisze, dźwignie, sloty na karty).\n2. Zmierz siłę potrzebną do aktywacji każdego z nich (np. wciśnięcia przycisku, przesunięcia mechanizmu).\n3. Jeżeli któryś element wymaga siły większej niż 22,2 N, sprawdź, czy ta sama funkcja ma alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N.\n4. Jeżeli nie masz siłomierza, oceń wzrokowo i ręcznie, czy któryś element stawia duży opór lub wymaga mocnego uderzenia. Taka ocena pozwala potwierdzić tylko wynik negatywny. Jeżeli niczego takiego nie widać, wybierz wynik „Nie dotyczy” z powodem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n**Wymaganie jest spełnione, jeżeli** każdy element wymaga siły nie większej niż 22,2 N albo ma alternatywę wymagającą siły mniejszej niż 22,2 N. Wynik jest negatywny, jeżeli element wymaga większej siły i nie ma alternatywy.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.4.2.2 (siła wymagana do obsługi części mechanicznych)."
-      }
-    ],
-    "notes": [],
-    "form": {},
-    "category": "accessibility_requirements"
-  },
+     "id": "U.8.0.2",
+     "title": "U.8.0.2 Wymagania ogólne interfejsu – ruchy i siła (Art. 8 pkt 2)",
+     "preconditions": [
+       "Produkt jest urządzeniem stacjonarnym (np. bankomat, biletomat, kiosk informacyjny), do którego użytkownik musi fizycznie podejść.",
+       "Produkt posiada elementy mechaniczne wymagające obsługi (przyciski, dźwignie, sloty na karty)."
+     ],
+     "procedure": [
+       "Przepis dotyczy wszystkich trybów pracy produktu. Ustawa wymienia dwa ograniczenia: tryby pracy nie mogą wymagać wykonywania ruchów o dużym zasięgu ani użycia dużej siły fizycznej.",
+       "1. **Ruchy o dużym zasięgu (urządzenia stacjonarne):** co najmniej jeden element obsługowy każdego rodzaju musi być w zasięgu osoby siedzącej, w przedziale od 380 mm do 1220 mm nad podłogą w przestrzeni dostępu. Gdy część urządzenia tworzy przeszkodę, obowiązują niższe limity wysokości (zależne od głębokości przeszkody i kierunku dostępu) oraz wolna powierzchnia podłogi pod przeszkodą.",
+       "2. **Duża siła fizyczna:** jeżeli element wymaga siły większej niż 22,2 N, musi istnieć alternatywny sposób sterowania wymagający siły nie większej niż 22,2 N. Pomiaru dokonuje się siłomierzem (push/pull gauge)."
+     ],
+     "evaluation": "Inspekcja, Pomiary fizyczne i Testy funkcjonalne",
+     "checklist": [
+       {
+         "type": "test",
+         "title": "Zasięg w przód i z boku bez przeszkód (urządzenia stacjonarne)",
+         "description": "**Co sprawdzasz:** Czy elementy obsługowe urządzenia stacjonarnego są w zasięgu osoby siedzącej, bez sięgania zbyt wysoko lub zbyt nisko.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne (np. bankomat, biletomat, kiosk), do którego użytkownik musi podejść, a żadna część urządzenia nie utrudnia dostępu. Jeżeli występuje przeszkoda, zastosuj następny test.\n**Jak to sprawdzić:**\n1. Wyodrębnij rodzaje elementów obsługowych (np. przyciski, klawiatura, ekran dotykowy, otwór na kartę, odbiornik biletów lub gotówki).\n2. Dla każdego rodzaju zmierz wysokość elementów nad podłogą w przestrzeni dostępu (z przodu, a gdy dostęp jest z boku, także z boku).\n3. Sprawdź, czy co najmniej jeden element każdego rodzaju znajduje się nie wyżej niż 1220 mm i nie niżej niż 380 mm nad podłogą.\n**Wymaganie jest spełnione, jeżeli** dla każdego rodzaju elementu obsługowego co najmniej jeden element mieści się w przedziale 380–1220 mm. Wynik jest negatywny, jeżeli dla któregoś rodzaju wszystkie elementy są wyżej lub niżej.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.1 (zasięg w przód, góra), C.8.3.2.2 (zasięg w przód, dół), C.8.3.3.1 (zasięg z boku, góra) i C.8.3.3.2 (zasięg z boku, dół)."
+       },
+       {
+         "type": "test",
+         "title": "Zasięg nad przeszkodą (urządzenia stacjonarne)",
+         "description": "**Co sprawdzasz:** Czy elementy obsługowe są w zasięgu, gdy część urządzenia (blat, półka, obudowa) oddala użytkownika od panelu.\n**Narzędzia:** Miara (taśma lub dalmierz).\n**Warunek:** Urządzenie stacjonarne, w którym integralna część urządzenia tworzy przeszkodę utrudniającą dostęp do elementów obsługowych. Jeżeli przeszkody nie ma, wynik: „Nie dotyczy”.\n**Jak to sprawdzić:**\n1. Zmierz głębokość przeszkody (z przodu i z boku).\n2. Zmierz wysokość elementów obsługowych nad powierzchnią kontaktu urządzenia z podłożem. Co najmniej jeden element każdego rodzaju musi być w zasięgu:\n   - przeszkoda z przodu poniżej 510 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z przodu od 510 mm do 635 mm: nie wyżej niż 1120 mm;\n   - przeszkoda z boku do 255 mm: nie wyżej niż 1220 mm;\n   - przeszkoda z boku od 255 mm do 610 mm: nie wyżej niż 1170 mm.\n3. Sprawdź, czy pod przeszkodą jest wolna powierzchnia podłogi sięgająca co najmniej na głębokość zasięgu nad przeszkodą, tak aby użytkownik mógł się zbliżyć do panelu.\n**Wymaganie jest spełnione, jeżeli** elementy obsługowe mieszczą się w podanych limitach, a pod przeszkodą jest wolna przestrzeń. Wynik jest negatywny, jeżeli limit jest przekroczony albo brakuje wolnej powierzchni.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.3.2.3.1 (wolna powierzchnia podłogi), C.8.3.2.3.2 i C.8.3.2.3.3 (przeszkoda z przodu), C.8.3.3.3.1 i C.8.3.3.3.2 (przeszkoda z boku)."
+       },
+       {
+         "type": "test",
+         "title": "Siła potrzebna do obsługi elementów mechanicznych",
+         "description": "**Co sprawdzasz:** Czy obsługa elementów mechanicznych (przyciski, klawisze, elementy ruchome) nie wymaga dużej siły, a jeżeli wymaga, czy jest alternatywa.\n**Narzędzia:** Siłomierz (push/pull gauge).\n**Jak to sprawdzić:**\n1. Zidentyfikuj elementy mechaniczne wymagające obsługi (przyciski, klawisze, dźwignie, sloty na karty).\n2. Zmierz siłę potrzebną do aktywacji każdego z nich (np. wciśnięcia przycisku, przesunięcia mechanizmu).\n3. Jeżeli któryś element wymaga siły większej niż 22,2 N, sprawdź, czy ta sama funkcja ma alternatywny sposób sterowania wymagający siły nie większej niż 22,2 N.\n4. Jeżeli nie masz siłomierza, oceń wzrokowo i ręcznie, czy któryś element stawia duży opór lub wymaga mocnego uderzenia. Taka ocena pozwala potwierdzić tylko wynik negatywny. Jeżeli niczego takiego nie widać, wybierz wynik „Nie dotyczy” z powodem „Nie było możliwe zweryfikowanie spełnienia wymagania”.\n**Wymaganie jest spełnione, jeżeli** każdy element wymaga siły nie większej niż 22,2 N albo ma alternatywę wymagającą siły nie większej niż 22,2 N. Wynik jest negatywny, jeżeli element wymaga większej siły i nie ma alternatywy.\n**Podstawa:** Art. 8 pkt 2 ustawy; C.8.4.2.2 (siła wymagana do obsługi części mechanicznych)."
+       }
+     ],
+     "notes": [],
+     "form": {},
+     "category": "accessibility_requirements"
+   },
    "U.8.0.3": {
      "id": "U.8.0.3",
      "title": "U.8.0.3 Ograniczenie ataków padaczki wywołanych światłem (fotogennej) (Art. 8 pkt 3)",
@@ -1360,7 +1360,7 @@
     "procedure": [
       "Art. 19 ust. 2 pkt 4 lit. a wymaga, aby co najmniej jeden tryb obsługi produktu albo sposób korzystania z usługi nie wymagał czynności z zakresu motoryki małej, sprawności manualnej i siły fizycznej w rękach ani jednoczesnego poruszania więcej niż jednym przełącznikiem. Odpowiada mu kryterium funkcjonalne 4.2.7 normy EN 301 549 (V3.2.1), informacyjne i bez procedur testowych, więc ocenia się wspierające je wymagania z rozdziałów 5, 8, 9, 10 i 11.",
       "1. Chwytanie, ściskanie i skręcanie nadgarstka: alternatywny sposób obsługi (C.5.5.1, C.8.4.2.1).",
-      "2. Siła: alternatywa wymagająca siły mniejszej niż 22,2 N (C.8.4.2.2).",
+      "2. Siła: alternatywa wymagająca siły nie większej niż 22,2 N (C.8.4.2.2).",
       "3. Czynności jednoczesne: tryb pracy bez czynności jednoczesnych (C.5.9).",
       "4. Gesty: alternatywa dla gestów wielopunktowych i opartych na ścieżce (C.9.2.5.1, C.10.2.5.1, C.11.2.5.1).",
       "5. Klawiatura fizyczna: opóźnienie powtórzenia klawisza i odrzucanie powtórzeń (C.5.7, C.5.8).",
@@ -1376,7 +1376,7 @@
       {
         "type": "test",
         "title": "Siła potrzebna do obsługi części mechanicznych",
-        "description": "**Co sprawdzasz:** Czy części obsługiwane wymagające siły większej niż 22,2 N (niutonów; w przybliżeniu ciężar 2,3 kg) mają alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N. Jeżeli żadna część nie wymaga takiej siły, test nie dotyczy.\n**Narzędzia:** Miernik siły (dynamometr) o zakresie co najmniej 50 N albo dane z dokumentacji technicznej producenta; badane urządzenie.\n**Jak to sprawdzić:**\n1. Wypisz części obsługiwane wymagające użycia siły (przyciski, klawisze, dźwignie, drzwiczki, klapki, mechanizmy wkładania i wyjmowania kart, pokrętła).\n2. Dla każdej zmierz dynamometrem siłę potrzebną do jej uruchomienia (przyłóż siłę prostopadle do powierzchni elementu i odczytaj wartość w chwili uruchomienia) albo przyjmij wartość z dokumentacji technicznej.\n3. Zaznacz części wymagające siły większej niż 22,2 N. Jeżeli nie ma takich części, test nie dotyczy.\n4. Dla każdej zaznaczonej części sprawdź, czy ta sama czynność ma alternatywny sposób sterowania (np. ekran dotykowy, przycisk, zdalne sterowanie, aplikacja), i zmierz albo odczytaj z dokumentacji siłę potrzebną do jego użycia.\n**Wymaganie jest spełnione, jeżeli** każda część wymagająca siły większej niż 22,2 N ma alternatywny sposób sterowania wymagający siły mniejszej niż 22,2 N. Wynik jest negatywny, gdy choć jedna taka część nie ma alternatywy albo alternatywa również wymaga siły większej niż 22,2 N.\n**Podstawa:** Art. 19 ust. 2 pkt 4 lit. a ustawy; C.8.4.2.2 (siła wymagana do obsługi części mechanicznych)"
+        "description": "**Co sprawdzasz:** Czy części obsługiwane wymagające siły większej niż 22,2 N (niutonów; w przybliżeniu ciężar 2,3 kg) mają alternatywny sposób sterowania wymagający siły nie większej niż 22,2 N. Jeżeli żadna część nie wymaga takiej siły, test nie dotyczy.\n**Narzędzia:** Miernik siły (dynamometr) o zakresie co najmniej 50 N albo dane z dokumentacji technicznej producenta; badane urządzenie.\n**Jak to sprawdzić:**\n1. Wypisz części obsługiwane wymagające użycia siły (przyciski, klawisze, dźwignie, drzwiczki, klapki, mechanizmy wkładania i wyjmowania kart, pokrętła).\n2. Dla każdej zmierz dynamometrem siłę potrzebną do jej uruchomienia (przyłóż siłę prostopadle do powierzchni elementu i odczytaj wartość w chwili uruchomienia) albo przyjmij wartość z dokumentacji technicznej.\n3. Zaznacz części wymagające siły większej niż 22,2 N. Jeżeli nie ma takich części, test nie dotyczy.\n4. Dla każdej zaznaczonej części sprawdź, czy ta sama czynność ma alternatywny sposób sterowania (np. ekran dotykowy, przycisk, zdalne sterowanie, aplikacja), i zmierz albo odczytaj z dokumentacji siłę potrzebną do jego użycia.\n**Wymaganie jest spełnione, jeżeli** każda część wymagająca siły większej niż 22,2 N ma alternatywny sposób sterowania wymagający siły nie większej niż 22,2 N. Wynik jest negatywny, gdy choć jedna taka część nie ma alternatywy albo alternatywa również wymaga siły większej niż 22,2 N.\n**Podstawa:** Art. 19 ust. 2 pkt 4 lit. a ustawy; C.8.4.2.2 (siła wymagana do obsługi części mechanicznych)"
       },
       {
         "type": "test",
@@ -1433,16 +1433,15 @@
     "title": "U.19.02.05.a Elementy w zasięgu wszystkich użytkowników (A19-02-05-a)",
     "preconditions": [
       "Produkt lub usługa posiada funkcje lub właściwości, które nie są objęte szczegółowymi wymaganiami z art. 7–18, LUB zastosowanie kryteriów funkcjonalnych prowadzi do równoważnej albo większej dostępności (Art. 19 ust. 1 i 3 ustawy).",
-      "Produkt jest urządzeniem stacjonarnym (np. bankomat, biletomat, kiosk informacyjny, urządzenie do odprawy, terminal płatniczy) albo usługa jest świadczona za jego pośrednictwem, lub produkt ma interfejs programowy (strona, dokument, aplikacja, oprogramowanie)."
+      "Produkt jest urządzeniem stacjonarnym (np. bankomat, biletomat, kiosk informacyjny, urządzenie do odprawy, terminal płatniczy) albo usługa jest świadczona za jego pośrednictwem."
     ],
     "procedure": [
-      "Art. 19 ust. 2 pkt 5 lit. a wymaga, aby elementy umożliwiające korzystanie z produktu albo usługi znajdowały się w zasięgu wszystkich użytkowników. Odpowiada mu kryterium funkcjonalne 4.2.8 normy EN 301 549 (V3.2.1): gdy produkty są wolnostojące lub zainstalowane, wszystkie elementy potrzebne do obsługi mają być w zasięgu wszystkich użytkowników. Kryterium jest informacyjne i bez procedur testowych, więc ocenia się wspierające je wymagania z rozdziałów 8, 9, 10 i 11.",
+      "Art. 19 ust. 2 pkt 5 lit. a wymaga, aby elementy umożliwiające korzystanie z produktu albo usługi znajdowały się w zasięgu wszystkich użytkowników. Odpowiada mu kryterium funkcjonalne 4.2.8 normy EN 301 549 (V3.2.1): gdy produkty są wolnostojące lub zainstalowane, wszystkie elementy potrzebne do obsługi mają być w zasięgu wszystkich użytkowników. Kryterium jest informacyjne i bez procedur testowych, więc ocenia się wspierające je wymagania z rozdziału 8. Orientację ekranu w interfejsie programowym, także powiązaną z kryterium 4.2.8, ocenia się przy Art. 19 ust. 2 pkt 4 lit. b.",
       "1. Wysokość elementów obsługiwanych w urządzeniu stacjonarnym, gdy przed nimi nie ma przeszkody: dostęp z przodu albo z boku (C.8.3.1, C.8.3.2.1, C.8.3.2.2, C.8.3.3.1, C.8.3.3.2).",
       "2. Pusta powierzchnia podłogi i zmiana poziomu przed urządzeniem (C.8.3.4.2, C.8.3.4.1).",
       "3. Podejście do urządzenia: wolna strona przestrzeni dostępu i nisze (C.8.3.4.3.1, C.8.3.4.3.2, C.8.3.4.3.3).",
       "4. Czytelność wyświetlacza z pozycji siedzącej (C.8.3.5).",
       "5. Instrukcja montażu zapewniająca zgodność wymiarów (C.8.3.6).",
-      "6. Orientacja ekranu w interfejsie programowym (C.9.1.3.4, C.10.1.3.4, C.11.1.3.4).",
       "Wymagania szczegółowe z art. 7–18 sprawdza się przy tych artykułach. Testy z Art. 19 stosuje się do funkcji, których one nie obejmują, albo gdy kryteria funkcjonalne zastępują wymaganie (ust. 3)."
     ],
     "evaluation": "Inspekcja, pomiar wymiarów i testy funkcjonalne oprogramowania",
@@ -1471,11 +1470,6 @@
         "type": "test",
         "title": "Instrukcja montażu urządzenia stacjonarnego",
         "description": "**Co sprawdzasz:** Czy producent udostępnia instrukcję montażu, która mówi, jak zamontować urządzenie, by wymiary po montażu spełniały wymagania dostępu (zasięg, pusta podłoga, podejście), i zaleca instalatorom uwzględnienie wymagań dostępności środowiska zbudowanego (przepisów o dostępności budynków i ich otoczenia). Jeżeli produkt nie jest urządzeniem stacjonarnym, test nie dotyczy.\n**Narzędzia:** Instrukcja montażu i dokumentacja techniczna od producenta (papierowa albo na stronie producenta).\n**Jak to sprawdzić:**\n1. Znajdź instrukcję montażu (w opakowaniu, w dokumentacji technicznej albo na stronie producenta). Jeżeli jej nie ma, zapisz to.\n2. Sprawdź, czy instrukcja podaje wskazówki, jak zamontować urządzenie, by wymiary zainstalowanego urządzenia spełniały wymagania dotyczące zasięgu z przodu i z boku, pustej powierzchni podłogi oraz podejścia (np. wysokości montażu, wolna przestrzeń przed urządzeniem).\n3. Sprawdź, czy instrukcja mówi, że instalatorzy powinni uwzględnić także obowiązujące wymagania dostępności środowiska zbudowanego przy montażu urządzenia.\n**Wymaganie jest spełnione, jeżeli** instrukcja montażu jest dostępna, zawiera wskazówki zapewniające zgodność wymiarów zainstalowanego urządzenia z wymaganiami dostępu oraz zalecenie uwzględnienia wymagań dostępności środowiska zbudowanego. Wynik jest negatywny, gdy brakuje instrukcji albo któregokolwiek z tych elementów.\n**Podstawa:** Art. 19 ust. 2 pkt 5 lit. a ustawy; C.8.3.6 (instrukcja montażu)"
-      },
-      {
-        "type": "test",
-        "title": "Orientacja ekranu",
-        "description": "**Co sprawdzasz:** Czy interfejs programowy (strona, dokument, aplikacja, oprogramowanie) da się czytać i obsługiwać zarówno w pionowej, jak i poziomej orientacji ekranu, bez narzucania jednej, chyba że konkretna orientacja jest niezbędna dla funkcji. Jeżeli produkt nie ma interfejsu programowego, test nie dotyczy.\n**Narzędzia:** Telefon lub tablet z wyłączoną blokadą orientacji ekranu w ustawieniach systemu; dla stron także przeglądarka z narzędziami deweloperskimi w trybie urządzenia mobilnego, z przyciskiem obrotu widoku.\n**Jak to sprawdzić:**\n1. Uruchom stronę, dokument lub aplikację na urządzeniu mobilnym z wyłączoną blokadą orientacji. Strony możesz sprawdzić w przeglądarce w trybie urządzenia mobilnego, obracając widok przyciskiem w pasku narzędzi.\n2. Obróć urządzenie do orientacji pionowej, a potem poziomej.\n3. W obu orientacjach sprawdź, czy cała treść jest widoczna i czy wszystkie funkcje da się obsłużyć.\n4. Jeżeli produkt narzuca jedną orientację, sprawdź, czy jest ona niezbędna dla funkcji (np. aplikacja do wypełniania czeku), i zapisz uzasadnienie.\n**Wymaganie jest spełnione, jeżeli** interfejs działa w obu orientacjach ekranu albo narzucona orientacja jest niezbędna dla funkcji. Wynik jest negatywny, gdy produkt ogranicza widok i obsługę do jednej orientacji bez takiego uzasadnienia.\n**Podstawa:** Art. 19 ust. 2 pkt 5 lit. a ustawy; C.9.1.3.4 (orientacja, strony internetowe), C.10.1.3.4 (orientacja, dokumenty), C.11.1.3.4 (orientacja, oprogramowanie)"
       }
     ],
     "notes": [],
@@ -7789,10 +7783,12 @@
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
-      "**Instrukcja montażu:** Sprawdź, czy dostępna jest instrukcja montażu z wskazówkami dotyczącymi zgodności wymiarów z Rozdziałami 8.3.2 do 8.3.5 oraz uwzględnieniem wymagań dostępności środowiska zbudowanego.",
-      "**Uwaga:** Jeśli nie ma takich wymagań, instrukcje powinny wymagać, aby wymiary zainstalowanej TIK były zgodne z klauzulami 8.3.2 do 8.3.5 niniejszego dokumentu."
+      "**Instrukcja montażu:** Sprawdź, czy dostępna jest instrukcja montażu z wskazówkami dotyczącymi zgodności wymiarów z Rozdziałami 8.3.2 do 8.3.4 oraz uwzględnieniem wymagań dostępności środowiska zbudowanego.",
+      "**Uwaga:** Jeśli nie ma takich wymagań, instrukcje powinny wymagać, aby wymiary zainstalowanej TIK były zgodne z klauzulami 8.3.2 do 8.3.4 niniejszego dokumentu."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** wymaganie 8.3.6 (EN 301 549 V3.2.1 i PN-ETSI) odsyła do rozdziałów od 8.3.2 do 8.3.5, czyli także do widoczności wyświetlacza (8.3.5), a procedura C.8.3.6 do rozdziałów od 8.3.2 do 8.3.4. Aplikacja stosuje procedurę, bo to ona rozstrzyga wynik pozytywny lub negatywny, więc lista kontrolna została wyrównana do 8.3.4."
+    ],
     "form": {
       "inputs": [
         {
@@ -7893,7 +7889,9 @@
       "**Przykłady alternatyw:** Przyciski naciskane płaską dłonią, ekrany dotykowe, kontrola głosowa lub inne metody wymagające mniejszej siły.",
       "**Sprawdzenie dostępności:** Upewnij się, że alternatywa jest dostępna dla użytkowników z ograniczoną siłą mięśniową."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** wymaganie 8.4.2.2 (EN 301 549 V3.2.1 i PN-ETSI) mówi o alternatywie wymagającej siły mniejszej niż 22,2 N, a procedura C.8.4.2.2 w oryginale angielskim o sile mniejszej lub równej 22,2 N. Testy aplikacji stosują dla alternatywy wartość „nie większa niż 22,2 N”, żeby siła dokładnie 22,2 N nie wypadała poza warunkami (element, który wymaga nie więcej niż 22,2 N, alternatywy nie potrzebuje)."
+    ],
     "form": {
       "inputs": [
         {
