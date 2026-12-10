@@ -1206,7 +1206,7 @@
     "procedure": [
       "Art. 19 ust. 2 pkt 2 lit. a wymaga, aby co najmniej jeden tryb obsługi produktu albo sposób korzystania z usługi nie wymagał zaangażowania słuchu. Odpowiada mu kryterium funkcjonalne 4.2.4 normy EN 301 549 (V3.2.1), informacyjne i bez procedur testowych, więc ocenia się wspierające je wymagania z rozdziałów 5–13.",
       "1. Sygnały i komunikaty głosowe: każdej informacji przekazywanej dźwiękiem towarzyszy wizualny odpowiednik (C.5.1.5 dla urządzeń z funkcjonalnością zamkniętą).",
-      "2. Wideo z dźwiękiem: napisy z dialogami i istotnymi dźwiękami (C.7.1.1, C.9.1.2.2, C.10.1.2.2, C.11.1.2.2), zsynchronizowane w ciągu 0,1 s (C.7.1.2).",
+      "2. Wideo z dźwiękiem: napisy z dialogami i istotnymi dźwiękami (C.7.1.1-1, C.7.1.1-2, C.9.1.2.2, C.10.1.2.2, C.11.1.2.2), zsynchronizowane w ciągu 0,1 s (C.7.1.2).",
       "3. Komunikacja głosowa: alternatywa dla głosu (C.6.4), tekst w czasie rzeczywistym (C.6.2.1.1) oraz dostęp do usług przekazu i usług ratunkowych (C.13.2, C.13.3).",
       "Wymagania szczegółowe z art. 7–18 sprawdza się przy tych artykułach. Testy z Art. 19 stosuje się do funkcji, których one nie obejmują, albo gdy kryteria funkcjonalne zastępują wymaganie (ust. 3)."
     ],
@@ -1220,7 +1220,7 @@
       {
         "type": "test",
         "title": "Napisy do materiałów wideo z dźwiękiem",
-        "description": "**Co sprawdzasz:** Czy materiały wideo z dźwiękiem mają napisy, które da się włączyć i które podają wypowiedzi oraz istotne dźwięki. Jeżeli produkt nie wyświetla wideo z dźwiękiem, test nie dotyczy.\n**Narzędzia:** Badane urządzenie, aplikacja lub strona z materiałem wideo.\n**Jak to sprawdzić:**\n1. Znajdź w produkcie materiały wideo z dźwiękiem (np. poradniki, reklamy, nagrania z wydarzeń). Jeżeli ich nie ma, test nie dotyczy.\n2. Odszukaj w odtwarzaczu przycisk włączający napisy (np. „CC” albo „Napisy”) i włącz napisy. Sprawdź, czy się wyświetlają.\n3. Obejrzyj około minuty materiału zawierającego wypowiedzi oraz inne ważne dźwięki (np. alarm, dzwonek, muzykę związaną z treścią). Sprawdź, czy napisy podają wypowiedzi oraz opisy tych dźwięków (np. „[dzwonek]”).\n4. Powtórz sprawdzenie dla co najmniej dwóch różnych materiałów, jeżeli produkt ma ich więcej.\n**Wymaganie jest spełnione, jeżeli** napisy da się włączyć w każdym sprawdzonym materiale i zawierają wypowiedzi oraz opisy istotnych dźwięków. Wynik jest negatywny, gdy brakuje mechanizmu napisów albo napisy pomijają ważne dźwięki.\n**Podstawa:** Art. 19 ust. 2 pkt 2 lit. a ustawy; C.7.1.1 (odtwarzanie napisów), C.9.1.2.2, C.10.1.2.2 i C.11.1.2.2 (napisy rozszerzone do nagrań)"
+        "description": "**Co sprawdzasz:** Czy materiały wideo z dźwiękiem mają napisy, które da się włączyć i które podają wypowiedzi oraz istotne dźwięki. Jeżeli produkt nie wyświetla wideo z dźwiękiem, test nie dotyczy.\n**Narzędzia:** Badane urządzenie, aplikacja lub strona z materiałem wideo.\n**Jak to sprawdzić:**\n1. Znajdź w produkcie materiały wideo z dźwiękiem (np. poradniki, reklamy, nagrania z wydarzeń). Jeżeli ich nie ma, test nie dotyczy.\n2. Odszukaj w odtwarzaczu przycisk włączający napisy (np. „CC” albo „Napisy”) i włącz napisy. Sprawdź, czy się wyświetlają.\n3. Obejrzyj około minuty materiału zawierającego wypowiedzi oraz inne ważne dźwięki (np. alarm, dzwonek, muzykę związaną z treścią). Sprawdź, czy napisy podają wypowiedzi oraz opisy tych dźwięków (np. „[dzwonek]”).\n4. Powtórz sprawdzenie dla co najmniej dwóch różnych materiałów, jeżeli produkt ma ich więcej.\n**Wymaganie jest spełnione, jeżeli** napisy da się włączyć w każdym sprawdzonym materiale i zawierają wypowiedzi oraz opisy istotnych dźwięków. Wynik jest negatywny, gdy brakuje mechanizmu napisów albo napisy pomijają ważne dźwięki.\n**Podstawa:** Art. 19 ust. 2 pkt 2 lit. a ustawy; C.7.1.1-1 i C.7.1.1-2 (odtwarzanie napisów), C.9.1.2.2, C.10.1.2.2 i C.11.1.2.2 (napisy rozszerzone do nagrań)"
       },
       {
         "type": "test",
@@ -2649,7 +2649,7 @@
       {
         "type": "test",
         "title": "Napisy: wyświetlanie i wybór",
-        "description": "**Co sprawdzasz:** Czy urządzenie wyświetla dostępne napisy dla niesłyszących i pozwala użytkownikowi wybrać, czy mają być wyświetlane.\n**Narzędzia:** Materiał testowy z dźwiękiem i napisami zamkniętymi (np. z platformy VOD).\n**Jak to sprawdzić:**\n1. Odtwórz na badanym urządzeniu materiał z dźwiękiem i napisami, które użytkownik włącza samodzielnie (napisy zamknięte).\n2. Znajdź w interfejsie odtwarzacza sposób włączenia napisów i włącz je.\n3. Sprawdź, czy napisy się wyświetlają, a następnie wyłącz je i sprawdź, czy znikają.\n**Wymaganie jest spełnione, jeżeli** urządzenie wyświetla dostępne napisy i pozwala wybrać ich wyświetlanie. Wynik jest negatywny, jeżeli urządzenie nie ma trybu wyświetlania napisów albo napisy zamknięte nie dają się włączyć.\n**Podstawa:** Art. 11 pkt 2 ustawy; C.7.1.1 (odtwarzanie napisów)."
+        "description": "**Co sprawdzasz:** Czy urządzenie wyświetla dostępne napisy dla niesłyszących i pozwala użytkownikowi wybrać, czy mają być wyświetlane.\n**Narzędzia:** Materiał testowy z dźwiękiem i napisami zamkniętymi (np. z platformy VOD).\n**Jak to sprawdzić:**\n1. Odtwórz na badanym urządzeniu materiał z dźwiękiem i napisami, które użytkownik włącza samodzielnie (napisy zamknięte).\n2. Znajdź w interfejsie odtwarzacza sposób włączenia napisów i włącz je.\n3. Sprawdź, czy napisy się wyświetlają, a następnie wyłącz je i sprawdź, czy znikają.\n**Wymaganie jest spełnione, jeżeli** urządzenie wyświetla dostępne napisy i pozwala wybrać ich wyświetlanie. Wynik jest negatywny, jeżeli urządzenie nie ma trybu wyświetlania napisów albo napisy zamknięte nie dają się włączyć.\n**Podstawa:** Art. 11 pkt 2 ustawy; C.7.1.1-1 i C.7.1.1-2 (odtwarzanie napisów)."
       },
       {
         "type": "test",
@@ -3491,7 +3491,7 @@
       {
         "type": "test",
         "title": "Napisy: wyświetlanie i wybór",
-        "description": "**Co sprawdzasz:** Czy usługa wyświetla dostępne napisy dla niesłyszących i pozwala użytkownikowi wybrać, czy mają być wyświetlane.\n**Narzędzia:** Materiał testowy z dźwiękiem i napisami zamkniętymi (np. program z usługi VOD).\n**Jak to sprawdzić:**\n1. Odtwórz w usłudze materiał z dźwiękiem i napisami zamkniętymi (włączanymi przez użytkownika).\n2. Znajdź w interfejsie odtwarzacza sposób włączenia napisów i włącz je.\n3. Sprawdź, czy napisy się wyświetlają, a po wyłączeniu znikają.\n**Wymaganie jest spełnione, jeżeli** napisy się wyświetlają i da się je włączyć oraz wyłączyć. Wynik jest negatywny, jeżeli usługa nie ma trybu wyświetlania napisów albo napisy zamknięte nie dają się włączyć.\n**Podstawa:** Art. 14 pkt 2 ustawy; C.7.1.1 (odtwarzanie napisów)."
+        "description": "**Co sprawdzasz:** Czy usługa wyświetla dostępne napisy dla niesłyszących i pozwala użytkownikowi wybrać, czy mają być wyświetlane.\n**Narzędzia:** Materiał testowy z dźwiękiem i napisami zamkniętymi (np. program z usługi VOD).\n**Jak to sprawdzić:**\n1. Odtwórz w usłudze materiał z dźwiękiem i napisami zamkniętymi (włączanymi przez użytkownika).\n2. Znajdź w interfejsie odtwarzacza sposób włączenia napisów i włącz je.\n3. Sprawdź, czy napisy się wyświetlają, a po wyłączeniu znikają.\n**Wymaganie jest spełnione, jeżeli** napisy się wyświetlają i da się je włączyć oraz wyłączyć. Wynik jest negatywny, jeżeli usługa nie ma trybu wyświetlania napisów albo napisy zamknięte nie dają się włączyć.\n**Podstawa:** Art. 14 pkt 2 ustawy; C.7.1.1-1 i C.7.1.1-2 (odtwarzanie napisów)."
       },
       {
         "type": "test",
@@ -6433,9 +6433,9 @@
       ]
     }
   },
-  "C.7.1.1": {
-    "id": "C.7.1.1",
-    "title": "C.7.1.1 Odtwarzanie napisów",
+  "C.7.1.1-1": {
+    "id": "C.7.1.1-1",
+    "title": "C.7.1.1-1 Odtwarzanie napisów – Inspekcja",
     "preconditions": [
       "1. TIK wyświetla lub przetwarza wideo z synchronizowanym dźwiękiem.",
       "2. Napisy są umieszczane na nagraniu wideo."
@@ -6450,7 +6450,43 @@
       "**Uwaga 2:** Jeśli urządzenie Braille'a jest podłączone, TIK powinna zapewnić opcję wyświetlania napisów na urządzeniu Braille'a.",
       "**Uwaga 3:** Klauzula 7.1.1 odnosi się do możliwości odtwarzacza wyświetlania napisów. Klauzule 9.1.2.2, 10.1.2.2 i 11.1.2.2 odnoszą się do dostarczania napisów w treści."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** w EN 301 549 V3.2.1 i PN-ETSI klauzula C.7.1.1 ma dwie procedury: kontrolę (napisy umieszczone na nagraniu wideo) i test nr 2 (wybór wyświetlania napisów zamkniętych). Aplikacja dzieli ją na C.7.1.1-1 i C.7.1.1-2, tak jak C.5.3."
+    ],
+    "form": {
+      "inputs": [
+        {
+          "value": "Zaliczone",
+          "label": "Kryterium 1: prawda"
+        },
+        {
+          "value": "Niezaliczone",
+          "label": "Kryterium 1: fałsz"
+        },
+        {
+          "value": "Nie dotyczy",
+          "label": "Nie spełniono warunku wstępnego 1 lub 2"
+        }
+      ]
+    }
+  },
+  "C.7.1.1-2": {
+    "id": "C.7.1.1-2",
+    "title": "C.7.1.1-2 Odtwarzanie napisów – Test 2: Wybór wyświetlania",
+    "preconditions": [
+      "1. TIK wyświetla lub przetwarza wideo z synchronizowanym dźwiękiem.",
+      "2. Napisy zamknięte są dostarczane przez treść."
+    ],
+    "procedure": [
+      "1. Sprawdź, czy istnieje mechanizm umożliwiający wybór wyświetlania napisów."
+    ],
+    "evaluation": "Test",
+    "checklist": [
+      "**Wybór wyświetlania napisów:** Sprawdź, czy użytkownik może samodzielnie włączyć i wyłączyć napisy zamknięte."
+    ],
+    "notes": [
+      "**Uwaga do tekstu:** drugi warunek wstępny brzmi „Napisy zamknięte są dostarczane przez treść” zgodnie z EN 301 549 V3.2.1 („Closed captions are provided by the content”). Polski tekst PN-ETSI ma tu „udostępniane jako oddzielna treść”. Procedura pochodzi z drugiej procedury klauzuli C.7.1.1 (test nr 2) i wynika z drugiego zdania wymagania 7.1.1: gdy napisy zamknięte są częścią treści, TIK ma pozwolić użytkownikowi wybrać ich wyświetlanie."
+    ],
     "form": {
       "inputs": [
         {
