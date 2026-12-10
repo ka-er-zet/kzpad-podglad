@@ -4653,7 +4653,7 @@
     "procedure": [
       "1. Określ w TIK funkcjonalności zamknięte.",
       "2. Sprawdź, czy wyjście mowy dla każdej pojedynczej funkcji jest przerywany na skutek działania użytkownika.",
-      "3. Sprawdź, czy wyjście ł mowy dla każdej pojedynczej funkcji jest przerywany, gdy rozpoczyna się nowe wyjście mowy."
+      "3. Sprawdź, czy wyjście mowy dla każdej pojedynczej funkcji jest przerywane, gdy rozpoczyna się nowe wyjście mowy."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -4810,9 +4810,9 @@
       "3. Istnieje odpowiednia polityka prywatności, która uznaje te dane za prywatne."
     ],
     "procedure": [
-      "1. Sprawdź, czy sygnał dźwiękowy jest dostępny tylko do mechanizmu do indywidulnego słuchania.",
+      "1. Sprawdź, czy sygnał dźwiękowy jest dostępny tylko do mechanizmu do indywidualnego słuchania.",
       "2. Sprawdź, czy mechanizm do indywidualnego słuchania można podłączyć bez konieczności używania wzroku.",
-      "3. Sprawdź, czy sygnał dźwiękowy jest dostarczany przez dowolny inny mechanizm, który użytkownik może wybrać."
+      "3. Sprawdź, czy sygnał dźwiękowy jest dostarczany przez każdy mechanizm, który użytkownik może wybrać."
     ],
     "evaluation": "Test",
     "checklist": [
@@ -4824,7 +4824,9 @@
       "**Uwaga 1:** To wymaganie nie ma zastosowania w przypadkach, gdy dane nie są zdefiniowane jako prywatne zgodnie z obowiązującą polityką prywatności lub gdy nie ma obowiązującej polityki prywatności.",
       "**Uwaga 2:** Wyjście nieprywatne może być preferowane, gdy używane są funkcje zamknięte, na przykład w prywatności domu użytkownika. Ostrzeżenie podkreślające obawy dotyczące prywatności może być odpowiednie, aby zapewnić, że użytkownik dokonał świadomego wyboru."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „przez dowolny inny mechanizm, który użytkownik może wybrać”; teraz: „przez każdy mechanizm, który użytkownik może wybrać”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -4962,7 +4964,7 @@
       "2. TIK nie jest dedykowana dla pojedynczego użytkownika."
     ],
     "procedure": [
-      "1. Sprawdź, czy funkcja do automatycznego resetowania głośności do poziomu 65 dBA lub niższego jest wywoływana po każdym użyciu."
+      "1. Sprawdź, czy zapewniona jest funkcja automatycznego resetowania głośności do poziomu 65 dBA lub niższego po każdym użyciu."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
@@ -4973,7 +4975,9 @@
       "**Wyjątki resetu:** Zanotuj przypadki, gdy reset nie działa z powodu dedykowanego trybu.",
       "**Uwaga:** TIK może zapewniać funkcję wyłączenia funkcji resetowania głośności, aby umożliwić spełnienie wyjątku dla pojedynczego użytkownika."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „funkcja do automatycznego resetowania głośności … jest wywoływana po każdym użyciu”; teraz: „zapewniona jest funkcja automatycznego resetowania głośności …”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -4998,7 +5002,7 @@
       "1. Wyjście mowy zapewnia niewizualny dostęp do funkcji zamkniętych.",
       "2. Sygnałem mowy nie są nazwy własne, terminy techniczne, słowa w nieokreślonym języku ani słowa lub zwroty, które stały się częścią żargonu bezpośrednio otaczającego tekstu.",
       "3. Treść nie jest generowana zewnętrznie i jest kontrolowana przez dostawcę TIK .",
-      "4. Wyświetlane języki można wybrać z zastosowaniem dostępu niewizualny.",
+      "4. Wyświetlane języki można wybrać z zastosowaniem dostępu niewizualnego.",
       "5. Gdy użytkownik nie wybrał języka mowy, który jest inny niż język wyświetlanej treści."
     ],
     "procedure": [
@@ -5038,7 +5042,7 @@
       "2. Błąd na wejściu jest wykrywany automatycznie."
     ],
     "procedure": [
-      "1. Sprawdź, czy wyjście mowy wykrywa, że element jest błędny.",
+      "1. Sprawdź, czy wyjście mowy wskazuje element, który jest błędny.",
       "2. Sprawdź, czy wyjście mowy opisuje element, który jest błędny."
     ],
     "evaluation": "Test",
@@ -5049,7 +5053,9 @@
       "**Wskazówki korekty:** Sprawdź, czy komunikat zawiera wskazówki dotyczące korekty lub nawigacji.",
       "**Braki opisów:** Zanotuj wszelkie stany błędów, które nie są opisane werbalnie."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „wyjście mowy wykrywa, że element jest błędny”; teraz: „wyjście mowy wskazuje element, który jest błędny”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -5113,7 +5119,7 @@
       "2. Odległość widzenia jest określana przez dostawcę."
     ],
     "procedure": [
-      "1. Zmierzyć wysokość wielkiej litery H.",
+      "1. Zmierz wysokość wielkiej litery H.",
       "2. Sprawdź, czy odpowiada ona kątowi co najmniej 0,7 stopnia przy określonej odległości widzenia."
     ],
     "evaluation": "Inspekcja i pomiar",
@@ -5594,7 +5600,7 @@
       "2. Funkcji ponownego wciśnięcia klawisza nie można wyłączyć."
     ],
     "procedure": [
-      "1. Sprawdź, czy opóźnienie między ponownymi wciśnięciami klawisza można ustawić co najmniej na 2 sekundy.",
+      "1. Sprawdź, czy opóźnienie przed ponownym wciśnięciem klawisza można ustawić co najmniej na 2 sekundy.",
       "2. Sprawdź, czy częstotliwość ponownego wciśnięcia klawiszy może zostać ustawiona na poziomie 2 sekund na znak."
     ],
     "evaluation": "Test",
@@ -5605,7 +5611,9 @@
       "**Weryfikacja ustawień:** Zapisz wybrane wartości i sposób ich weryfikacji.",
       "**Ograniczenia:** Zanotuj sytuacje, gdy nie można osiągnąć wymaganych minimalnych nastaw."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „opóźnienie między ponownymi wciśnięciami klawisza”; teraz: „opóźnienie przed ponownym wciśnięciem klawisza”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -5631,9 +5639,9 @@
     ],
     "procedure": [
       "1. Sprawdź, czy istnieje mechanizm umożliwiający regulację opóźnienia po każdym naciśnięciu klawisza, podczas którego dodatkowe naciśnięcie klawisza nie zostanie zaakceptowane, jeśli jest ono identyczne z poprzednim naciśnięciem klawisza.",
-      "2. Ustawić mechanizm na maksymalną wartość.",
-      "3. Nacisnąć dowolny klawisz.",
-      "4. Po 0,5 s nacisnąć ten sam klawisz co w kroku 3.",
+      "2. Ustaw mechanizm na maksymalną wartość.",
+      "3. Naciśnij dowolny klawisz.",
+      "4. Po 0,5 s naciśnij ten sam klawisz co w kroku 3.",
       "5. Sprawdź, czy naciśnięcie w kroku 4 zostało zaakceptowane."
     ],
     "evaluation": "Test",
@@ -6201,7 +6209,7 @@
     ],
     "procedure": [
       "1. Sprawdź, czy informacje dostarczane przez każdą funkcję są dostępne w formie tekstowej.",
-      "2. Sprawdź, czy informacje dostarczane przez każdą funkcję są możliwe do określenia programowo"
+      "2. Sprawdź, czy informacje dostarczane przez każdą funkcję są możliwe do określenia programowo."
     ],
     "evaluation": "Test",
     "checklist": [
@@ -6540,7 +6548,7 @@
     "id": "C.7.1.3",
     "title": "C.7.1.3 Zachowanie zasad tworzenia napisów",
     "preconditions": [
-      "1. TIK konwertuje lub rejestruje wideo z synchronizowanym obrazem."
+      "1. TIK przesyła, przetwarza lub zapisuje wideo zsynchronizowane z dźwiękiem."
     ],
     "procedure": [
       "1. Sprawdź, czy TIK zachowuje dane dotyczące napisów w taki sposób, aby można je było wyświetlić zgodnie z Rozdziałami 7.1.1 i 7.1.2."
@@ -6550,7 +6558,9 @@
       "**Zachowanie zasad tworzenia napisów:** Sprawdź, czy TIK zachowuje dane dotyczące napisów w taki sposób, aby można je było wyświetlić zgodnie z Rozdziałami 7.1.1 i 7.1.2.",
       "**Uwaga:** Dodatkowe aspekty prezentacyjne tekstu, takie jak pozycja na ekranie, kolory tekstu, styl tekstu i czcionki tekstu, mogą przekazywać znaczenie, na podstawie konwencji regionalnych. Zmiana tych aspektów prezentacyjnych może zmienić znaczenie i powinna być unikana, gdzie to możliwe."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „konwertuje lub rejestruje wideo z synchronizowanym obrazem”; teraz: „przesyła, przetwarza lub zapisuje wideo zsynchronizowane z dźwiękiem”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -6607,7 +6617,7 @@
     "title": "C.7.1.5 Odczytywane napisy",
     "preconditions": [
       "1. TIK wyświetla obraz wideo zsynchronizowany z dźwiękiem.",
-      "2. Treść testowanych napisów możliwa do określenia programowo."
+      "2. Treść testowanych napisów jest możliwa do określenia programowo."
     ],
     "procedure": [
       "1. Sprawdź, czy istnieje tryb pracy zapewniający przedstawianie dostępnych napisów w formie mówionej."
@@ -6741,7 +6751,7 @@
     "id": "C.7.3",
     "title": "C.7.3 Sterowanie napisami i audiodeskrypcją",
     "preconditions": [
-      "1. TIK przede wszystkim wyświetla materiały zawierające wideo z towarzyszącą treścią audio"
+      "1. TIK przede wszystkim wyświetla materiały zawierające wideo z towarzyszącą treścią audio."
     ],
     "procedure": [
       "1. Sprawdź, czy elementy sterujące dla włączania napisów i audiodeskrypcji są udostępnione użytkownikowi na tym samym poziomie interakcji co podstawowe elementy sterujące multimediami."
@@ -6850,8 +6860,8 @@
     ],
     "procedure": [
       "1. Sprawdź, czy TIK ma certyfikat zgodności z ANSI/TIA-4965: \"Receive volume control requirements for digital and analogue wireline terminals\".",
-      "2. Zmierzyć poziom głośności (w dB) sygnału mowy przy najniższym ustawieniu głośności.",
-      "3. Zmierzyć poziom głośności (w dB) sygnału mowy przy najwyższym ustawieniu głośności.",
+      "2. Zmierz poziom głośności (w dB) sygnału mowy przy najniższym ustawieniu głośności.",
+      "3. Zmierz poziom głośności (w dB) sygnału mowy przy najwyższym ustawieniu głośności.",
       "4. Sprawdź, czy zakres między wartościami 1 i 2 jest równy 18 dB lub większy."
     ],
     "evaluation": "Inspekcja na podstawie danych pomiarowych",
@@ -6951,18 +6961,20 @@
     "id": "C.8.2.2.2",
     "title": "C.8.2.2.2 Urządzenia do komunikacji bezprzewodowej",
     "preconditions": [
-      "1. Sprzęt TIK to bezprzewodowe urządzenie komunikacyjne, które zazwyczaj jest umieszczane w uchu."
+      "1. Sprzęt TIK to bezprzewodowe urządzenie komunikacyjne, które zazwyczaj jest trzymane przy uchu."
     ],
     "procedure": [
       "1. Sprawdź, czy TIK ma certyfikat zgodności z ANSI/IEEE C63.19 (2011): \"American National Standard Method of Measurement of Compatibility between Wireless Communication Devices and Hearing Aids\".",
-      "2. Sprawdź, czy TIK zapewniają środki sprzężenia magnetycznego z technologiami wspomagającymi słyszenie, zgodnymi z normą ETSI ES 200 381-2"
+      "2. Sprawdź, czy TIK zapewniają środki sprzężenia magnetycznego z technologiami wspomagającymi słyszenie, zgodnymi z normą ETSI ES 200 381-2."
     ],
     "evaluation": "Inspekcja na podstawie danych pomiarowych",
     "checklist": [
       "**Sprzężenie magnetyczne dla urządzeń bezprzewodowych:** Sprawdź, czy TIK zapewnia sprzężenie magnetyczne z technologiami wspomagającymi słyszenie, spełniające wymagania ETSI ES 200 381-2.",
       "**Uwaga:** TIK spełniający wymagania ANSI/IEEE C63.19 (2011): \"American National Standard Method of Measurement of Compatibility between Wireless Communication Devices and Hearing Aids\" jest uznawany za zgodny z wymaganiami tej klauzuli."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „które zazwyczaj jest umieszczane w uchu”; teraz: „które zazwyczaj jest trzymane przy uchu”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -7090,11 +7102,11 @@
       "2. Dostęp do części obsługiwanych jest ograniczony przeszkodą zintegrowaną z urządzeniem."
     ],
     "procedure": [
-      "1. Sprawdź czy TIK zapewnia wolną powierzchnię podłogi, która rozciąga się pod elementem utrudniającym dostęp na odległość nie mniejszą niż wymagana głębokość zasięgu nad przeszkodą."
+      "1. Sprawdź, czy TIK zapewnia wolną powierzchnię podłogi, która rozciąga się pod elementem utrudniającym dostęp na odległość nie mniejszą niż wymagana głębokość zasięgu nad przeszkodą."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
-      "**Wolna powierzchnia podłogi:** Sprawdź czy TIK zapewnia wolną powierzchnię podłogi, która rozciąga się pod elementem utrudniającym dostęp na odległość nie mniejszą niż wymagana głębokość zasięgu nad przeszkodą.",
+      "**Wolna powierzchnia podłogi:** Sprawdź, czy TIK zapewnia wolną powierzchnię podłogi, która rozciąga się pod elementem utrudniającym dostęp na odległość nie mniejszą niż wymagana głębokość zasięgu nad przeszkodą.",
       "**Uwaga:** Zapewnienie, że będzie nieutrudniony \"dostęp do dowolnego rodzaju części obsługiwanych\" gwarantuje, że użytkownik będzie mógł uzyskać dostęp do co najmniej jednej z każdego rodzaju części obsługiwanych."
     ],
     "notes": [],
@@ -7123,15 +7135,17 @@
       "2. Integralna część stacjonarnej TIK tworzy przeszkodę o głębokości mniejszej niż 510 mm (20 cali)."
     ],
     "procedure": [
-      "1. Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 220 mm (48 cali) nad powierzchnią kontaktu z TIK."
+      "1. Sprawdź, czy dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się wyżej niż 1 220 mm (48 cali) nad powierzchnią kontaktu z TIK."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
-      "**Ograniczony (< 510 mm) dostęp z przodu:** Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 220 mm (48 cali) nad powierzchnią kontaktu z TIK.",
+      "**Ograniczony (< 510 mm) dostęp z przodu:** Sprawdź, czy dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się wyżej niż 1 220 mm (48 cali) nad powierzchnią kontaktu z TIK.",
       "**Wyjaśnienie:** Dla przeszkód mniejszych niż 510 mm, części obsługiwane mogą być wyżej, ale nie przekraczając 1 220 mm.",
       "**Jak mierzyć:** Zmierz od powierzchni kontaktu (np. podłogi) do najwyższego punktu części obsługiwanej."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „dostęp z przodu do wszystkich podstawowych części obsługiwanych”; teraz: „dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -7157,15 +7171,16 @@
       "2. Integralna część stacjonarnej TIK tworzy przeszkodę o głębokości nie mniejszej niż 510 mm (20 cali), ale mniejszej niż 635 mm (25 cali)."
     ],
     "procedure": [
-      "1. Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK."
+      "1. Sprawdź, czy dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
-      "**Ograniczony (< 635 mm) dostęp z przodu:** Sprawdź, czy dostęp z przodu do wszystkich podstawowych części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK.",
+      "**Ograniczony (< 635 mm) dostęp z przodu:** Sprawdź, czy dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych nie znajduje się wyżej niż 1 120 mm (44 cali) nad powierzchnią kontaktu z TIK.",
       "![Ilustracja ograniczonego dostępu z przodu, pokazująca wymiary dla przeszkód o głębokości mniejszej niż 510 mm i między 510 a 635 mm](img/8_3_2_3_3.png)"
     ],
     "notes": [
-      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „przeszkoda o głębokości mniejszej niż 510 mm, ale nie większej niż 635 mm”; teraz: „przeszkoda o głębokości nie mniejszej niż 510 mm, ale mniejszej niż 635 mm”)."
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „przeszkoda o głębokości mniejszej niż 510 mm, ale nie większej niż 635 mm”; teraz: „przeszkoda o głębokości nie mniejszej niż 510 mm, ale mniejszej niż 635 mm”).",
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „dostęp z przodu do wszystkich podstawowych części obsługiwanych”; teraz: „dostęp z przodu do co najmniej jednego z każdego rodzaju części obsługiwanych”)."
     ],
     "form": {
       "inputs": [
@@ -7648,7 +7663,7 @@
     "title": "C.8.3.4.2 Pusta podłoga lub powierzchnia podłoża",
     "preconditions": [
       "1. TIK jest urządzeniem stacjonarnym.",
-      "2. Obszar działania jest integralną częścią TIK"
+      "2. Obszar działania jest integralną częścią TIK."
     ],
     "procedure": [
       "1. Sprawdź, czy powierzchnia podłogi ma wymiary wynoszące co najmniej 760 mm wzdłuż jednej krawędzi i 1 220 mm wzdłuż drugiej."
@@ -7988,7 +8003,7 @@
     "id": "C.8.5",
     "title": "C.8.5 Oznaczenia dotykowe w trybie mowy",
     "preconditions": [
-      "1. TIK została zaprojektowane do wspólnego użytkowania.",
+      "1. TIK została zaprojektowana do wspólnego użytkowania.",
       "2. Jest dostępne wyjście mowy."
     ],
     "procedure": [
@@ -11202,7 +11217,7 @@
     "id": "C.11.1.2.1.1",
     "title": "C.11.1.2.1.1 Tylko audio lub tylko wideo (nagranie – funkcjonalność otwarta)",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowym, który udostępnia interfejs użytkownika.",
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika.",
       "2. Oprogramowanie zapewnia wsparcie dla technologii wspomagających odczyt ekranu.",
       "3. Aby umożliwić korzystanie z funkcjonalności zamkniętych TIK , nie jest konieczne wcześniejsze przygotowanie nagrań informacji dźwiękowej."
     ],
@@ -11242,14 +11257,16 @@
       "3. Aby umożliwić korzystanie z funkcjonalności zamkniętych TIK , konieczne jest wcześniejsze przygotowanie nagrań informacji dźwiękowej."
     ],
     "procedure": [
-      "1. Sprawdź, czy informacje wizualne odpowiadają nagraniom sygnału dźwiękowego."
+      "1. Sprawdź, czy informacje wizualne są równoważne nagranemu sygnałowi dźwiękowemu."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
       "**Nagrane tylko audio:** sprawdź, czy istnieje tekstowy odpowiednik (transkrypcja) dla nagrań audio oraz czy metody odsłuchu są poprawnie udostępnione.",
       "**Uwaga:** Upewnij się, że dokumentacja i metadane wskazują na dostępność transkrypcji i napisów, jeśli mają zastosowanie."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „informacje wizualne odpowiadają nagraniom sygnału dźwiękowego”; teraz: „informacje wizualne są równoważne nagranemu sygnałowi dźwiękowemu”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -11717,7 +11734,7 @@
       "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika."
     ],
     "procedure": [
-      "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu zawarte w Tabeli 11.1"
+      "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu zawarte w Tabeli 11.1."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -11748,7 +11765,7 @@
     "id": "C.11.1.4.3",
     "title": "C.11.1.4.3 Kontrast (minimum)",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika"
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika."
     ],
     "procedure": [
       "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu [WCAG 2.1 – 1.4.3 Kontrast (minimum)](https://www.w3.org/Translations/WCAG21-pl/#kontrast-minimum)."
@@ -11821,12 +11838,12 @@
       "3. Odległość widzenia jest określana przez dostawcę."
     ],
     "procedure": [
-      "1. Zmierzyć wysokość wielkiej litery H.",
+      "1. Zmierz wysokość wielkiej litery H.",
       "2. Sprawdź, czy odpowiada ona kątowi co najmniej 0,7 stopnia przy określonej odległości widzenia."
     ],
     "evaluation": "Inspekcja i pomiar",
     "checklist": [
-      "**Zmiana rozmiaru tekstu (funkcjonalność zamknięta):** Zmierzyć wysokość wielkiej litery H i sprawdzić, czy odpowiada ona kątowi co najmniej 0,7 stopnia przy określonej odległości widzenia.",
+      "**Zmiana rozmiaru tekstu (funkcjonalność zamknięta):** Zmierz wysokość wielkiej litery H i sprawdzić, czy odpowiada ona kątowi co najmniej 0,7 stopnia przy określonej odległości widzenia.",
       "**Uwaga:** Ponieważ obsługa renderowania tekstu w środowisku zamkniętym może być bardziej ograniczona niż obsługa dostępna w agentach użytkownika dla sieci Web, spełnienie niniejszej klauzuli w środowisku zamkniętym może nałożyć znacznie większy ciężar na autora treści."
     ],
     "notes": [],
@@ -11894,7 +11911,7 @@
       "1. Sprawdź, czy wyjście mowy jest zapewniane jako alternatywa dla treści nietekstowej.",
       "2. Sprawdź, czy treść nietekstowa nie jest czystą dekoracją.",
       "3. Sprawdź, czy treść nietekstowa nie jest wyłącznie używana do formatowania wizualnego.",
-      "4. Sprawdź, czy wyjście mowy jest zgodne z wytycznymi dotyczącymi \"tekstu alternatywnego\" opisanego w kryterium sukcesu WCAG 2.1 dla wytycznej [WCAG 2.1 – 1.1.1 Treść nietekstowa](https://www.w3.org/Translations/WCAG21-pl/#tres-nietekstowa)."
+      "4. Sprawdź, czy wyjście mowy jest zgodne z wytycznymi dotyczącymi \"tekstu alternatywnego\" opisanego w kryterium sukcesu WCAG 2.1 dla wytycznej [WCAG 2.1 – 1.1.1 Treść nietekstowa](https://www.w3.org/Translations/WCAG21-pl/#tresc-nietekstowa)."
     ],
     "evaluation": "Test",
     "checklist": [
@@ -11996,7 +12013,7 @@
     "id": "C.11.1.4.12",
     "title": "C.11.1.4.12 Odstępy w tekście",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowym , które udostępnia interfejs użytkownika."
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika."
     ],
     "procedure": [
       "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu [WCAG 2.1 – 1.4.12 Odstępy w tekście](https://www.w3.org/Translations/WCAG21-pl/#odstepy-w-tekscie)."
@@ -12099,7 +12116,7 @@
     "id": "C.11.2.1.1.2",
     "title": "C.11.2.1.1.2 Klawiatura (funkcjonalność zamknięta)",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowym. Które udostępnia interfejs użytkownika.",
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika.",
       "2. Interfejs użytkownika jest zamknięty dla klawiatur i interfejsów klawiatury."
     ],
     "procedure": [
@@ -12172,7 +12189,7 @@
       "2. Oprogramowanie zapewnia obsługę przynajmniej jednej technologii wspomagającej."
     ],
     "procedure": [
-      "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu [WCAG 2.1 – 2.1.4](https://www.w3.org/Translations/WCAG21-pl/#character-key-shortcuts) Jednoznakowe skróty klawiszowe."
+      "1. Sprawdź, czy oprogramowanie spełnia kryterium sukcesu [WCAG 2.1 – 2.1.4 Jednoznakowe skróty klawiaturowe](https://www.w3.org/Translations/WCAG21-pl/#jednoznakowe-skroty-klawiaturowe)."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -12509,7 +12526,7 @@
     "id": "C.11.2.5.2",
     "title": "C.11.2.5.2 Rezygnacja ze wskazania",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowym. Które udostępnia interfejs użytkownika.",
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika.",
       "2. Oprogramowanie zapewnia obsługę co najmniej jednej technologii wspomagającej."
     ],
     "procedure": [
@@ -12580,7 +12597,7 @@
     "id": "C.11.2.5.4",
     "title": "C.11.2.5.4 Aktywowanie ruchem",
     "preconditions": [
-      "1. TIK jest oprogramowaniem nieinternetowy, które udostępnia interfejs użytkownika.",
+      "1. TIK jest oprogramowaniem nieinternetowym, które udostępnia interfejs użytkownika.",
       "2. Oprogramowanie zapewnia obsługę co najmniej jednej technologii wspomagającej."
     ],
     "procedure": [
@@ -12654,7 +12671,7 @@
       "3. Wyjście mowy zapewnia niewizualny dostęp do funkcji zamkniętych.",
       "4. Sygnałem mowy nie są nazwy własne, terminy techniczne, słowa w nieokreślonym języku ani słowa lub zwroty, które stały się częścią żargonu bezpośrednio otaczającego tekstu.",
       "5. Treść nie jest generowana zewnętrznie i jest kontrolowana przez dostawcę TIK .",
-      "6. Wyświetlane języki można wybrać z zastosowaniem dostępu niewizualny.",
+      "6. Wyświetlane języki można wybrać z zastosowaniem dostępu niewizualnego.",
       "7. Użytkownik nie wybrał języka mowy, który jest inny niż język wyświetlanej treści."
     ],
     "procedure": [
@@ -12793,7 +12810,7 @@
       "4. Błąd na wejściu jest wykrywany automatycznie."
     ],
     "procedure": [
-      "1. Sprawdź, czy wyjście mowy wykrywa, że element jest błędny.",
+      "1. Sprawdź, czy wyjście mowy wskazuje element, który jest błędny.",
       "2. Sprawdź, czy wyjście mowy opisuje element, który jest błędny."
     ],
     "evaluation": "Test",
@@ -12802,7 +12819,9 @@
       "**Test praktyczny:** Wprowadź błędne dane w zamkniętym interfejsie; sprawdź wyjście mowy pod kątem wykrywania błędów i opisu błędnych elementów; potwierdź zgodność z warunkami wstępnymi.",
       "**Uwaga:** Dotyczy tylko środowisk zamkniętych z wyjściem mowy; błędy muszą być wykrywane automatycznie."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „wyjście mowy wykrywa, że element jest błędny”; teraz: „wyjście mowy wskazuje element, który jest błędny”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -13203,7 +13222,7 @@
     "procedure": [
       "1. Sprawdź, czy rola elementu interfejsu użytkownika jest możliwa do określenia programowo za pomocą technologii wspomagających.",
       "2. Sprawdź, czy stan elementu interfejsu użytkownika jest możliwy do określenia programowo za pomocą technologii wspomagających.",
-      "3. Sprawdź, czy ograniczenie elementu interfejsu użytkownika jest możliwe do określenia programowo za pomocą technologii wspomagających.",
+      "3. Sprawdź, czy granica elementu interfejsu użytkownika jest możliwa do określenia programowo za pomocą technologii wspomagających.",
       "4. Sprawdź, czy nazwę elementu interfejsu użytkownika jest możliwe do określenia programowo za pomocą technologii wspomagających.",
       "5. Sprawdź, czy opis elementu interfejsu użytkownika jest możliwy do określenia programowo za pomocą technologii wspomagających."
     ],
@@ -13213,7 +13232,9 @@
       "**Test praktyczny:** Użyj inspektora dostępności lub technologii wspomagających, aby sprawdzić każdą właściwość dla wszystkich interaktywnych elementów; potwierdź, że informacje są ujawniane zgodnie z API dostępności platformy; przetestuj z różnymi czytnikami ekranu.",
       "**Kryteria:** Rola, stan, ograniczenia, nazwa i opis elementów muszą być możliwe do określenia programowo."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „ograniczenie elementu interfejsu użytkownika”; teraz: „granica elementu interfejsu użytkownika”)."
+    ],
     "form": {
       "inputs": [
         {
@@ -13239,7 +13260,7 @@
       "2. W interfejsie użytkownika znajdują się tabele danych."
     ],
     "procedure": [
-      "1. Wybrać tabelę danych, na której należy wykonać testy.",
+      "1. Wybierz tabelę danych, na której należy wykonać testy.",
       "2. Sprawdź, czy każdy wiersz komórek jest możliwy do określenia programowo za pomocą technologii wspomagających.",
       "3. Sprawdź, czy każda kolumna komórek, jest możliwa do określenia programowo za pomocą technologii wspomagających.",
       "4. Sprawdź, czy każdy nagłówek wiersza, jest możliwy do określenia programowo za pomocą technologii wspomagających.",
@@ -13496,7 +13517,7 @@
       "1. Sprawdź, czy informacje elementu interfejsu użytkownika obejmują mechanizmy śledzenia fokusu, punktu wstawiania tekstu i atrybutów wyboru.",
       "2. Sprawdź, czy te informacje są programowo możliwe do określenia przez technologie wspomagające.",
       "3. Aktywuj te mechanizmy śledzenia.",
-      "4. Jako użytkownik, użyj funkcji edycję tekstu w ocenianym oprogramowaniu.",
+      "4. Jako użytkownik, użyj funkcji edycji tekstu w ocenianym oprogramowaniu.",
       "5. Sprawdź, czy śledzenie fokusu, punktu wstawiania tekstu i atrybutów wyboru działa."
     ],
     "evaluation": "Inspekcja i testowanie",
@@ -13850,10 +13871,10 @@
       "2. Narzędzie do tworzenia treści zapewnia transformacje restrukturyzacyjne lub ponownie kodujące."
     ],
     "procedure": [
-      "1. W przypadku transformacji restrukturyzacyjnej sprawdzić, czy w danych wyjściowych są zachowane informacje o dostępności.",
-      "2. W przypadku transformacji restrukturyzacyjnej sprawdzić, czy technologia treści obsługuje informacje o dostępności dla restrukturyzowanej formy informacji.",
-      "3. W przypadku transformacji ponownie kodujących sprawdzić, czy w danych wyjściowych są zachowane informacje o dostępności.",
-      "4. W przypadku transformacji ponownie kodujących sprawdzić, czy informacje o dostępności są obsługiwane przez technologię ponownie zakodowanych danych wyjściowych."
+      "1. W przypadku transformacji restrukturyzacyjnej sprawdź, czy w danych wyjściowych są zachowane informacje o dostępności.",
+      "2. W przypadku transformacji restrukturyzacyjnej sprawdź, czy technologia treści obsługuje informacje o dostępności dla restrukturyzowanej formy informacji.",
+      "3. W przypadku transformacji ponownie kodujących sprawdź, czy w danych wyjściowych są zachowane informacje o dostępności.",
+      "4. W przypadku transformacji ponownie kodujących sprawdź, czy informacje o dostępności są obsługiwane przez technologię ponownie zakodowanych danych wyjściowych."
     ],
     "evaluation": "Inspekcja i test",
     "checklist": [
@@ -14311,7 +14332,7 @@
     "title": "C.13.3 Dostęp do usług awaryjnego przekazu informacji",
     "preconditions": [
       "1. System TIK obsługuje komunikację dwukierunkową.",
-      "2. Został określony zestaw usług ratowniczych do obsługi komunikacji."
+      "2. Został określony zestaw usług ratowniczych do obsługi komunikacji dwukierunkowej."
     ],
     "procedure": [
       "1. Sprawdź, czy system nie uniemożliwia dostępu do tych usług ratowniczych w odniesieniu do połączeń przychodzących i wychodzących."
@@ -14321,7 +14342,9 @@
       "**Połączenia alarmowe:** Sprawdź, czy system pozwala na połączenie się ze służbami ratunkowymi (np. 112) przy użyciu dostępnych metod (głos, wideo, tekst/RTT).",
       "**Brak barier:** Upewnij się, że konfiguracja sieci lub urządzenia nie uniemożliwia wezwania pomocy przez osoby korzystające z technologii wspomagających."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „do obsługi komunikacji”; teraz: „do obsługi komunikacji dwukierunkowej”)."
+    ],
     "form": {
       "inputs": [
         {
