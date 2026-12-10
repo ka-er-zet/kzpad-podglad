@@ -6157,9 +6157,9 @@
     ],
     "procedure": [
       "1. Wprowadź pojedyncze znaki na terminalu poddawanym testowi.",
-      "2. Zanotuj moment, w którym wpis został zarejestrowany lokalnie na terminalu.",
+      "2. Zanotuj moment, w którym wpis został zarejestrowany lokalnie na terminalu (np. znaki pojawiły się na lokalnym ekranie).",
       "3. Zanotuj moment, w którym ten tekst został przekazany do sieci lub platformy.",
-      "4. Zmierz opóźnienie między czynnością wpisu a transmisją tekstu."
+      "4. Zmierz opóźnienie między czynnością wpisu a transmisją tekstu i sprawdź, czy nie przekracza 500 ms. Nie wlicza się opóźnień wynikających z wydajności platformy lub sieci."
     ],
     "evaluation": "Pomiar",
     "checklist": [
@@ -6169,7 +6169,8 @@
       "**Uwaga 3:** Opóźnienie 300 ms lub mniej daje użytkownikowi wrażenie działania w czasie rzeczywistym."
     ],
     "notes": [
-      "Identyfikowanie momentu wpisu może różnić się w zależności od rodzaju testowanej funkcjonalności RTT, dlatego należy przeanalizować odpowiedni sygnał lokalny lub status transmisji zgodnie z notatką do klauzuli."
+      "Identyfikowanie momentu wpisu może różnić się w zależności od rodzaju testowanej funkcjonalności RTT, dlatego należy przeanalizować odpowiedni sygnał lokalny lub status transmisji zgodnie z notatką do klauzuli.",
+      "**Uwaga do tekstu:** w EN 301 549 V3.2.1 i PN-ETSI procedura kończy się na kroku 3, a próg 500 ms jest w wyniku (pozytywny: nie więcej niż 500 ms), natomiast wyłączenie opóźnień wynikających z wydajności platformy lub sieci jest w treści wymagania 6.2.4. W aplikacji krok 4 podaje próg, a wyłączenie opóźnień jest w kroku 4, żeby osoba wykonująca test miała oba elementy w jednym miejscu. Treść wyników w formularzu jest zgodna z EN i PN."
     ],
     "form": {
       "inputs": [
