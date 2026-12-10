@@ -4728,7 +4728,7 @@
       "2. Wyjście mowy zapewnia niewizualny dostęp do treści nietekstowej w funkcjonalności zamkniętej."
     ],
     "procedure": [
-      "1. Sprawdź, czy wyjście mowy prezentuje informacje zgodne z napisami do nagranej treści wideo."
+      "1. Sprawdź, czy wyjście mowy prezentuje równoważne informacje dla nagranej treści wideo."
     ],
     "evaluation": "Test",
     "checklist": [
@@ -4739,7 +4739,9 @@
       "**Elementy pominięte:** Wymień elementy wideo pominięte w narracji.",
       "**Uwaga:** Wyjście mowy może mieć formę audiodeskrypcji lub transkryptu treści wideo."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy wyjście mowy prezentuje informacje zgodne z napisami do nagranej treści wideo”; teraz: „Sprawdź, czy wyjście mowy prezentuje równoważne informacje dla nagranej treści wideo”). W oryginale angielskim jest „equivalent information for the pre-recorded video content”, bez odniesienia do napisów."
+    ],
     "form": {
       "inputs": [
         {
@@ -11232,13 +11234,15 @@
       "4. Jako dostęp niewizualny do treści nietekstowej w funkcjonalności zamkniętej jest zapewniane wyjście mowy."
     ],
     "procedure": [
-      "1. Sprawdź, czy wyjście mowy zawiera informacje zgodne z napisami do nagranej treści wideo."
+      "1. Sprawdź, czy wyjście mowy zawiera równoważne informacje dla nagranej treści wideo."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
       "**Nagrane tylko wideo:** sprawdź, czy istnieją napisy, napisy dla niesłyszących lub alternatywne transkrypcje oraz, jeśli to konieczne, audiodeskrypcje."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy wyjście mowy zawiera informacje zgodne z napisami do nagranej treści wideo”; teraz: „Sprawdź, czy wyjście mowy zawiera równoważne informacje dla nagranej treści wideo”). W oryginale angielskim jest „equivalent information for the pre-recorded video content”, bez odniesienia do napisów."
+    ],
     "form": {
       "inputs": [
         {
@@ -11333,7 +11337,7 @@
       "3. Jako dostęp niewizualny do treści nietekstowej w funkcjonalności zamkniętej jest zapewniane wyjście mowy."
     ],
     "procedure": [
-      "1. Sprawdź, czy wyjście mowy zawiera informacje zgodne z napisami do nagranej treści wideo."
+      "1. Sprawdź, czy wyjście mowy zawiera równoważne informacje dla nagranej treści wideo."
     ],
     "evaluation": "Inspekcja",
     "checklist": [
@@ -11341,7 +11345,9 @@
       "**Test praktyczny:** Odtwórz przykładowe wideo, upewnij się, że wyjście mowy odtwarza informacje opisowe (np. z syntezatora lub wbudowanego odczytu) i porównaj z tekstową transkrypcją lub napisami rozszerzonymi; potwierdź, że brak wizualnego opisu jest kompensowany przez wyjście mowy.",
       "**Uwaga:** Przetestuj, czy wyjście mowy można wybrać/aktywować i czy jest zsynchronizowane z treścią; w razie potrzeby sprawdź dostępność w ustawieniach i dokumentacji platformy."
     ],
-    "notes": [],
+    "notes": [
+      "**Uwaga do tekstu:** poprawiono polskie sformułowanie zgodnie z oryginałem EN 301 549 V3.2.1, ponieważ polski tekst PN-ETSI EN 301 549 V3.2.1, na którym opierały się dane aplikacji, ma tu błąd (wcześniej, zgodnie z PN-ETSI: „Sprawdź, czy wyjście mowy zawiera informacje zgodne z napisami do nagranej treści wideo”; teraz: „Sprawdź, czy wyjście mowy zawiera równoważne informacje dla nagranej treści wideo”). W oryginale angielskim jest „equivalent information for the pre-recorded video content”, bez odniesienia do napisów."
+    ],
     "form": {
       "inputs": [
         {
