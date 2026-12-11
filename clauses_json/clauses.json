@@ -3677,15 +3677,15 @@
       "W ramach usługi udostępniany jest elektroniczny przewodnik po programach (EPG) lub cyfrowy katalog treści albo informacje o udogodnieniach dla osób z niepełnosprawnościami (na stronie, w aplikacji lub w dokumencie)."
     ],
     "procedure": [
-      "Art. 14 pkt 1 wymaga postrzegalności, funkcjonalności, zrozumiałości i kompatybilności elektronicznych przewodników po programach oraz informacji o udogodnieniach dla osób z niepełnosprawnościami. Każdą z tych czterech cech sprawdzają osobne testy, oparte na klauzulach normy EN 301 549 dla stron internetowych (C.9) i oprogramowania (C.11). Informacje o udogodnieniach sprawdza jeden test, w każdej formie, w której są podane.",
+      "Art. 14 pkt 1 wymaga postrzegalności, funkcjonalności, zrozumiałości i kompatybilności elektronicznych przewodników po programach oraz informacji o udogodnieniach dla osób z niepełnosprawnościami. Każdą z tych czterech cech sprawdzają osobne testy, oparte na klauzulach normy EN 301 549 dla stron internetowych (C.9) i oprogramowania (C.11). Informacje o udogodnieniach sprawdza jeden test: czy opis udogodnień jest podany (C.12.1.1, C.12.1.2).",
       "1. Postrzegalność: ikony udogodnień (np. „AD”, „CC”) mają nazwy czytane przez czytnik ekranu (1.1.1), a tekst przewodnika ma wystarczający kontrast (1.4.3).",
       "2. Funkcjonalność: przewodnik obsługuje się samą klawiaturą lub pilotem (2.1.1), a fokus przechodzi w logicznej kolejności (2.4.3).",
       "3. Zrozumiałość: język przewodnika jest określony tak, że czytnik ekranu używa właściwego głosu (3.1.1).",
       "4. Kompatybilność: przewodnik przekazuje czytnikowi ekranu nazwę, rolę i stan elementów (4.1.2, a w oprogramowaniu użycie usług dostępności platformy, 11.5.2.3).",
-      "5. Informacje o udogodnieniach: opis udogodnień usługi (jakie napisy, audiodeskrypcję i tłumaczenie na język migowy oferuje i jak je włączyć) jest dostępny w każdej formie, w której jest podany (C.12.1.1, C.12.1.2 oraz C.9, C.10 i C.11 w zakresie prezentacji).",
+      "5. Informacje o udogodnieniach: opis udogodnień usługi (jakie napisy, audiodeskrypcję i tłumaczenie na język migowy oferuje i jak je włączyć) jest podany (C.12.1.1, C.12.1.2).",
       "Przepis wymaga postrzegalności informacji o udogodnieniach, ale nie wymaga, żeby przewodnik je podawał ani oferował filtr programów po udogodnieniach. Gdy przewodnik takich informacji nie pokazuje, test ikon nie dotyczy. Gdy usługa nie udostępnia żadnych informacji o udogodnieniach, test informacji o udogodnieniach też nie dotyczy."
     ],
-    "evaluation": "Sprawdzenie interfejsu EPG klawiaturą, pilotem i czytnikiem ekranu oraz informacji o udogodnieniach (strona, aplikacja, dokument) czytnikiem ekranu i klawiaturą",
+    "evaluation": "Sprawdzenie interfejsu EPG klawiaturą, pilotem i czytnikiem ekranu oraz inspekcja informacji o udogodnieniach (strona, aplikacja, dokument)",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -3800,9 +3800,9 @@
       "Art. 15 ust. 1 pkt 1 lit. a wymaga, żeby usługodawca informował o warunkach niezbędnych do korzystania z pojazdów, statków i taboru przez osoby ze szczególnymi potrzebami, w tym o bieżącym stanie tych warunków. Test nie sprawdza fizycznej dostępności pojazdu, tylko to, czy pasażer dostaje rzetelną i dostępną informację.",
       "1. Warunki w pojazdach: informacja wymienia konkretne udogodnienia (np. miejsca dla osób na wózkach, rampa lub podnośnik, toaleta, zapowiedzi głosowe i wizualne) albo wprost mówi, że ich brak.",
       "2. Bieżący stan: pasażer dowiaduje się przed podróżą o zmianach (awaria urządzenia, podstawienie pojazdu bez udogodnień).",
-      "Prezentacja informacji (strona, dokument, aplikacja) podlega pełnym wymaganiom dostępności z Art. 12. Testy tego przepisu sprawdzają ją na przykładzie informacji, której dotyczy dany test."
+      "Dostępność prezentacji tej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja informacji udostępnianej przez usługodawcę oraz jej sprawdzenie czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja informacji udostępnianej przez usługodawcę",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -3832,9 +3832,9 @@
       "Art. 15 ust. 1 pkt 1 lit. b wymaga informowania o warunkach dla osób ze szczególnymi potrzebami w pomieszczeniach, budynkach i otaczającej je infrastrukturze, w tym o ich bieżącym stanie. Test nie sprawdza fizycznej dostępności budynku (to zakres prawa budowlanego), tylko to, czy pasażer dostaje rzetelną i dostępną informację. Szczegółowy zakres informacji o obiektach, o którym mówi ust. 2, sprawdzają osobne testy ust. 2.",
       "1. Warunki w obiektach: informacja o konkretnym dworcu, porcie, terminalu lub biurze obsługi wskazuje warunki dla osób ze szczególnymi potrzebami albo ich brak.",
       "2. Bieżący stan: pasażer dowiaduje się przed podróżą o aktualnych usterkach (np. winda poza działaniem, zamknięte wejście).",
-      "Prezentacja informacji (strona, dokument, aplikacja) podlega pełnym wymaganiom dostępności z Art. 12. Testy tego przepisu sprawdzają ją na przykładzie informacji, której dotyczy dany test."
+      "Dostępność prezentacji tej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja informacji o obiektach oraz jej sprawdzenie czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja informacji o obiektach",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -3865,9 +3865,9 @@
       "1. Zasady zamawiania pomocy: kanały zgłoszeń, wymagane wyprzedzenie, godziny i miejsce zgłoszenia.",
       "2. Bieżący stan: aktualna dostępność pomocy (godziny, komunikaty o czasowym braku personelu).",
       "3. Kanały zgłoszeń: oprócz rozmowy głosowej jest co najmniej jeden sposób zgłoszenia pomocy, z którego skorzysta osoba niesłysząca.",
-      "Prezentacja informacji (strona, dokument, aplikacja) podlega pełnym wymaganiom dostępności z Art. 12. Testy tego przepisu sprawdzają ją na przykładzie informacji, której dotyczy dany test."
+      "Dostępność prezentacji tej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja informacji o pomocy, sprawdzenie kanałów zgłoszeń oraz sprawdzenie czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja informacji o pomocy oraz sprawdzenie kanałów zgłoszeń",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -3903,9 +3903,9 @@
       "1. Biletomaty: informacja o udogodnieniach w biletomatach (jeżeli usługodawca je ma).",
       "2. Strona i aplikacja: informacja o współpracy sprzedaży cyfrowej z technologiami asystującymi.",
       "3. Gdy nie da się skorzystać z systemu: informacja, jak kupić bilet w inny sposób.",
-      "Prezentacja informacji (strona, dokument, aplikacja) podlega pełnym wymaganiom dostępności z Art. 12. Testy tego przepisu sprawdzają ją na przykładzie informacji, której dotyczy dany test."
+      "Dostępność prezentacji tej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja informacji o systemach sprzedaży biletów oraz jej sprawdzenie czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja informacji o systemach sprzedaży biletów",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -3942,7 +3942,7 @@
       "3. Odwołania, opóźnienia i zakłócenia: informacja o nich w kanałach cyfrowych usługodawcy.",
       "4. Komunikaty o stanie: nagłe komunikaty (np. o opóźnieniu) są odczytywane przez czytnik ekranu od razu.",
       "5. Ekrany interaktywne: informacja o podróży na interaktywnych ekranach i terminalach jest dostępna bez patrzenia i bez dotyku. Dostępność samego terminala (obsługa, wymiary, zasięg) podlega Art. 8 i 9 i jest oceniana w profilach automatów biletowych i interaktywnych terminali informacyjnych, a ten test sprawdza tylko informację o podróży na nim.",
-      "Prezentacja informacji (strona, dokument, aplikacja) podlega pełnym wymaganiom dostępności z Art. 12. Testy tego przepisu sprawdzają ją na przykładzie informacji, której dotyczy dany test."
+      "Dostępność prezentacji pozostałej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj. Wyjątek to punkty 4 i 5, które sprawdzasz tutaj."
     ],
     "evaluation": "Inspekcja systemów informacji pasażerskiej oraz sprawdzenie czytnikiem ekranu i klawiaturą",
     "checklist": [
@@ -3994,9 +3994,9 @@
       "5. Ewakuacja lub uratowanie osób ze szczególnymi potrzebami (Art. 6 pkt 1 lit. e).",
       "6. Środki wspierające komunikowanie się (Art. 6 pkt 3 lit. a).",
       "7. Urządzenia dla osób słabosłyszących (Art. 6 pkt 3 lit. b).",
-      "8. Prezentacja opisu obiektu w każdej formie (strona, dokument, aplikacja)."
+      "Dostępność prezentacji opisu obiektu (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja opisów obiektów udostępnianych podróżnym oraz sprawdzenie ich czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja opisów obiektów udostępnianych podróżnym",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -4051,10 +4051,10 @@
       "Art. 15 ust. 2 pkt 2 wymaga, żeby informacja o obiektach zawierała w szczególności informacje o spełnianiu wymagań z Art. 5 ust. 1 pkt 1 lit. d oraz pkt 4 ustawy z dnia 7 lipca 1994 r. Prawo budowlane. Test nie sprawdza fizycznej dostępności budynku (to zakres prawa budowlanego), tylko to, czy opis obiektu podaje te informacje. Norma nie ma klauzuli o treści takiej informacji, więc testy opierają się na zapisach ustawy.",
       "1. Bezpieczeństwo użytkowania i dostępność obiektu (Art. 5 ust. 1 pkt 1 lit. d Prawa budowlanego).",
       "2. Niezbędne warunki korzystania z obiektu przez osoby niepełnosprawne (Art. 5 ust. 1 pkt 4 Prawa budowlanego).",
-      "3. Prezentacja opisu obiektu w każdej formie (strona, dokument, aplikacja).",
-      "Ewakuacja i uratowanie osób ze szczególnymi potrzebami (Art. 6 pkt 1 lit. e ustawy z 2019 r.) należą do informacji, o której mówi ust. 2 pkt 1."
+      "Ewakuacja i uratowanie osób ze szczególnymi potrzebami (Art. 6 pkt 1 lit. e ustawy z 2019 r.) należą do informacji, o której mówi ust. 2 pkt 1.",
+      "Dostępność prezentacji opisu obiektu (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj."
     ],
-    "evaluation": "Inspekcja opisów obiektów udostępnianych podróżnym oraz sprawdzenie ich czytnikiem ekranu i klawiaturą",
+    "evaluation": "Inspekcja opisów obiektów udostępnianych podróżnym",
     "checklist": [
       "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
       {
@@ -4619,13 +4619,12 @@
      "W ofercie są produkty lub usługi objęte zakresem ustawy (np. konsumenckie systemy sprzętu komputerowego ogólnego przeznaczenia, czytniki książek elektronicznych, usługi telekomunikacyjne), a obowiązany do tego podmiot gospodarczy podał informacje o ich dostępności. Jeżeli takich informacji nie podał, wymaganie nie dotyczy."
    ],
    "procedure": [
-     "Art. 18 pkt 1 wymaga, aby sklep udzielał informacji o spełnianiu wymagań dostępności przez oferowane produkty i usługi, jeżeli te informacje podał obowiązany do tego podmiot gospodarczy (np. producent). Sklep jest przekaźnikiem: nie tworzy tych informacji, tylko udostępnia je w ofercie i nie zmienia ich sensu. Dostępność całego sklepu podlega pełnym wymaganiom z Art. 12 i jest sprawdzana tam, a testy dotyczą informacji o produkcie.",
+     "Art. 18 pkt 1 wymaga, aby sklep udzielał informacji o spełnianiu wymagań dostępności przez oferowane produkty i usługi, jeżeli te informacje podał obowiązany do tego podmiot gospodarczy (np. producent). Sklep jest przekaźnikiem: nie tworzy tych informacji, tylko udostępnia je w ofercie i nie zmienia ich sensu. Dostępność całego sklepu podlega pełnym wymaganiom z Art. 12 i jest sprawdzana tam, a testy dotyczą informacji o produkcie. Dostępność prezentacji tej informacji (klauzule C.9, C.10 i C.11 z mapowania) oceniasz w Art. 12 ust. 2 pkt 2, a nie tutaj.",
      "1. Obecność: informacja podana przez producenta jest w ofercie, np. na karcie produktu, w specyfikacji albo w dokumencie do pobrania.",
-     "2. Dostępność przekazanej informacji: informacja jest dostępna w każdej formie, w której sklep ją podaje (strona, dokument, aplikacja), zgodnie z C.9, C.10 i C.11 w zakresie jej prezentacji, a dokumentacja w formie elektronicznej spełnia C.12.1.2.",
-     "3. Rzetelność i kompletność: informacja w ofercie zawiera wykaz funkcji dostępności i objaśnienia ich użycia w zakresie, w jakim podał je producent (wzorzec z C.12.1.1), a sklep nie pomija ostrzeżeń ani ograniczeń.",
+     "2. Rzetelność i kompletność: informacja w ofercie zawiera wykaz funkcji dostępności i objaśnienia ich użycia w zakresie, w jakim podał je producent (wzorzec z C.12.1.1), a sklep nie pomija ostrzeżeń ani ograniczeń.",
      "Klauzule C.12.1.* dotyczą dokumentacji dostarczanej z produktem, więc służą tu jako wzorzec treści i formy informacji, a testy są operacjonalizacją zapisów ustawy."
    ],
-   "evaluation": "Przegląd kart produktów i dokumentacji w ofercie, porównanie z informacją producenta oraz sprawdzenie dostępności przekazanej informacji klawiaturą i czytnikiem ekranu",
+   "evaluation": "Przegląd kart produktów i dokumentacji w ofercie oraz porównanie z informacją producenta",
    "checklist": [
      "**Dostępność informacji:** w tym wymaganiu oceniasz treść informacji, a nie jej dostępność. Dostępność informacji udostępnionej jako strona internetowa, dokument elektroniczny (np. PDF, DOCX) albo ekran aplikacji oceniasz w wymaganiu Art. 12 ust. 2 pkt 2 ustawy, w postaci, w jakiej usługodawca ją udostępnił.",
      {
