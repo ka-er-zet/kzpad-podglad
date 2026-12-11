@@ -2178,7 +2178,7 @@ h2.hero-card-title {
 
 .browser-category-icon {
     margin-bottom: 0.25rem;
-    color: var(--secondary);
+    color: var(--primary);
 }
 
 .browser-category-icon i {
