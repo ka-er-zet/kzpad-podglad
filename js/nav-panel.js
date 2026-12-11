@@ -130,7 +130,6 @@
                     ${item('new', 'file-plus-2', 'Nowy arkusz oceny')}
                     ${item('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
                     ${item('browse', 'library-big', browseLabel())}
-                    ${item('manual', 'book-open', manualLabel())}
                 </ul>`)}
                 <div id="np-drafts-slot"></div>
                 <div id="np-sheet-slot"></div>
@@ -138,6 +137,7 @@
                 <div id="np-manual-slot"></div>
             </div>
             <ul class="np-list np-foot">
+                ${item('manual', 'book-open', manualLabel())}
                 ${item('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${item('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
@@ -301,7 +301,6 @@
                 ${railBtn('new', 'file-plus-2', 'Nowy arkusz oceny')}
                 ${railBtn('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
                 ${railBtn('browse', 'library-big', browseLabel())}
-                ${railBtn('manual', 'book-open', manualLabel())}
             </ul>
             <ul class="np-rail-list" data-rail-group="manual">
                 ${railBtn('mtoc', 'list-tree', 'Spis instrukcji', ' aria-controls="np-panel"')}
@@ -321,6 +320,7 @@
                 ${railBtn('json', 'save', 'Zapisz plik JSON (Ctrl+S)')}
             </ul>
             <ul class="np-rail-list np-rail-foot">
+                ${railBtn('manual', 'book-open', manualLabel())}
                 ${railBtn('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${railBtn('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
