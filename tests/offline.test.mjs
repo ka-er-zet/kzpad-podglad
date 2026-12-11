@@ -60,6 +60,6 @@ test('kolejne wejścia online nie dokładają do pamięci podręcznej kopii plik
         }
         return n;
     });
-    assert.ok(jsonEntries <= 4, `w pamięci podręcznej ${jsonEntries} wpisów plików z clauses_json (oczekiwane ≤ 4)`);
+    assert.ok(jsonEntries <= 5, `w pamięci podręcznej ${jsonEntries} wpisów plików z clauses_json (oczekiwane ≤ 5: clauses, mapping, summaries, glossary, instrukcja)`);
     } finally { await ctx.close(); await stop(server); }
 });

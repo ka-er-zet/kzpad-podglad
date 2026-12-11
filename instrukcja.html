@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrukcja użytkownika OZ-PAD</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="stylesheet" href="css/pico.min.css">
+    <link rel="stylesheet" href="css/wizard.css">
+    <link rel="stylesheet" href="css/instrukcja.css">
+    <script src="js/lucide.min.js"></script>
+    <script src="js/jszip.min.js"></script>
+    <script src="js/version.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <a href="#main-content" class="skip-link" aria-label="Pomiń nawigację do treści głównej">Pomiń nawigację</a>
+        <div class="header-content">
+            <a href="index.html" class="header-icon-container" aria-label="Strona główna aplikacji OZ-PAD">
+                <img src="img/eaa.svg" class="app-logo-svg" alt="" aria-hidden="true" />
+            </a>
+            <div>
+                <strong class="header-title">OZ-PAD</strong>
+            </div>
+        </div>
+        <nav class="header-actions" aria-label="Menu strony">
+            <button type="button" class="outline secondary icon-btn theme-toggle" id="inst-theme" aria-label="Zmień motyw" title="Zmień motyw">
+                <i id="inst-theme-icon" data-lucide="moon" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container inst-main" id="main-content">
+        <div id="inst-status" class="sr-only" role="status" aria-live="polite"></div>
+        <div id="inst-root">
+            <p>Ładowanie instrukcji…</p>
+        </div>
+    </main>
+
+    <script src="js/instrukcja.js"></script>
+</body>
+</html>

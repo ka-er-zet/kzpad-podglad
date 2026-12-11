@@ -132,6 +132,7 @@
                 <div id="np-browse-slot"></div>
             </div>
             <ul class="np-list np-foot">
+                ${item('manual', 'book-open', 'Instrukcja użytkownika (nowa karta)')}
                 ${item('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${item('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
@@ -311,6 +312,7 @@
                 ${railBtn('json', 'save', 'Zapisz plik JSON (Ctrl+S)')}
             </ul>
             <ul class="np-rail-list np-rail-foot">
+                ${railBtn('manual', 'book-open', 'Instrukcja użytkownika (nowa karta)')}
                 ${railBtn('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${railBtn('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
@@ -525,6 +527,7 @@
         forcedView = null;
         switch (act) {
             case 'glossary': click('btn-show-glossary'); break;
+            case 'manual': window.open('instrukcja.html', '_blank', 'noopener'); break;
             case 'theme': if (window.utils && window.utils.toggleTheme) window.utils.toggleTheme(); break;
             case 'new': click('hero-new-audit'); break;
             case 'load': click('wizard-file-input'); break;
