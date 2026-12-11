@@ -105,7 +105,7 @@ Narzędzie pozwala na eksport dokumentacji. Nazwy plików mają postać `[typ]_[
 ##### Po wygenerowaniu podsumowania
 Grupa **Podsumowanie oceny** w panelu (oraz przyciski pod podsumowaniem):
 
-*   **Plik Excel (.xlsx)**: ocena z podsumowaniem, z podziałem na wymagania dostępności (Art. 7–21) i obowiązki informacyjne (Art. 22, 23, 24, 26, 32, 33) oraz sekcją Art. 19.
+*   **Plik Excel (.xlsx)**: ocena z podsumowaniem, z podziałem na wymagania dostępności (Art. 7–19) i obowiązki informacyjne (Art. 22, 23, 24, 26, 32, 33) oraz sekcją Art. 19.
 *   **Plik tekstowy (.odt)**: podsumowanie opisowe generowane na podstawie oceny zgodności.
 *   **Plik techniczny (.json)**: pozwalający na późniejsze wczytanie audytu w narzędziu i edytowanie odpowiedzi i komentarzy.
 

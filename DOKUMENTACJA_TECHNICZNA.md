@@ -55,7 +55,7 @@ Moduł edytora (`editor.js`) pracuje niezależnie od modułu oceny. Wczytuje pli
 ### Reguły oceny w `wizard.js`
 
 *   **Ocena proponowana** wynika z testów jednostkowych. Wybór innej oceny to **rozbieżność**: wymaga uzasadnienia w komentarzu (błąd po opuszczeniu pola; „Generuj podsumowanie” przenosi do pierwszego błędu). Rozbieżności trafiają do podsumowania, XLSX i ODT.
-*   **Kategorie w podsumowaniu** wynikają z numeru artykułu: Art. 7–21 to `accessibility_requirements`, Art. 22, 23, 24, 26, 32, 33 to `service_provider_obligations` (art. 22 jest obowiązkiem podmiotu gospodarczego, art. 43 ustawy).
+*   **Kategorie w podsumowaniu** wynikają z numeru artykułu: Art. 7–19 to `accessibility_requirements` (Art. 20 i 21 nie są oceniane: to domniemanie zgodności i wyłączenia), Art. 22, 23, 24, 26, 32, 33 to `service_provider_obligations` (art. 22 jest obowiązkiem podmiotu gospodarczego, art. 43 ustawy).
 *   **Art. 19** (kryteria funkcjonalne) włącza przełącznik w arkuszu; gdy jest wyłączony, wymagania z kontenerów `data-art19-container` nie wchodzą do postępu, podsumowania ani raportów. Excel ma osobną sekcję Art. 19.
 *   **Pusty arkusz Excel**: `downloadWizardSpreadsheet(false, { blank: true })`; nazwa pliku z końcówką `_do-wypelnienia`.
 *   **Indeks wyszukiwania** budowany jest przy pierwszym użyciu przeglądarki wymagań, osobno dla widoku prawnego i technicznego, z dokumentów: kod, tytuł, kategoria, kody normy z mapowania i pełna treść klauzuli.
@@ -368,7 +368,7 @@ npm test                          # node --test tests/*.test.mjs
 | `header.test.mjs` | zachowanie nagłówka na telefonie i od 768 px |
 | `search.test.mjs` | stemmer, tokenizacja, wyszukiwanie |
 | `discrepancy.test.mjs` | rozbieżności z oceną proponowaną, uzasadnienie, podsumowanie i eksporty |
-| `summary-category.test.mjs` | Art. 22 w obowiązkach, Art. 7–21 w wymaganiach dostępności |
+| `summary-category.test.mjs` | Art. 22 w obowiązkach, Art. 7–19 w wymaganiach dostępności |
 | `summary-escaping.test.mjs` | ucieczka HTML w komentarzach i nazwie produktu |
 | `markdown.test.mjs` | struktura list (WCAG 1.3.1), w tym dane aplikacji |
 | `modal.test.mjs` | okna: pułapka fokusu, blokada przewijania, powrót fokusu |

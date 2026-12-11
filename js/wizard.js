@@ -1496,7 +1496,7 @@ function getAssessmentSummaryData() {
         let itemCategory = '';
         // Art. 22 (usługi wsparcia) jest obowiązkiem podmiotu gospodarczego, nie wymaganiem dostępności:
         // art. 43 ustawy wymienia go wśród obowiązków podlegających kontroli (art. 22, 23, 24, …).
-        if (artNum >= 7 && artNum <= 21) itemCategory = 'accessibility_requirements';
+        if (artNum >= 7 && artNum <= 19) itemCategory = 'accessibility_requirements';
         else if ([22, 23, 24, 26, 32, 33].includes(artNum)) itemCategory = 'service_provider_obligations';
 
         // Obiekt pomocniczy dla linku i danych
@@ -1763,7 +1763,7 @@ function generateDescriptiveSummary(isInitial = false, userInitiated = false) {
             return catHtml;
         };
 
-        html += renderCategorySection('Wymagania dostępności (Art. 7–21)', {
+        html += renderCategorySection('Wymagania dostępności (Art. 7–19)', {
             failures: filterByCat(failures, 'accessibility_requirements'),
             passed: filterByCat(passed, 'accessibility_requirements'),
             inapplicable: filterByCat(inapplicable, 'accessibility_requirements'),
