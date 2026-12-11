@@ -2092,10 +2092,9 @@ h2.hero-card-title {
 }
 
 .browser-category-grid {
-    /* Jedna kolumna: wiersze z ikoną po lewej i tytułem wyrównanym do lewej */
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.625rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
     align-items: stretch;
     list-style: none !important;
     padding: 0 !important;
@@ -2112,19 +2111,31 @@ h2.hero-card-title {
     content: none !important;
 }
 
+@media (max-width: 900px) {
+    .browser-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .browser-category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .browser-category-card {
     background: var(--card-background-color);
-    padding: 0.875rem 1.25rem;
+    padding: 1.25rem 1rem;
     border-radius: 0.75rem;
     border: 1px solid var(--secondary-border-color);
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
-    text-align: left;
+    text-align: center;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    gap: 1rem;
+    gap: 0.25rem;
     height: 100%;
     width: 100%;
     margin: 0 !important;
@@ -2145,14 +2156,14 @@ h2.hero-card-title {
 
 .browser-category-card:hover,
 .browser-category-card:focus {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     color: var(--primary);
     text-decoration: none !important;
 }
 
 .browser-category-card .browser-category-name {
-    margin: 0;
+    margin: 0.5rem 0 0.25rem 0;
     font-size: 1.1rem;
     line-height: 1.3;
     font-weight: 600;
@@ -2166,14 +2177,13 @@ h2.hero-card-title {
 }
 
 .browser-category-icon {
-    flex: 0 0 auto;
-    display: flex;
+    margin-bottom: 0.25rem;
     color: var(--primary);
 }
 
 .browser-category-icon i {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
 }
 
 .browser-breadcrumbs {
