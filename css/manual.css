@@ -1,0 +1,29 @@
+/* Widok instrukcji użytkownika (#manual-section w index.html); treść renderuje js/manual.js */
+#manual-section { max-width: 1200px; margin: 0 auto; }
+.manual-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--muted-border-color, rgba(65, 84, 98, 0.18)); }
+.manual-header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; outline: none; }
+.manual-subtitle { margin: 0 0 1.25rem; }
+.manual-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.manual-toolbar button { margin: 0; width: auto; display: inline-flex; align-items: center; gap: 0.5rem; }
+.manual-toc h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.manual-toc { display: block; margin: 0 0 2rem; }
+.manual-toc ol { display: block; margin: 0; padding: 0 0 0 2rem; list-style: decimal; }
+.manual-toc ol li { display: list-item; list-style: decimal; padding: 0; margin: 0 0 0.35rem; white-space: normal; }
+.manual-toc ol li a { display: inline; padding: 0; }
+/* W karcie instrukcji spis jest w panelu bocznym, więc na stronie go nie powtarzamy */
+body.np-manual-mode .manual-toc { display: none; }
+.manual-body { max-width: 46rem; }
+.manual-chapter { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+.manual-chapter h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.manual-chapter h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+.manual-chapter ul, .manual-chapter ol { margin-bottom: 1rem; }
+.manual-chapter li { margin-bottom: 0.4rem; }
+.manual-chapter kbd { white-space: nowrap; }
+.manual-note { margin: 1rem 0; padding: 0.75rem 1rem; border-inline-start: 0.3rem solid var(--primary); background: var(--card-background-color); border-radius: 0 var(--border-radius, 0.25rem) var(--border-radius, 0.25rem) 0; }
+.manual-note p { margin: 0; }
+@media print {
+    .app-header, .np-panel, .np-rail, .np-backdrop, .app-footer, .manual-toolbar, .manual-toc, #manual-back-to-sheet { display: none !important; }
+    body, main, #manual-section { margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; max-width: none !important; }
+    .manual-body { max-width: none; }
+    .manual-chapter h2, .manual-chapter h3 { break-after: avoid; }
+}

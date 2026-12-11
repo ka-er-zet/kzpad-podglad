@@ -229,15 +229,23 @@ body:not(.np-wide).np-open { overflow: hidden; }
 body[data-np-view="start"] #setup-section,
 body[data-np-view="start"] #resultsArea,
 body[data-np-view="start"] #browser-section,
+body[data-np-view="start"] #manual-section,
 body[data-np-view="new"] #hero-section,
 body[data-np-view="new"] #resultsArea,
 body[data-np-view="new"] #browser-section,
+body[data-np-view="new"] #manual-section,
 body[data-np-view="sheet"] #hero-section,
 body[data-np-view="sheet"] #setup-section,
 body[data-np-view="sheet"] #browser-section,
+body[data-np-view="sheet"] #manual-section,
 body[data-np-view="browser"] #hero-section,
 body[data-np-view="browser"] #setup-section,
-body[data-np-view="browser"] #resultsArea { display: none !important; }
+body[data-np-view="browser"] #manual-section,
+body[data-np-view="browser"] #resultsArea,
+body[data-np-view="manual"] #hero-section,
+body[data-np-view="manual"] #setup-section,
+body[data-np-view="manual"] #browser-section,
+body[data-np-view="manual"] #resultsArea { display: none !important; }
 
 /* Bieżący widok w menu */
 .np-item[aria-current="page"] { box-shadow: inset 2px 0 0 var(--primary); border-radius: 0; font-weight: 600; }
@@ -467,6 +475,10 @@ body.np-railmode.np-peek { overflow: hidden; }
 /* ---------- Karta przeglądarki wymagań: spis kategorii / wymagań zamiast akcji arkusza ---------- */
 body:not(.np-browse-mode) #np-browse-slot,
 body:not(.np-browse-mode) [data-rail-group="browse"] { display: none !important; }
+body:not(.np-manual-mode) #np-manual-slot,
+body:not(.np-manual-mode) [data-rail-group="manual"],
+body.np-manual-mode #np-browse-slot,
+body.np-manual-mode [data-rail-group="browse"] { display: none !important; }
 body.np-browse-mode [data-group="main"],
 body.np-browse-mode #np-drafts-slot,
 body.np-browse-mode #np-sheet-slot,

@@ -22,6 +22,7 @@
     <script src="js/session.js"></script>
     <link rel="stylesheet" href="css/wizard.css">
     <link rel="stylesheet" href="css/nav-panel.css">
+    <link rel="stylesheet" href="css/manual.css">
     <style>
         /* Stylizacja przycisku zamknięcia (x) na wzór Edytora */
         dialog article .close {
@@ -141,6 +142,18 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="#" class="hero-card" id="hero-open-manual">
+                        <span class="hero-card-icon" aria-hidden="true">
+                            <i data-lucide="book-open" aria-hidden="true"></i>
+                        </span>
+                        <span class="hero-card-content">
+                            <p class="hero-card-title">Instrukcja użytkownika</p>
+                            <p>Dowiedz się, jak przeprowadzić ocenę, zapisać pracę i pobrać wynik. Otwiera się w nowej karcie.</p>
+                        </span>
+                    </a>
+                </li>
+
                 <!-- Kopie robocze ocen (autozapis): rozwijany kafelek z listą w środku; ukryty, gdy nie ma kopii (js/session.js) -->
                 <li id="drafts-section" class="drafts-card hidden">
                     <h2 class="drafts-heading">
@@ -204,6 +217,24 @@
             <div id="browser-requirements-list" class="browser-requirements-list hidden">
                 <!-- Karty wymagań renderowane dynamicznie -->
             </div>
+        </section>
+
+        <!-- Instrukcja użytkownika (ukryta na starcie; treść z clauses_json/instrukcja.json renderuje js/manual.js) -->
+        <section id="manual-section" class="hidden" aria-labelledby="manual-title">
+            <header class="manual-header">
+                <button type="button" id="manual-back-to-sheet" class="outline secondary hidden"><span aria-hidden="true">&larr;</span> Wróć do arkusza oceny</button>
+                <h1 id="manual-title" tabindex="-1">Instrukcja użytkownika</h1>
+                <p id="manual-subtitle" class="manual-subtitle"></p>
+                <div class="manual-toolbar">
+                    <button type="button" id="manual-odt"><i data-lucide="file-text" aria-hidden="true"></i> Pobierz instrukcję (ODT)</button>
+                    <button type="button" id="manual-print" class="outline"><i data-lucide="printer" aria-hidden="true"></i> Drukuj lub zapisz jako PDF</button>
+                </div>
+            </header>
+            <nav id="manual-toc" class="manual-toc" aria-labelledby="manual-toc-h">
+                <h2 id="manual-toc-h">Spis rozdziałów</h2>
+                <ol id="manual-toc-list"></ol>
+            </nav>
+            <div id="manual-body" class="manual-body"><p>Ładowanie instrukcji…</p></div>
         </section>
 
         <!-- Konfiguracja (ukryta na starcie) -->
@@ -337,6 +368,7 @@
 
     <script src="js/minisearch.js"></script>
     <script src="js/search.js"></script>
+    <script src="js/manual.js" defer></script>
     <script src="js/wizard.js" defer></script>
     <script src="js/nav-panel.js" defer></script>
 </body>

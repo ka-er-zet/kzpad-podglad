@@ -1,40 +1,18 @@
 /**
- * Strona instrukcji użytkownika: treść jest w clauses_json/instrukcja.json (jedno źródło dla strony i pliku ODT).
- * Znaczniki w tekście: **pogrubienie**, [[klawisz]]. Bloki: p, h3, ol, ul, note.
+ * Widok instrukcji użytkownika (#manual-section w index.html). Treść jest w clauses_json/instrukcja.json
+ * (jedno źródło dla widoku, pliku ODT i wydruku). Znaczniki w tekście: **pogrubienie**, [[klawisz]].
+ * Bloki: p, h3, ol, ul, note. Spis rozdziałów w panelu bocznym buduje nav-panel.js z nagłówków .manual-chapter.
  */
 (function () {
     'use strict';
 
-    const root = document.getElementById('inst-root');
-    const status = document.getElementById('inst-status');
-    let docData = null;
+    let docData = null, loading = null;
 
-    // ---- motyw (te same klucze co w aplikacji) ---------------------------------------------------------
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const icon = document.getElementById('inst-theme-icon');
-        if (icon) { icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon'); if (window.lucide) lucide.createIcons(); }
-        const btn = document.getElementById('inst-theme');
-        if (btn) {
-            const label = theme === 'dark' ? 'Przełącz na motyw jasny' : 'Przełącz na motyw ciemny';
-            btn.setAttribute('aria-label', label); btn.title = label;
-        }
-    }
-    function initTheme() {
-        let saved = null;
-        try { saved = localStorage.getItem('theme'); } catch (e) { /* brak dostępu do pamięci przeglądarki */ }
-        const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        applyTheme(saved || (dark ? 'dark' : 'light'));
-        document.getElementById('inst-theme').addEventListener('click', () => {
-            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            try { localStorage.setItem('theme', next); } catch (e) { /* ignoruj */ }
-            applyTheme(next);
-            say(next === 'dark' ? 'Ustawiono motyw ciemny.' : 'Ustawiono motyw jasny.');
-        });
-    }
     function say(text) {
-        status.textContent = '';
-        requestAnimationFrame(() => { status.textContent = text; });
+        const st = document.getElementById('status-message');
+        if (!st) return;
+        st.textContent = '';
+        requestAnimationFrame(() => { st.textContent = text; });
     }
 
     // ---- inline -----------------------------------------------------------------------------------------
@@ -56,50 +34,43 @@
         return tokens(text).map(k => k.t === 'b' ? `<strong>${esc(k.s)}</strong>` : k.t === 'kbd' ? `<kbd>${esc(k.s)}</kbd>` : esc(k.s)).join('');
     }
 
-    // ---- strona -----------------------------------------------------------------------------------------
+    // ---- widok --------------------------------------------------------------------------------------------
     function blockHtml(b) {
         switch (b.t) {
             case 'p': return `<p>${toHtml(b.x)}</p>`;
             case 'h3': return `<h3>${esc(b.x)}</h3>`;
             case 'ol': return `<ol>${b.items.map(i => `<li>${toHtml(i)}</li>`).join('')}</ol>`;
             case 'ul': return `<ul>${b.items.map(i => `<li>${toHtml(i)}</li>`).join('')}</ul>`;
-            case 'note': return `<div class="inst-note" role="note"><p><strong>Uwaga.</strong> ${toHtml(b.x)}</p></div>`;
+            case 'note': return `<div class="manual-note" role="note"><p><strong>Uwaga.</strong> ${toHtml(b.x)}</p></div>`;
             default: return '';
         }
     }
+    const chapterId = (c) => `manual-ch-${c.id}`;
     function render(d) {
         const ver = (self.APP_VERSION || '').toString();
-        const toc = d.chapters.map(c => `<li><a href="#${esc(c.id)}">${esc(c.title)}</a></li>`).join('');
-        const chapters = d.chapters.map((c, i) =>
-            `<section class="inst-chapter" id="${esc(c.id)}" aria-labelledby="${esc(c.id)}-h"><h2 id="${esc(c.id)}-h" tabindex="-1">${i + 1}. ${esc(c.title)}</h2>${c.blocks.map(blockHtml).join('')}</section>`
-        ).join('');
-        root.innerHTML = `
-            <div class="inst-head">
-                <h1 id="inst-title" tabindex="-1">${esc(d.title)}</h1>
-                <p class="inst-subtitle">${esc(d.subtitle)}</p>
-                ${ver ? `<p class="inst-version">Dotyczy wersji aplikacji ${esc(ver)}.</p>` : ''}
-            </div>
-            <div class="inst-toolbar">
-                <button type="button" id="inst-odt"><i data-lucide="file-text" aria-hidden="true"></i> Pobierz instrukcję (ODT)</button>
-                <button type="button" id="inst-print" class="outline"><i data-lucide="printer" aria-hidden="true"></i> Drukuj lub zapisz jako PDF</button>
-            </div>
-            <div class="inst-layout">
-                <nav class="inst-toc" aria-labelledby="inst-toc-h"><h2 id="inst-toc-h">Spis rozdziałów</h2><ol>${toc}</ol></nav>
-                <div class="inst-body">${chapters}</div>
-            </div>`;
-        document.getElementById('inst-odt').addEventListener('click', downloadOdt);
-        document.getElementById('inst-print').addEventListener('click', () => window.print());
-        // Po przejściu do rozdziału z nawigacji fokus trafia na jego nagłówek
-        root.querySelectorAll('.inst-toc a').forEach(a => a.addEventListener('click', () => {
-            const h = document.getElementById(a.getAttribute('href').slice(1) + '-h');
-            if (h) setTimeout(() => h.focus({ preventScroll: true }), 0);
-        }));
-        if (window.lucide) lucide.createIcons();
-        document.title = `${d.title} – OZ-PAD`;
-        if (location.hash) {
-            const t = document.getElementById(location.hash.slice(1));
-            if (t) t.scrollIntoView();
+        const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+        const sub = document.getElementById('manual-subtitle');
+        if (sub) sub.textContent = d.subtitle.replace(/\.?$/, '.') + (ver ? ` Dotyczy wersji aplikacji ${ver}.` : '');
+        set('manual-toc-list', d.chapters.map(c => `<li><a href="#${esc(chapterId(c))}" data-mtarget="${esc(chapterId(c))}">${esc(c.title)}</a></li>`).join(''));
+        set('manual-body', d.chapters.map((c, i) =>
+            `<section class="manual-chapter" id="${esc(chapterId(c))}" aria-labelledby="${esc(chapterId(c))}-h" data-mtitle="${esc(c.title)}"><h2 id="${esc(chapterId(c))}-h" tabindex="-1">${i + 1}. ${esc(c.title)}</h2>${c.blocks.map(blockHtml).join('')}</section>`
+        ).join(''));
+    }
+    /** Wczytuje i wyświetla treść (raz). Zwraca dane instrukcji. */
+    function init() {
+        if (docData) return Promise.resolve(docData);
+        if (!loading) {
+            loading = fetch('clauses_json/instrukcja.json', { cache: 'no-cache' })
+                .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(d => { docData = d; render(d); return d; })
+                .catch(e => {
+                    loading = null;
+                    const body = document.getElementById('manual-body');
+                    if (body) body.innerHTML = '<p role="alert">Nie udało się wczytać instrukcji. Odśwież stronę i spróbuj ponownie.</p>';
+                    throw e;
+                });
         }
+        return loading;
     }
 
     // ---- ODT --------------------------------------------------------------------------------------------
@@ -170,9 +141,8 @@
         return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.oasis.opendocument.text' });
     }
     async function downloadOdt() {
-        if (!docData) return;
         try {
-            const blob = await buildOdt(docData);
+            const blob = await buildOdt(await init());
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             const ver = (self.APP_VERSION || '').toString().replace(/[^0-9a-z.]/gi, '');
@@ -185,12 +155,12 @@
             say('Nie udało się utworzyć pliku ODT.');
         }
     }
-    window.__instrukcjaBuildOdt = buildOdt;   // do testów
 
-    // ---- start ------------------------------------------------------------------------------------------
-    initTheme();
-    fetch('clauses_json/instrukcja.json', { cache: 'no-cache' })
-        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(d => { docData = d; render(d); })
-        .catch(() => { root.innerHTML = '<p role="alert">Nie udało się wczytać instrukcji. Odśwież stronę albo wróć do <a href="index.html">aplikacji</a>.</p>'; });
+    // ---- start --------------------------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+        const odt = document.getElementById('manual-odt'), pr = document.getElementById('manual-print');
+        if (odt) odt.addEventListener('click', downloadOdt);
+        if (pr) pr.addEventListener('click', () => window.print());
+    });
+    window.Manual = { init, downloadOdt, print: () => window.print(), isLoaded: () => !!docData, buildOdt };
 })();

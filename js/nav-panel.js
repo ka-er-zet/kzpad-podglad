@@ -40,6 +40,7 @@
     const RAIL = window.matchMedia('(min-width: 768px) and (min-height: 501px)');
     const LOGO_SEL = '#app-logo, .np-brand-link, .np-rail-logo';
     const BROWSER_TAB = 'ozpad-wymagania';   // nazwa karty przeglądarki wymagań (jak w wizard.js)
+    const MANUAL_TAB = 'ozpad-instrukcja';   // nazwa karty instrukcji użytkownika (jak w wizard.js)
     const LS_PANEL = 'oz-pad:panel-collapsed';
     const LS_GROUPS = 'oz-pad:panel-groups';
 
@@ -52,6 +53,8 @@
 
     // Karta przeglądarki wymagań (otwarta z aplikacji): panel pokazuje spis przeglądarki zamiast akcji arkusza
     const browseMode = () => document.body.classList.contains('np-browse-mode');
+    // Karta instrukcji: ten sam tryb karty (np-browse-mode), ale spis w panelu to rozdziały instrukcji, a nie kategorie wymagań
+    const manualMode = () => document.body.classList.contains('np-manual-mode');
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -86,6 +89,7 @@
 
     // W karcie przeglądarki wymagań przycisk niczego nowego nie otwiera, więc nie obiecuje nowej karty
     const browseLabel = () => (window.name === 'ozpad-wymagania' ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowa karta)');
+    const manualLabel = () => (window.name === 'ozpad-instrukcja' ? 'Instrukcja użytkownika' : 'Instrukcja użytkownika (nowa karta)');
 
     function item(act, icon, label, extra = '') {
         return `<li><button type="button" class="np-item" data-act="${act}"${extra}><i data-lucide="${icon}" aria-hidden="true"></i><span>${label}</span></button></li>`;
@@ -126,13 +130,14 @@
                     ${item('new', 'file-plus-2', 'Nowy arkusz oceny')}
                     ${item('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
                     ${item('browse', 'library-big', browseLabel())}
+                    ${item('manual', 'book-open', manualLabel())}
                 </ul>`)}
                 <div id="np-drafts-slot"></div>
                 <div id="np-sheet-slot"></div>
                 <div id="np-browse-slot"></div>
+                <div id="np-manual-slot"></div>
             </div>
             <ul class="np-list np-foot">
-                ${item('manual', 'book-open', 'Instrukcja użytkownika (nowa karta)')}
                 ${item('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${item('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
@@ -296,6 +301,10 @@
                 ${railBtn('new', 'file-plus-2', 'Nowy arkusz oceny')}
                 ${railBtn('load', 'upload', 'Wczytaj zapisany stan (JSON)')}
                 ${railBtn('browse', 'library-big', browseLabel())}
+                ${railBtn('manual', 'book-open', manualLabel())}
+            </ul>
+            <ul class="np-rail-list" data-rail-group="manual">
+                ${railBtn('mtoc', 'list-tree', 'Spis instrukcji', ' aria-controls="np-panel"')}
             </ul>
             <ul class="np-rail-list" data-rail-group="browse">
                 ${railBtn('bsearch', 'search', 'Wyszukaj wymaganie')}
@@ -312,7 +321,6 @@
                 ${railBtn('json', 'save', 'Zapisz plik JSON (Ctrl+S)')}
             </ul>
             <ul class="np-rail-list np-rail-foot">
-                ${railBtn('manual', 'book-open', 'Instrukcja użytkownika (nowa karta)')}
                 ${railBtn('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
                 ${railBtn('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
@@ -363,7 +371,7 @@
         }
         const v = document.body.dataset.npView;
         $$('[data-rail]', rail).forEach(b => b.removeAttribute('aria-current'));
-        const cur = rail.querySelector(`[data-rail="${({ new: 'new', browser: 'browse' })[v] || '-'}"]`);
+        const cur = rail.querySelector(`[data-rail="${({ new: 'new', browser: 'browse', manual: 'manual' })[v] || '-'}"]`);
         if (cur) cur.setAttribute('aria-current', 'page');
     }
 
@@ -377,7 +385,7 @@
             setOpen(true, true); const c = panel.querySelector('.np-collapse'); if (c) c.focus(); return;
         }
         if (k === 'bsearch') { focusBrowseSearch(); return; }
-        if (k === 'drafts' || k === 'sheet' || k === 'toc' || k === 'btoc') { openAt(k, btn); return; }
+        if (k === 'drafts' || k === 'sheet' || k === 'toc' || k === 'btoc' || k === 'mtoc') { openAt(k, btn); return; }
         runAct(k);
     }
 
@@ -408,7 +416,14 @@
     /** Rozwija odpowiednią grupę panelu, ustawia przewijanie i zwraca element, który dostanie fokus. */
     function panelTarget(where) {
         let target = null;
-        if (browseMode() && (where === 'top' || where === 'toc')) where = 'btoc';
+        if (browseMode() && (where === 'top' || where === 'toc')) where = manualMode() ? 'mtoc' : 'btoc';
+        if (where === 'mtoc') {
+            updateManualCurrent(true);
+            const vis = (el) => el && el.offsetParent !== null;
+            target = [...panel.querySelectorAll('#np-manual-slot [aria-current]')].find(vis) || panel.querySelector('#np-manual-slot .np-browse-link, #np-manual-slot .np-item');
+            const box = panel.querySelector('.np-scroll');
+            if (target && box) requestAnimationFrame(() => { const lr = target.getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTop += (lr.top - br.top) - br.height / 3; });
+        }
         if (where === 'btoc') {
             expandGroup('browse'); updateBrowseCurrent(true);
             const vis = (el) => el && el.offsetParent !== null;
@@ -448,6 +463,14 @@
         const st = e.target.closest('.np-sec-toggle');
         if (st) { toggleDisclosure(st, 'sec'); return; }
 
+        const ml = e.target.closest('a[data-mtarget]');
+        if (ml) {
+            e.preventDefault();
+            const ch = document.getElementById(ml.getAttribute('data-mtarget'));
+            closeIfModal();
+            if (ch) jumpToChapter(ch);
+            return;
+        }
         const bl = e.target.closest('a[data-btarget]');
         if (bl) {
             e.preventDefault();
@@ -486,7 +509,7 @@
             e.preventDefault();
             const id = link.getAttribute('data-target');
             closeIfModal();
-            const fromBrowser = !hiddenEl('browser-section');
+            const fromBrowser = !hiddenEl('browser-section') || !hiddenEl('manual-section');
             goSheet(false);
             // Po powrocie z przeglądarki aplikacja sama przenosi do ostatnio edytowanego pola — skok z panelu musi być po nim
             const jump = () => { if (typeof scrollToRequirement === 'function') scrollToRequirement(id); };
@@ -527,7 +550,9 @@
         forcedView = null;
         switch (act) {
             case 'glossary': click('btn-show-glossary'); break;
-            case 'manual': window.open('instrukcja.html', '_blank', 'noopener'); break;
+            case 'manual': click('hero-open-manual'); break;
+            case 'manual-odt': if (window.Manual) Manual.downloadOdt(); break;
+            case 'manual-print': window.print(); break;
             case 'theme': if (window.utils && window.utils.toggleTheme) window.utils.toggleTheme(); break;
             case 'new': click('hero-new-audit'); break;
             case 'load': click('wizard-file-input'); break;
@@ -596,13 +621,14 @@
     const hiddenEl = (id) => { const el = document.getElementById(id); return !el || el.classList.contains('hidden'); };
     function computeView() {
         if (forcedView) return forcedView;
+        if (!hiddenEl('manual-section')) return 'manual';
         if (!hiddenEl('browser-section')) return 'browser';
         if (!hiddenEl('resultsArea')) return 'sheet';
         if (!hiddenEl('setup-section')) return 'new';
         return 'start';
     }
     // Adresy widoków (historia przeglądarki: Wstecz / Dalej, odświeżenie, link do widoku)
-    const VIEW_HASH = { start: 'start', new: 'nowy-arkusz', sheet: 'arkusz', browser: 'wymagania' };
+    const VIEW_HASH = { start: 'start', new: 'nowy-arkusz', sheet: 'arkusz', browser: 'wymagania', manual: 'instrukcja' };
     const HASH_VIEW = Object.fromEntries(Object.entries(VIEW_HASH).map(([k, v]) => [v, k]));
     // Widok startowy nie ma tytułu szczegółowego: karta nazywa się po prostu nazwą narzędzia
     function setTitle(v) {
@@ -616,14 +642,18 @@
         }
         if (typeof Browser !== 'undefined' && Browser.updateTitle) Browser.updateTitle(detail);
     }
-    const VIEW_HEADING = { start: 'hero-title', new: 'setup-title', sheet: 'selectedProductName', browser: 'browser-title' };
+    const VIEW_HEADING = { start: 'hero-title', new: 'setup-title', sheet: 'selectedProductName', browser: 'browser-title', manual: 'manual-title' };
     let fromHistory = false;
 
     function updateView() {
         const v = computeView();
         document.body.dataset.npView = v;
-        document.body.classList.toggle('np-browse-mode', v === 'browser' && window.name === BROWSER_TAB);
+        // Własna karta przeglądarki wymagań albo instrukcji: panel pokazuje ich spis zamiast akcji arkusza
+        const ownTab = (v === 'browser' && window.name === BROWSER_TAB) || (v === 'manual' && window.name === MANUAL_TAB);
+        document.body.classList.toggle('np-browse-mode', ownTab);
+        document.body.classList.toggle('np-manual-mode', v === 'manual' && window.name === MANUAL_TAB);
         schedule(buildBrowse);
+        schedule(buildManual);
         $$(LOGO_SEL).forEach(a => {
             if (!a.hasAttribute('aria-label')) return;
             const base = a.getAttribute('aria-label').replace(/ \(nowa karta\)$/, '');
@@ -644,10 +674,10 @@
         // Tytuł karty zależy od widoku i od otwartej oceny, więc odświeżamy go przy każdym wywołaniu
         // (np. po wczytaniu kopii roboczej nazwa produktu pojawia się już po zmianie widoku).
         // Przeglądarka wymagań ustawia własny tytuł (kategoria, widok ustawy/normy) w Browser.
-        if (v !== 'browser') setTitle(v);
+        if (v !== 'browser' && v !== 'manual') setTitle(v);
         lastView = v;
         $$('[data-act]', panel).forEach(b => b.removeAttribute('aria-current'));
-        const cur = panel.querySelector(`[data-act="${({ new: 'new', browser: 'browse' })[v] || '-'}"]`);
+        const cur = panel.querySelector(`[data-act="${({ new: 'new', browser: 'browse', manual: 'manual' })[v] || '-'}"]`);
         if (cur) cur.setAttribute('aria-current', 'page');
         // Logo prowadzi do widoku startowego, więc to ono oznacza bieżący widok, gdy jest nim start
         $$(LOGO_SEL).forEach(a => (v === 'start' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
@@ -673,6 +703,7 @@
     function goSheet(focus) {
         if (!sheetVisible()) return false;
         if (!hiddenEl('browser-section')) { const back = document.getElementById('browser-back-to-sheet'); if (back) back.click(); }
+        if (!hiddenEl('manual-section')) { const back = document.getElementById('manual-back-to-sheet'); if (back) back.click(); }
         forcedView = null;
         updateView();
         if (computeView() !== 'sheet') { forcedView = 'sheet'; updateView(); }
@@ -690,6 +721,7 @@
             else if (v === 'sheet') { if (!goSheet(true)) showView('start', true); }
             else if (v === 'new') { forcedView = null; const ss = document.getElementById('setup-section'); if (ss && !ss.classList.contains('hidden')) { forcedView = 'new'; updateView(); window.scrollTo(0, 0); focusHeading('new'); } else document.getElementById('hero-new-audit').click(); }
             else if (v === 'browser') { if (window.showRequirementsBrowser) window.showRequirementsBrowser(); }
+            else if (v === 'manual') { if (window.showManual) window.showManual(); }
         } finally {
             setTimeout(() => { fromHistory = false; }, 300);
         }
@@ -1033,6 +1065,7 @@
 
     /** Bieżące wymaganie: aria-current na wymaganiu (gdy sekcja rozwinięta) albo na sekcji (gdy zwinięta). Bez ogłaszania. */
     function updateCurrent(force) {
+        if (manualMode()) { updateManualCurrent(force); return; }
         if (browseMode()) { updateBrowseCurrent(force); return; }
         if (!panel || !model.length) return;
         const header = $('.app-header');
@@ -1086,7 +1119,7 @@
     function buildBrowse() {
         const slot = $('#np-browse-slot');
         if (!slot) return;
-        if (!browseMode()) { slot.innerHTML = ''; browseCur = null; updateRail(); return; }
+        if (!browseMode() || manualMode()) { slot.innerHTML = ''; browseCur = null; updateRail(); return; }
         const list = $('#browser-requirements-list'), grid = $('#browser-category-grid');
         const searchBox = $('#browser-search');
         const searching = !!(searchBox && searchBox.value.trim());
@@ -1185,15 +1218,73 @@
         }
     }
 
+    // ---------------------------------------------------------------------------------
+    // Karta instrukcji: spis rozdziałów w panelu (jak spis przeglądarki wymagań)
+    // ---------------------------------------------------------------------------------
+    let manualCur = null;
+    function buildManual() {
+        const slot = $('#np-manual-slot');
+        if (!slot) return;
+        if (!manualMode()) { slot.innerHTML = ''; manualCur = null; updateRail(); return; }
+        const chapters = $$('#manual-body .manual-chapter');
+        const items = chapters.map((c, i) => `<li><a class="np-req-link np-browse-link" href="#${esc(c.id)}" data-mtarget="${esc(c.id)}"><span class="np-req-art">${i + 1}. ${esc(c.getAttribute('data-mtitle') || '')}</span></a></li>`).join('');
+        const actions = `<ul class="np-list np-browse-find"><li><button type="button" class="np-item" data-act="manual-odt"><i data-lucide="file-text" aria-hidden="true"></i><span>Pobierz instrukcję (ODT)</span></button></li><li><button type="button" class="np-item" data-act="manual-print"><i data-lucide="printer" aria-hidden="true"></i><span>Drukuj lub zapisz jako PDF</span></button></li></ul>`;
+        const list = chapters.length
+            ? `<ol class="np-browse-list" aria-labelledby="np-manual-h">${items}</ol>`
+            : `<p class="np-filter-status">Ładowanie instrukcji…</p>`;
+        slot.innerHTML = actions + `<div class="np-group np-browse-static" data-group="manual"><div class="np-group-body"><h2 class="np-browse-heading" id="np-manual-h"><span class="np-group-title">Spis instrukcji</span></h2>${list}</div></div>`;
+        manualCur = null;
+        icons();
+        updateRail();
+        updateManualCurrent(true);
+    }
+
+    /** Skok z panelu do rozdziału: fokus na jego nagłówku, rozdział pod nagłówkiem strony. */
+    function jumpToChapter(ch) {
+        const h = $('h2', ch) || ch;
+        if (!h.hasAttribute('tabindex')) h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+        const top = ch.getBoundingClientRect().top + window.pageYOffset - headerBottom() - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+    }
+
+    /** Bieżący rozdział: ostatni, którego początek jest nad linią odniesienia (fokus ma pierwszeństwo). Bez ogłaszania. */
+    function updateManualCurrent(force) {
+        const slot = $('#np-manual-slot');
+        if (!slot || !manualMode()) return;
+        const chapters = $$('#manual-body .manual-chapter');
+        const offset = headerBottom() + Math.min(200, window.innerHeight * 0.25);
+        let cur = null;
+        for (const c of chapters) { if (c.getBoundingClientRect().top <= offset) cur = c; else break; }
+        const ae = document.activeElement;
+        const fc = ae && ae.closest && ae.closest('.manual-chapter');
+        if (fc) { const r = fc.getBoundingClientRect(); if (r.bottom > headerBottom() && r.top < window.innerHeight) cur = fc; }
+        const key = cur ? cur.id : null;
+        if (key === manualCur && !force) return;
+        manualCur = key;
+        $$('[aria-current]', slot).forEach(a => a.removeAttribute('aria-current'));
+        if (!key) return;
+        const link = slot.querySelector(`[data-mtarget="${CSS.escape(key)}"]`);
+        if (!link) return;
+        link.setAttribute('aria-current', 'location');
+        const box = panel.querySelector('.np-scroll');
+        if (box && isOpen()) {
+            const lr = link.getBoundingClientRect(), br = box.getBoundingClientRect();
+            if (force || lr.top < br.top + 40 || lr.bottom > br.bottom - 40) box.scrollTop += (lr.top - br.top) - br.height / 2;
+        }
+    }
+
     function init() {
         buildShell();
         const ra = $('#resultsArea'), content = $('#resultsContent'), drafts = $('#drafts-list');
         if (content) new MutationObserver(() => schedule(buildSheet)).observe(content, { childList: true });
         if (ra) new MutationObserver(() => schedule(buildSheet)).observe(ra, { attributes: true, attributeFilter: ['class'] });
-        ['resultsArea', 'setup-section', 'browser-section'].forEach(id => {
+        ['resultsArea', 'setup-section', 'browser-section', 'manual-section'].forEach(id => {
             const el = document.getElementById(id);
             if (el) new MutationObserver(() => { forcedView = null; schedule(updateView); }).observe(el, { attributes: true, attributeFilter: ['class'] });
         });
+        const mb = document.getElementById('manual-body');
+        if (mb) new MutationObserver(() => schedule(buildManual)).observe(mb, { childList: true });
         ['browser-category-grid', 'browser-requirements-list'].forEach(id => {
             const el = document.getElementById(id);
             if (el) new MutationObserver(() => schedule(buildBrowse)).observe(el, { childList: true, attributes: true, attributeFilter: ['class'] });

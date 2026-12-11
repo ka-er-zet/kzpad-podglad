@@ -615,9 +615,10 @@
      * zamykamy ją i pokazujemy arkusz. W pozostałych widokach nie przewijamy strony.
      */
     function returnToSheet() {
-        const browserSection = document.getElementById('browser-section');
-        if (!browserSection || browserSection.classList.contains('hidden')) return;
-        browserSection.classList.add('hidden');
+        // Przeglądarka wymagań albo instrukcja — którakolwiek jest otwarta, zostaje zamknięta
+        const open = ['browser-section', 'manual-section'].map(id => document.getElementById(id)).filter(el => el && !el.classList.contains('hidden'));
+        if (!open.length) return;
+        open.forEach(el => el.classList.add('hidden'));
         const setup = document.getElementById('setup-section');
         if (setup) setup.classList.remove('hidden');
         const area = resultsArea();
@@ -843,14 +844,15 @@
             });
         }
 
-        // Droga powrotna z przeglądarki wymagań do istniejącego arkusza.
-        const backBtn = document.getElementById('browser-back-to-sheet');
-        if (backBtn) {
+        // Droga powrotna z przeglądarki wymagań albo z instrukcji do istniejącego arkusza.
+        ['browser-back-to-sheet', 'manual-back-to-sheet'].forEach(id => {
+            const backBtn = document.getElementById(id);
+            if (!backBtn) return;
             backBtn.addEventListener('click', () => {
                 returnToSheet();
                 backBtn.classList.add('hidden');
             });
-        }
+        });
 
         // Ostrzeżenie przeglądarki przy przeładowaniu/zamknięciu karty — tylko gdy autozapis nie działa
         // (w przeciwnym razie praca jest w kopii roboczej).
