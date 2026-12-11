@@ -27,3 +27,13 @@ body.np-manual-mode .manual-toc { display: none; }
     .manual-body { max-width: none; }
     .manual-chapter h2, .manual-chapter h3 { break-after: avoid; }
 }
+
+.manual-table-wrap { margin: 1rem 0; overflow-x: auto; }
+.manual-table { width: 100%; margin: 0; font-size: 0.95rem; border-collapse: collapse; }
+.manual-table caption { text-align: start; font-weight: 600; padding-bottom: 0.4rem; caption-side: top; }
+.manual-table th, .manual-table td { padding: 0.5rem 0.65rem; vertical-align: top; border: 1px solid var(--muted-border-color, #8a94a0); text-align: start; }
+.manual-table thead th { background: var(--card-background-color); font-size: inherit; font-weight: 700; }
+.manual-table tbody th, .manual-table td { font-size: inherit; }
+@media (max-width: 700px) { .manual-table { min-width: 34rem; } }
+.manual-table tbody th { font-weight: 600; background: var(--card-background-color); }
+@media print { .manual-table-wrap { overflow: visible; } .manual-table tr { break-inside: avoid; } }

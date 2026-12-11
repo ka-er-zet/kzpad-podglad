@@ -1,7 +1,7 @@
 /**
  * Widok instrukcji użytkownika (#manual-section w index.html). Treść jest w clauses_json/instrukcja.json
  * (jedno źródło dla widoku, pliku ODT i wydruku). Znaczniki w tekście: **pogrubienie**, [[klawisz]].
- * Bloki: p, h3, ol, ul, note. Spis rozdziałów w panelu bocznym buduje nav-panel.js z nagłówków .manual-chapter.
+ * Bloki: p, h3, ol, ul, note, table ({caption, head:[...], rows:[[...]]}; pierwsza kolumna to nagłówki wierszy). Spis rozdziałów w panelu bocznym buduje nav-panel.js z nagłówków .manual-chapter.
  */
 (function () {
     'use strict';
@@ -42,6 +42,11 @@
             case 'ol': return `<ol>${b.items.map(i => `<li>${toHtml(i)}</li>`).join('')}</ol>`;
             case 'ul': return `<ul>${b.items.map(i => `<li>${toHtml(i)}</li>`).join('')}</ul>`;
             case 'note': return `<div class="manual-note" role="note"><p><strong>Uwaga.</strong> ${toHtml(b.x)}</p></div>`;
+            case 'table': {
+                const head = `<thead><tr>${b.head.map(h => `<th scope="col">${toHtml(h)}</th>`).join('')}</tr></thead>`;
+                const rows = b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${toHtml(c)}</th>` : `<td>${toHtml(c)}</td>`).join('')}</tr>`).join('');
+                return `<div class="manual-table-wrap" role="region" aria-label="${esc(b.caption)}" tabindex="0"><table class="manual-table"><caption>${esc(b.caption)}</caption>${head}<tbody>${rows}</tbody></table></div>`;
+            }
             default: return '';
         }
     }
@@ -87,11 +92,15 @@
             case 'ol': return `<text:list text:style-name="NumList">${b.items.map(i => `<text:list-item><text:p text:style-name="ListItem">${odtInline(i)}</text:p></text:list-item>`).join('')}</text:list>`;
             case 'ul': return `<text:list text:style-name="BulList">${b.items.map(i => `<text:list-item><text:p text:style-name="ListItem">${odtInline(i)}</text:p></text:list-item>`).join('')}</text:list>`;
             case 'note': return `<text:p text:style-name="Note"><text:span text:style-name="Strong">Uwaga.</text:span> ${odtInline(b.x)}</text:p>`;
+            case 'table': {
+                const cell = (t, st) => `<table:table-cell table:style-name="${st}" office:value-type="string"><text:p text:style-name="CellText">${odtInline(t)}</text:p></table:table-cell>`;
+                return `<text:p text:style-name="TableCaption">${esc(b.caption)}</text:p><table:table table:style-name="Tbl"><table:table-column table:number-columns-repeated="${b.head.length}"/><table:table-header-rows><table:table-row>${b.head.map(h => cell(h, 'CellHead')).join('')}</table:table-row></table:table-header-rows>${b.rows.map(r => `<table:table-row>${r.map((c, i) => cell(c, i === 0 ? 'CellHead' : 'CellBody')).join('')}</table:table-row>`).join('')}</table:table>`;
+            }
             default: return '';
         }
     }
     function buildOdt(d) {
-        const NS = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"';
+        const NS = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"';
         const ver = (self.APP_VERSION || '').toString();
         const lang = 'fo:language="pl" fo:country="PL"';
         const stylesXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -106,6 +115,8 @@
 <style:style style:name="Heading_20_2" style:display-name="Heading 2" style:family="paragraph" style:parent-style-name="Standard" style:next-style-name="Body" style:default-outline-level="2" style:class="text"><style:paragraph-properties fo:margin-top="0.45cm" fo:margin-bottom="0.2cm" fo:keep-with-next="always"/><style:text-properties fo:font-size="13pt" fo:font-weight="bold"/></style:style>
 <style:style style:name="ListItem" style:family="paragraph" style:parent-style-name="Body"><style:paragraph-properties fo:margin-bottom="0.15cm"/></style:style>
 <style:style style:name="Note" style:family="paragraph" style:parent-style-name="Body"><style:paragraph-properties fo:margin-left="0.4cm" fo:padding-left="0.3cm" fo:border-left="0.08cm solid #0b5cad" fo:margin-top="0.2cm" fo:margin-bottom="0.3cm"/></style:style>
+<style:style style:name="CellText" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.05cm" fo:margin-bottom="0.05cm"/><style:text-properties fo:font-size="10pt"/></style:style>
+<style:style style:name="TableCaption" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.3cm" fo:margin-bottom="0.1cm" fo:keep-with-next="always"/><style:text-properties fo:font-weight="bold"/></style:style>
 <style:style style:name="Strong" style:family="text"><style:text-properties fo:font-weight="bold"/></style:style>
 <style:style style:name="Key" style:family="text"><style:text-properties style:font-name="Liberation Mono" fo:font-family="monospace" fo:font-weight="bold"/></style:style>
 <text:list-style style:name="BulList"><text:list-level-style-bullet text:level="1" text:bullet-char="•"><style:list-level-properties text:list-level-position-and-space-mode="label-alignment"><style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.9cm" fo:text-indent="-0.5cm" fo:margin-left="0.9cm"/></style:list-level-properties></text:list-level-style-bullet></text:list-style>
@@ -118,7 +129,7 @@
             body += `<text:h text:style-name="Heading_20_1" text:outline-level="1">${i + 1}. ${esc(c.title)}</text:h>` + c.blocks.map(odtBlock).join('');
         });
         const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-content ${NS} office:version="1.2"><office:body><office:text>${body}</office:text></office:body></office:document-content>`;
+<office:document-content ${NS} office:version="1.2"><office:automatic-styles><style:style style:name="CellHead" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #7a8794" fo:background-color="#e8eef7"/></style:style><style:style style:name="CellBody" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #7a8794"/></style:style><style:style style:name="Tbl" style:family="table"><style:table-properties style:width="17cm" table:align="margins" fo:margin-bottom="0.3cm"/></style:style></office:automatic-styles><office:body><office:text>${body}</office:text></office:body></office:document-content>`;
         const metaXml = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-meta ${NS} office:version="1.2"><office:meta><meta:generator>OZ-PAD</meta:generator><dc:title>${esc(d.title)}</dc:title><dc:language>pl-PL</dc:language><meta:creation-date>${new Date().toISOString()}</meta:creation-date></office:meta></office:document-meta>`;
         const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>

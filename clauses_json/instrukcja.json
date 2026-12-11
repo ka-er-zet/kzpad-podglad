@@ -4,7 +4,7 @@
   "chapters": [
     {
       "id": "cel",
-      "title": "Do czego służy OZ-PAD",
+      "title": "Do czego służy OZ-PAD i jak jest zbudowany arkusz",
       "blocks": [
         {
           "t": "p",
@@ -12,11 +12,68 @@
         },
         {
           "t": "p",
-          "x": "W arkuszu znajdziesz wymagania dostępności z artykułów 7–21 oraz obowiązki dotyczące informacji i dokumentów z artykułów 22, 23, 24, 26, 32 i 33. Odwołania do normy EN 301 549 (w polskim wydaniu PN-ETSI EN 301 549 V3.2.1) są w sekcji „Powiązane klauzule” przy każdym wymaganiu."
+          "x": "W arkuszu znajdziesz wymagania dostępności z artykułów 7–18 oraz kryteria funkcjonalne z artykułu 19, a także obowiązki dotyczące informacji i dokumentów z artykułów 22, 23, 24, 26, 32 i 33. Do każdego wymagania przypisane są klauzule normy EN 301 549 (w polskim wydaniu PN-ETSI EN 301 549 V3.2.1), które pokazuje sekcja „Powiązane klauzule”."
         },
         {
           "t": "note",
           "x": "Aplikacja porządkuje badanie i zapisuje jego wynik. Nie zastępuje oceny osoby oceniającej ani opinii prawnej. Status w podsumowaniu odzwierciedla wyłącznie oceny, które wystawisz."
+        },
+        {
+          "t": "h3",
+          "x": "W skrócie"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Wybierasz rodzaj produktu lub usługi, a aplikacja przygotowuje arkusz z wymaganiami właściwymi dla tego rodzaju.",
+            "Każde wymaganie ma testy: oceniasz najpierw testy, a potem samo wymaganie.",
+            "Oceny zapisują się na bieżąco w tej przeglądarce jako kopia robocza, a trwały zapis to plik JSON.",
+            "Na końcu generujesz podsumowanie i pobierasz je jako plik Excel albo ODT."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Co jest czym: test, wymaganie, klauzula normy"
+        },
+        {
+          "t": "p",
+          "x": "W arkuszu występują trzy poziomy, które łatwo pomylić. Poniższa tabela mówi, co na którym poziomie robisz i gdzie to zapisujesz. Przy każdym poziomie najpierw patrz na to, co oceniasz, a dopiero potem na to, co z tego wynika dla podsumowania."
+        },
+        {
+          "t": "table",
+          "caption": "Poziomy oceny w arkuszu",
+          "head": [
+            "Poziom",
+            "Co to jest",
+            "Co robisz",
+            "Jak wpływa na wynik"
+          ],
+          "rows": [
+            [
+              "Test",
+              "Jedna czynność kontrolna z opisem kroków, kryterium spełnienia i wynikiem negatywnym. Wymaganie ma od kilku do kilkudziesięciu testów.",
+              "Wykonujesz kroki i wybierasz **Spełnione**, **Niespełnione** albo **Nie dotyczy**. Możesz dopisać „Komentarz do testu”.",
+              "Zasila propozycję oceny wymagania. W podsumowaniu pojawia się jako test niespełniony, spełniony z komentarzem lub wykluczony z opisem przyczyny. Sam test nie decyduje o statusie."
+            ],
+            [
+              "Wymaganie (klauzula ustawy)",
+              "Pojedyncze wymaganie z ustawy, np. „Art. 12 ust. 2 pkt 1 lit. b”. Ma własną kartę w arkuszu i własną ocenę.",
+              "Po przejściu testów wybierasz ocenę wymagania. Przy „Nie dotyczy” wskazujesz powód. Piszesz „Komentarz”, a przy ocenie innej niż propozycja także uzasadnienie.",
+              "To jedyny poziom, z którego liczy się postęp („N/M wymagań ocenionych”) i status w podsumowaniu."
+            ],
+            [
+              "Klauzula normy EN 301 549",
+              "Rozdział lub punkt normy, na którym opiera się wymaganie albo test. Jedno wymaganie ma zwykle kilka klauzul, a liczba testów nie musi odpowiadać liczbie klauzul.",
+              "Nie oceniasz jej. Otwierasz jej treść przyciskiem w sekcji „Powiązane klauzule”, gdy chcesz sprawdzić, co dokładnie mówi norma.",
+              "Informacja pomocnicza. Nie ma własnej oceny ani wpływu na status."
+            ],
+            [
+              "Cały arkusz",
+              "Zestaw wymagań dla wybranego produktu lub usługi.",
+              "Zapisujesz plik JSON, generujesz podsumowanie i pobierasz pliki.",
+              "Z ocen wymagań powstaje status i podsumowanie."
+            ]
+          ]
         },
         {
           "t": "h3",
@@ -30,11 +87,12 @@
     },
     {
       "id": "szybki-start",
-      "title": "Szybki start w siedmiu krokach",
+      "title": "Szybki start w ośmiu krokach",
       "blocks": [
         {
           "t": "ol",
           "items": [
+            "Przeczytaj rozdziały „Poradnik kontroli”, jeśli prowadzisz kontrolę: ustal zakres i poproś o dokumenty, zanim zaczniesz badanie.",
             "Na stronie startowej wybierz **Nowy arkusz oceny**.",
             "Wybierz rodzaj produktu lub usługi, wpisz nazwę, opis (wersję lub adres) oraz swoje imię i nazwisko, a następnie wybierz **Generuj Arkusz Oceny**.",
             "Przechodź po wymaganiach: przeczytaj warunki wstępne i objaśnienie, wykonaj testy z sekcji „Jak sprawdzić?” i oceń każdy test.",
@@ -50,7 +108,11 @@
         },
         {
           "t": "p",
-          "x": "Wybierasz profil „Usługi handlu elektronicznego”, wpisujesz nazwę sklepu i jego adres, a następnie generujesz arkusz. Dla wymagania dotyczącego stron internetowych i aplikacji (Art. 12 ust. 2 pkt 3) dostajesz kilkadziesiąt testów podzielonych na grupy. Rozwijasz pierwszą grupę, otwierasz stronę sklepu, wykonujesz kroki pierwszego testu i zaznaczasz wynik. Po ocenie wszystkich testów aplikacja proponuje ocenę wymagania, a Ty ją potwierdzasz albo zmieniasz z uzasadnieniem."
+          "x": "Wybierasz profil „Usługi handlu elektronicznego”, wpisujesz nazwę sklepu i jego adres, a następnie generujesz arkusz. Arkusz ma sekcje: wymagania ogólne dla usług (Art. 12), wymagania dla handlu elektronicznego (Art. 18), usługi wsparcia (Art. 22), informacje o usługach (Art. 32–33) i kryteria funkcjonalne (Art. 19)."
+        },
+        {
+          "t": "p",
+          "x": "Dla wymagania dotyczącego stron internetowych i aplikacji (Art. 12 ust. 2 pkt 3) dostajesz kilkadziesiąt testów podzielonych na grupy. Rozwijasz pierwszą grupę, otwierasz stronę sklepu, wykonujesz kroki pierwszego testu i zaznaczasz wynik. Już po ocenie pierwszego testu aplikacja pokazuje propozycję oceny wymagania i liczbę sprawdzonych testów, a po każdym kolejnym teście przelicza ją od nowa. Gdy ocenisz wszystkie testy, wybierasz ocenę wymagania: potwierdzasz propozycję albo wybierasz inną i uzasadniasz ją w komentarzu."
         }
       ]
     },
@@ -60,7 +122,7 @@
       "blocks": [
         {
           "t": "p",
-          "x": "Strona startowa ma trzy kafelki: **Nowy arkusz oceny**, **Wczytaj zapisany stan** i **Przeglądarka wymagań** (otwiera się w nowej karcie). Jeśli masz kopie robocze, pojawiają się pod kafelkami w sekcji „Kopie robocze”."
+          "x": "Strona startowa ma kafelki: **Nowy arkusz oceny**, **Wczytaj zapisany stan**, **Przeglądarka wymagań** i **Instrukcja użytkownika**. Przeglądarka wymagań i instrukcja otwierają się w nowej karcie. Jeśli masz kopie robocze, pojawiają się pod kafelkami w sekcji „Kopie robocze”."
         },
         {
           "t": "h3",
@@ -73,15 +135,62 @@
         {
           "t": "ul",
           "items": [
-            "**Wybierz produkt lub usługę.** Lista obejmuje 20 profili: produkty, np. terminale płatnicze, bankomaty, automaty biletowe i czytniki książek elektronicznych, oraz usługi, np. telekomunikacyjne, płatnicze, handlu elektronicznego i przewoźników. Wybór profilu decyduje o tym, jakie wymagania znajdą się w arkuszu.",
+            "**Wybierz produkt lub usługę.** Lista obejmuje 20 profili. Wybór profilu decyduje o tym, jakie wymagania znajdą się w arkuszu.",
             "**Nazwa produktu / Usługi.** Nazwa używana w podsumowaniu i w nazwach plików.",
-            "**Opis / Wersja / URL.** Dane pozwalające jednoznacznie wskazać, co oceniasz, np. adres strony albo numer wersji.",
+            "**Opis / Wersja / URL.** Dane pozwalające jednoznacznie wskazać, co oceniasz, np. adres strony albo numer wersji oprogramowania. Wpisz tu także datę lub stan badanej wersji, bo po zmianach u kontrolowanego arkusz trzeba będzie odnieść do konkretnej wersji.",
             "**Osoba przeprowadzająca ocenę.** Imię i nazwisko widoczne w podsumowaniu."
           ]
         },
         {
           "t": "p",
           "x": "Po uzupełnieniu pól wybierz **Generuj Arkusz Oceny**."
+        },
+        {
+          "t": "h3",
+          "x": "Profile produktów i usług"
+        },
+        {
+          "t": "table",
+          "caption": "Dostępne profile",
+          "head": [
+            "Rodzaj",
+            "Profile"
+          ],
+          "rows": [
+            [
+              "Produkty (9)",
+              "Konsumenckie systemy sprzętu komputerowego ogólnego przeznaczenia i ich systemy operacyjne; terminale płatnicze w fizycznych punktach sprzedaży; bankomaty i wpłatomaty; automaty biletowe; urządzenia do odprawy (check-in); interaktywne terminale informacyjne; konsumenckie urządzenia końcowe z interaktywnymi zdolnościami obliczeniowymi (usługi telekomunikacyjne); urządzenia końcowe dla usług medialnych; czytniki książek elektronicznych."
+            ],
+            [
+              "Usługi (11)",
+              "Usługi telekomunikacyjne; dostęp do audiowizualnych usług medialnych; umowy o kredyt konsumencki i hipoteczny; usługi maklerskie; pieniądz elektroniczny; usługi powiązane z rachunkiem płatniczym i płatności; strony i aplikacje przewoźników; bilety elektroniczne i systemy sprzedaży biletów; informacje o podróży; handel elektroniczny; rozpowszechnianie książek elektronicznych."
+            ]
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Co zawiera arkusz produktu, a co usługi"
+        },
+        {
+          "t": "table",
+          "caption": "Sekcje arkusza",
+          "head": [
+            "Profil",
+            "Sekcje (w kolejności w arkuszu)",
+            "Uwagi"
+          ],
+          "rows": [
+            [
+              "Produkt",
+              "Informacje o produkcie (Art. 7); wymagania projektowe i interfejsu użytkownika (Art. 8); wymagania szczególne dla danego rodzaju produktu (Art. 9, 10 lub 11); usługi wsparcia (Art. 22); oznakowanie, deklaracja zgodności, produkcja seryjna i identyfikacja (Art. 23–26); kryteria funkcjonalne (Art. 19).",
+              "Arkusz obejmuje obowiązki producenta (Art. 23–26). Nie obejmuje obowiązków importerów, dystrybutorów i upoważnionych przedstawicieli."
+            ],
+            [
+              "Usługa",
+              "Wymagania ogólne dla usług (Art. 12); wymagania branżowe właściwe dla rodzaju usługi (Art. 13–18); usługi wsparcia (Art. 22); informacje o usługach (Art. 32–33); kryteria funkcjonalne (Art. 19).",
+              "Branżowe są kolejno: telekomunikacja (Art. 13), usługi audiowizualne (Art. 14), transport pasażerski (Art. 15), bankowość detaliczna (Art. 16), książki elektroniczne (Art. 17), handel elektroniczny (Art. 18)."
+            ]
+          ]
         },
         {
           "t": "h3",
@@ -99,25 +208,29 @@
       "blocks": [
         {
           "t": "p",
-          "x": "Arkusz zaczyna się nazwą profilu („Arkusz dla: …”) i informacją o zapisanej kopii roboczej. Dalej wymagania są pogrupowane według artykułów ustawy, a każdemu wymaganiu odpowiada osobna karta."
+          "x": "Arkusz zaczyna się nazwą profilu („Arkusz dla: …”) i informacją o zapisanej kopii roboczej. Dalej wymagania są pogrupowane według artykułów ustawy, a każdemu wymaganiu odpowiada osobna karta. Na końcu arkusza jest sekcja „Podsumowanie oceny”."
         },
         {
           "t": "h3",
           "x": "Karta wymagania"
         },
         {
+          "t": "p",
+          "x": "Nagłówek karty pokazuje oznaczenie wymagania (np. „Art. 7 ust. 1 pkt 1 lit. b tiret pierwsze”), jego treść z ustawy oraz znaczek aktualnej oceny („Brak oceny”, „Spełnione” itd.). Pod nagłówkiem są kolejno sekcje:"
+        },
+        {
           "t": "ul",
           "items": [
             "**Warunki wstępne:** kiedy wymaganie ma zastosowanie i co przygotować przed badaniem.",
             "**Jak to rozumieć?:** objaśnienie wymagania i wskazówka, na czym się skupić.",
-            "**Powiązane klauzule EN 301 549:** przyciski otwierające w oknie treść klauzuli normy.",
+            "**Powiązane klauzule EN 301 549:** przyciski otwierające w oknie treść klauzuli normy, pogrupowane według obszaru (np. „Oprogramowanie”).",
             "**Jak sprawdzić?:** testy do wykonania, każdy z własnym polem oceny.",
-            "**Ocena wymagania** i **Komentarz** na dole karty."
+            "**Ocena spełnienia wymagania**, powód oceny „Nie dotyczy” i **Komentarz** na dole karty."
           ]
         },
         {
           "t": "p",
-          "x": "Warunki wstępne, objaśnienie i klauzule są domyślnie zwinięte. Rozwijasz je przyciskiem z nazwą sekcji."
+          "x": "Warunki wstępne, objaśnienie i klauzule są domyślnie zwinięte. Rozwijasz je przyciskiem z nazwą sekcji. Zawsze zacznij od warunków wstępnych: jeśli nie są spełnione, całe wymaganie albo jego część może nie dotyczyć badanego przedmiotu."
         },
         {
           "t": "h3",
@@ -125,7 +238,22 @@
         },
         {
           "t": "p",
-          "x": "Opis testu ma stałą budowę: co sprawdzasz, jakich narzędzi użyć, jak to sprawdzić krok po kroku, kiedy wymaganie uznać za spełnione, kiedy dać wynik negatywny i jaka jest podstawa prawna lub normatywna. Kroki opisują czynności, które wykonujesz na ocenianym produkcie lub usłudze, a nazwy narzędzi i ścieżki w programach podano tak, jak widać je w polskim interfejsie."
+          "x": "Każdy test ma stałą budowę. Poniższa lista pokazuje ją w kolejności, w jakiej czytasz opis."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Nazwa testu** i akapit „Co sprawdzasz”: co dokładnie bada ten test.",
+            "**Narzędzia:** czego użyć, jeśli test wymaga narzędzia (np. czytnika ekranu albo narzędzi deweloperskich przeglądarki). Nazwy narzędzi i ścieżki w programach podano tak, jak widać je w polskim interfejsie.",
+            "**Jak to sprawdzić:** kroki, które wykonujesz na ocenianym produkcie lub usłudze.",
+            "**Kryterium spełnienia i wynik negatywny:** kiedy wybrać „Spełnione”, a kiedy „Niespełnione”.",
+            "**Podstawa:** przepis ustawy lub klauzula normy, na których opiera się test.",
+            "**Ocena testu** i **Komentarz do testu** pod opisem."
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Kroki testu dotyczą wyłącznie tego testu. To, co dotyczy całego wymagania (propozycja oceny, powód „Nie dotyczy”, uzasadnienie), jest pod wszystkimi testami, w polach oceny wymagania."
         },
         {
           "t": "h3",
@@ -137,11 +265,11 @@
         },
         {
           "t": "h3",
-          "x": "Akapit „Dostępność informacji”"
+          "x": "Akapity wstępne w „Jak sprawdzić?”"
         },
         {
           "t": "p",
-          "x": "W wymaganiach dotyczących treści informacji, np. dokumentów i umów, pierwszą pozycją przed testami jest akapit przypominający, że dostępność formy tych informacji oceniasz osobno, w Art. 12 ust. 2 pkt 2. Ten akapit nie jest testem i nie ma pola oceny."
+          "x": "W części wymagań pierwszy punkt w „Jak sprawdzić?” nie jest testem, tylko krótkim wstępem. Wyjaśnia on, co obejmuje wymaganie i gdzie oceniasz jego pozostałe aspekty. Przykład: w wymaganiach o treści informacji (m.in. w handlu elektronicznym) wstęp przypomina, że dostępność formy tych informacji oceniasz w Art. 12 ust. 2 pkt 2, a w danym wymaganiu tylko ich treść i kompletność. Wstęp nie ma pola oceny."
         }
       ]
     },
@@ -151,19 +279,32 @@
       "blocks": [
         {
           "t": "h3",
+          "x": "W skrócie"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Najpierw oceniasz testy, potem wymaganie. Możesz też odwrotnie, ale ocena wymagania inna niż propozycja wymaga uzasadnienia.",
+            "Propozycja oceny wymagania pojawia się już po ocenie pierwszego testu i przelicza się po każdej zmianie.",
+            "Powód „Nie dotyczy” wskazujesz tylko dla wymagania. Test ma wyłącznie ocenę i komentarz.",
+            "Status w podsumowaniu zależy od ocen wymagań, a nie od ocen testów."
+          ]
+        },
+        {
+          "t": "h3",
           "x": "Ocena testu"
         },
         {
           "t": "p",
-          "x": "Każdy test ma trzy opcje: **Spełnione**, **Niespełnione** i **Nie dotyczy**, oraz pole „Komentarz do testu”. Użyj „Nie dotyczy”, gdy funkcja objęta testem w ogóle nie występuje w produkcie lub usłudze. Komentarz zapisz zawsze, gdy wynik wymaga wyjaśnienia, bo trafia do podsumowania."
+          "x": "Każdy test ma trzy opcje: **Spełnione**, **Niespełnione** i **Nie dotyczy**, oraz pole „Komentarz do testu”. Użyj „Nie dotyczy”, gdy funkcja objęta testem w ogóle nie występuje w produkcie lub usłudze. Komentarz zapisz zawsze, gdy wynik wymaga wyjaśnienia, bo trafia do podsumowania. Dobry komentarz testu mówi, gdzie (adres strony, ekran, numer wersji), co zaobserwowałeś i w jakich warunkach (przeglądarka, narzędzie wspomagające)."
         },
         {
           "t": "h3",
-          "x": "Ocena wymagania i propozycja aplikacji"
+          "x": "Propozycja oceny wymagania"
         },
         {
           "t": "p",
-          "x": "Wymaganie ma cztery stany: Brak oceny, Spełnione, Niespełnione i Nie dotyczy. Gdy oceniłeś co najmniej jeden test, aplikacja pokazuje „Proponowaną ocenę wymagania” według reguły:"
+          "x": "Gdy ocenisz co najmniej jeden test, pod testami pojawia się blok „Proponowana ocena wymagania” z informacją, ile testów sprawdzono, np. „Sprawdzono 3 z 6 testów: 1 test niespełniony, 1 test spełniony, 1 test wykluczony”. Reguła jest taka:"
         },
         {
           "t": "ul",
@@ -175,7 +316,15 @@
         },
         {
           "t": "p",
-          "x": "Propozycja jest tylko podpowiedzią. Ostateczną ocenę wybierasz Ty."
+          "x": "Propozycja liczy się tylko z testów ocenionych, więc przy częściowo ocenionym wymaganiu jest wstępna: jeden niespełniony test daje „Niespełnione” od razu, ale „Spełnione” oznacza tylko, że dotąd nic nie zawiodło. Propozycja jest podpowiedzią. Ostateczną ocenę wybierasz Ty."
+        },
+        {
+          "t": "h3",
+          "x": "Ocena wymagania"
+        },
+        {
+          "t": "p",
+          "x": "Wymaganie ma cztery stany: Brak oceny, Spełnione, Niespełnione i Nie dotyczy. Ocenę wybierasz w polu „Ocena spełnienia wymagania” pod testami."
         },
         {
           "t": "h3",
@@ -183,7 +332,7 @@
         },
         {
           "t": "p",
-          "x": "Gdy wybierzesz ocenę inną niż proponowana, etykieta pola zmienia się na „Komentarz — uzasadnienie oceny (wymagane)”. Bez uzasadnienia pole jest oznaczone błędem, a podsumowanie wskaże brak uzasadnienia."
+          "x": "Gdy wybierzesz ocenę inną niż proponowana, etykieta pola zmienia się na „Komentarz — uzasadnienie oceny (wymagane)”. Bez uzasadnienia pole jest oznaczone błędem, a podsumowanie wskaże brak uzasadnienia. Rozbieżność nie jest błędem sama w sobie: bywa uzasadniona, np. gdy test pokrywa tylko część wymagania albo wynik jest wyjątkiem opisanym u kontrolowanego."
         },
         {
           "t": "h3",
@@ -191,20 +340,111 @@
         },
         {
           "t": "p",
-          "x": "Po wybraniu „Nie dotyczy” dla wymagania wskaż powód z listy albo opisz własny w polu „Opisz powód”. Powody wpływają na podsumowanie:"
+          "x": "Po wybraniu „Nie dotyczy” dla wymagania wskaż powód z listy albo opisz własny w polu „Opisz powód”. Powód wpływa na podsumowanie:"
         },
         {
-          "t": "ul",
-          "items": [
-            "**Wymaganie nie ma zastosowania do ocenianego produktu lub usługi** oraz **Funkcjonalność objęta wymaganiem nie występuje w produkcie lub usłudze**: wymaganie nie dotyczy przedmiotu oceny. To informacja w podsumowaniu, a nie brak badania.",
-            "**Wymaganie nie było objęte zakresem oceny**: zostaje wykazane w podsumowaniu osobno.",
-            "**Nie było możliwe zweryfikowanie spełnienia wymagania**, **Do oceny wymagania niezbędne były dodatkowe informacje lub materiały**, **Funkcjonalność objęta wymaganiem nie była dostępna podczas oceny** oraz **Weryfikacja wymagania została zaplanowana na późniejszy termin**: wymaganie liczy się jako niesprawdzone, więc podsumowanie ma status „ocena częściowa”.",
-            "**Inny powód**: własny opis."
+          "t": "table",
+          "caption": "Powody oceny „Nie dotyczy” i ich skutek",
+          "head": [
+            "Powód",
+            "Skutek w podsumowaniu"
+          ],
+          "rows": [
+            [
+              "Wymaganie nie ma zastosowania do ocenianego produktu lub usługi",
+              "Wymaganie nie dotyczy przedmiotu oceny. Jest wykazane w sekcji „Kryteria niemające zastosowania”, a ocena może być pełna."
+            ],
+            [
+              "Funkcjonalność objęta wymaganiem nie występuje w produkcie lub usłudze",
+              "Jak wyżej."
+            ],
+            [
+              "Wymaganie nie było objęte zakresem oceny",
+              "Wykazane osobno jako wymaganie poza zakresem. Zakres oceny opisz w komentarzu."
+            ],
+            [
+              "Nie było możliwe zweryfikowanie spełnienia wymagania",
+              "Wymaganie liczy się jako niesprawdzone, więc status ma dopisek „ocena częściowa”."
+            ],
+            [
+              "Do oceny wymagania niezbędne były dodatkowe informacje lub materiały",
+              "Jak wyżej: niesprawdzone, „ocena częściowa”."
+            ],
+            [
+              "Funkcjonalność objęta wymaganiem nie była dostępna podczas oceny",
+              "Jak wyżej: niesprawdzone, „ocena częściowa”."
+            ],
+            [
+              "Weryfikacja wymagania została zaplanowana na późniejszy termin",
+              "Jak wyżej: niesprawdzone, „ocena częściowa”."
+            ],
+            [
+              "Inny powód",
+              "Własny opis w polu „Opisz powód”."
+            ]
           ]
         },
         {
           "t": "p",
           "x": "Jeżeli wybierzesz „Nie dotyczy” bez wskazania powodu, aplikacja pokaże błąd, a podsumowanie ostrzeże o jego braku."
+        },
+        {
+          "t": "h3",
+          "x": "Komentarze"
+        },
+        {
+          "t": "p",
+          "x": "Komentarz testu opisuje obserwację. Komentarz wymagania opisuje wniosek, a przy ocenie innej niż propozycja także uzasadnienie. Oba trafiają do podsumowania, więc pisz je tak, żeby osoba czytająca podsumowanie bez dostępu do arkusza zrozumiała, co stwierdzono i gdzie."
+        },
+        {
+          "t": "h3",
+          "x": "Co się stanie, jeśli…"
+        },
+        {
+          "t": "table",
+          "caption": "Typowe sytuacje przy ocenianiu",
+          "head": [
+            "Sytuacja",
+            "Co się dzieje",
+            "Co zrobić"
+          ],
+          "rows": [
+            [
+              "Oceniam wymaganie, zanim ocenię testy",
+              "Aplikacja pozwala na to. Dopóki żaden test nie jest oceniony, nie ma propozycji.",
+              "Oceń testy. Jeśli propozycja będzie inna niż wybrana ocena, pojawi się rozbieżność."
+            ],
+            [
+              "Zmieniam ocenę testu po wybraniu oceny wymagania",
+              "Propozycja przelicza się od nowa. Gdy różni się od wybranej oceny, pojawia się rozbieżność i wymóg uzasadnienia.",
+              "Zmień ocenę wymagania albo napisz uzasadnienie."
+            ],
+            [
+              "Oceniłem testy, ale nie wybrałem oceny wymagania",
+              "Wymaganie ma „Brak oceny”, nie wchodzi do statusu i nie liczy się w postępie. Podsumowanie ostrzega o tym.",
+              "Wybierz ocenę wymagania."
+            ],
+            [
+              "Test jest niespełniony, a wymaganie oceniam jako Spełnione",
+              "Pojawia się rozbieżność, a komentarz wymagania staje się obowiązkowy.",
+              "Napisz uzasadnienie albo popraw ocenę."
+            ],
+            [
+              "Wszystkie testy mają „Nie dotyczy”",
+              "Propozycja to „Nie dotyczy”.",
+              "Wybierz „Nie dotyczy” i wskaż powód."
+            ],
+            [
+              "Wybieram „Nie dotyczy” dla wymagania bez powodu",
+              "Pole powodu oznaczone jest błędem, a podsumowanie wskazuje brak powodu.",
+              "Wskaż powód z listy lub opisz własny."
+            ],
+            [
+              "Wymagania z artykułu 19 nie są włączone",
+              "Nie wchodzą do postępu ani do podsumowania.",
+              "Włącz przełącznik, jeśli chcesz je ocenić."
+            ]
+          ]
         }
       ]
     },
@@ -228,7 +468,7 @@
             "**Arkusz oceny:** postęp („N/M wymagań ocenionych”), zapis pliku JSON i pusty arkusz Excel.",
             "**Wymagania:** lista wymagań arkusza z ikoną stanu przy każdym. Wybranie pozycji przenosi do wymagania.",
             "**Podsumowanie i eksport:** generowanie podsumowania oraz pobieranie plików.",
-            "Na dole: **Słownik pojęć i pomoc** oraz przełącznik motywu jasnego i ciemnego."
+            "Na dole: **Instrukcja użytkownika**, **Słownik pojęć i pomoc** oraz przełącznik motywu jasnego i ciemnego."
           ]
         },
         {
@@ -237,7 +477,15 @@
         },
         {
           "t": "p",
-          "x": "Filtr nad listą wymagań zawęża ją według stanu oceny: wszystkie, bez oceny, spełnione, niespełnione, nie dotyczy (także według powodu) oraz z błędami do uzupełnienia. Lista filtra pokazuje tylko te wartości, które w arkuszu występują. Jeśli przejdziesz do wymagania ukrytego przez filtr, aplikacja sama wyłączy filtr i poinformuje o tym."
+          "x": "Filtr nad listą wymagań zawęża ją według stanu oceny: wszystkie, bez oceny, spełnione, niespełnione, nie dotyczy (także według powodu) oraz z błędami do uzupełnienia. Lista filtra pokazuje tylko te wartości, które w arkuszu występują. Jeśli przejdziesz do wymagania ukrytego przez filtr, aplikacja sama wyłączy filtr i poinformuje o tym. Filtr „Z błędami (do uzupełnienia)” przydaje się przed generowaniem podsumowania, bo pokazuje wymagania z brakującym powodem lub uzasadnieniem."
+        },
+        {
+          "t": "h3",
+          "x": "Filtr testów w wymaganiu"
+        },
+        {
+          "t": "p",
+          "x": "To osobne narzędzie, działające tylko w wymaganiach z grupami testów. Zawęża testy w jednym wymaganiu (nie wymagania na liście) i nie zmienia ocen. Szczegóły w rozdziale „Jak czytać arkusz”."
         }
       ]
     },
@@ -246,12 +494,59 @@
       "title": "Zapis i wznawianie pracy",
       "blocks": [
         {
+          "t": "p",
+          "x": "OZ-PAD zapisuje Twoją pracę sam, jako **kopię roboczą**, ale tylko w tej przeglądarce na tym urządzeniu. Kopia nie zastępuje pliku: **trwały zapis to plik JSON** ([[Ctrl+S]]). Zapisuj go zawsze, gdy kończysz pracę nad oceną."
+        },
+        {
           "t": "h3",
-          "x": "Kopia robocza"
+          "x": "W skrócie"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Kopia robocza zapisuje się sama, chwilę po ostatniej zmianie.",
+            "Kopie znajdziesz na stronie startowej, w sekcji „Kopie robocze”, oraz w panelu bocznym, w grupie „Kopie robocze”.",
+            "Po zapisaniu pliku JSON kopia tej oceny znika, bo nie jest już potrzebna.",
+            "Na innym komputerze lub w innej przeglądarce kopii nie będzie. Tam wczytasz tylko plik JSON."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Jak działa kopia robocza"
         },
         {
           "t": "p",
-          "x": "Każda ocena jest automatycznie zapisywana w tej przeglądarce jako kopia robocza. Informacja z godziną ostatniego zapisu jest nad arkuszem. Kopia jest dostępna tylko w tej przeglądarce na tym urządzeniu. Znika po zapisaniu oceny do pliku JSON albo gdy usuniesz ją ręcznie z listy kopii roboczych. Rozpoczęcie nowej oceny lub wczytanie pliku nie usuwa bieżącej pracy: poprzednia ocena zostaje jako kopia robocza."
+          "x": "Kopia zapisuje się około półtorej sekundy po ostatniej zmianie w kreatorze lub arkuszu, a przy zamykaniu lub ukrywaniu karty dodatkowo, bez czekania. Nad arkuszem pojawia się komunikat, np. „Kopia robocza zapisana w tej przeglądarce o 14:32. Aby zachować ocenę na stałe, zapisz plik JSON (Ctrl+S).”. Czytnik ekranu ogłasza go tylko raz, żeby nie przerywać pracy. Każda ocena ma własną kopię. Kopia istnieje tylko wtedy, gdy w ocenie są zmiany, których nie ma w pliku JSON."
+        },
+        {
+          "t": "h3",
+          "x": "Gdzie są moje kopie i co mogę z nimi zrobić"
+        },
+        {
+          "t": "p",
+          "x": "Na stronie startowej pod kafelkami jest sekcja „Kopie robocze”, którą rozwijasz i zwijasz kliknięciem w nagłówek. Każda pozycja pokazuje nazwę oceny, rodzaj produktu, czas ostatniej zmiany i liczbę ocenionych wymagań. Grupa „Kopie robocze” w panelu bocznym pokazuje te same kopie z godziną ostatniego zapisu (także dla bieżącej oceny)."
+        },
+        {
+          "t": "table",
+          "caption": "Przyciski przy kopii roboczej",
+          "head": [
+            "Przycisk",
+            "Co robi"
+          ],
+          "rows": [
+            [
+              "Otwórz",
+              "Otwiera ocenę w stanie z ostatniego zapisu."
+            ],
+            [
+              "Pobierz JSON",
+              "Zapisuje kopię jako plik JSON bez otwierania jej. Jak po każdym zapisie do pliku, kopia znika z listy. Przydaje się, gdy kopia nie chce się otworzyć."
+            ],
+            [
+              "Usuń",
+              "Usuwa kopię po potwierdzeniu. Tego nie można cofnąć, a zmiany niezapisane w pliku JSON przepadną."
+            ]
+          ]
         },
         {
           "t": "h3",
@@ -259,7 +554,7 @@
         },
         {
           "t": "p",
-          "x": "Plik JSON to trwała kopia oceny. Zapiszesz go przyciskiem „Zapisz plik JSON” w panelu albo skrótem [[Ctrl+S]] (na komputerze Apple [[Cmd+S]]). Nazwa pliku ma postać „arkusz_profil_produkt_data.json”. Zapisuj plik na koniec każdej sesji pracy i przechowuj go razem z dokumentacją badania."
+          "x": "Plik JSON to trwała kopia oceny. Zapiszesz go przyciskiem „Zapisz plik JSON” w panelu albo skrótem [[Ctrl+S]] (na komputerze Apple [[Cmd+S]]). Przechowuj plik tam, gdzie trzymasz dokumentację badania, a nie tylko w folderze pobranych plików."
         },
         {
           "t": "h3",
@@ -267,11 +562,77 @@
         },
         {
           "t": "p",
-          "x": "Wybierz kafelek **Wczytaj zapisany stan** albo użyj skrótu [[Ctrl+O]], a następnie wskaż plik JSON zapisany w OZ-PAD. Po wczytaniu aplikacja ustawia fokus na pierwszym wymaganiu bez oceny, żebyś mógł kontynuować od właściwego miejsca."
+          "x": "Wybierz kafelek **Wczytaj zapisany stan** albo użyj skrótu [[Ctrl+O]], a następnie wskaż plik JSON zapisany w OZ-PAD. Po wczytaniu aplikacja przewija do pierwszego wymagania bez oceny, żebyś mógł kontynuować od właściwego miejsca. Praca dalej jest autozapisywana, ale już w tej przeglądarce, więc po zakończeniu zapisz plik ponownie."
         },
         {
-          "t": "note",
-          "x": "Plik zapisany w nowszej wersji aplikacji można wczytać w starszej, ale po ponownym zapisie ze starszej wersji zniknie wskazany powód oceny „Nie dotyczy”. Do pracy nad jedną oceną używaj tej samej wersji aplikacji."
+          "t": "p",
+          "x": "Jeżeli dla wczytywanej oceny istnieje nowsza kopia robocza, aplikacja zapyta, którą wersję otworzyć. Porównaj daty w oknie i wybierz nowszą, chyba że celowo wracasz do starego pliku. Wybranie pliku usuwa kopię roboczą."
+        },
+        {
+          "t": "h3",
+          "x": "Nowa ocena, wczytanie pliku, otwarcie innej kopii"
+        },
+        {
+          "t": "p",
+          "x": "Bieżąca praca nie przepada: przed zmianą aplikacja zachowuje ją jako kopię roboczą. Za pierwszym razem zobaczysz okno z wyjaśnieniem, później krótki komunikat, że poprzednia ocena czeka w sekcji „Kopie robocze”. Wyjście z arkusza do przeglądarki wymagań lub na stronę główną nie wywołuje pytań, bo arkusz jest bezpieczny w kopii roboczej. Pytanie pojawia się tylko wtedy, gdy autozapis nie działa."
+        },
+        {
+          "t": "h3",
+          "x": "Co się stanie, jeśli…"
+        },
+        {
+          "t": "table",
+          "caption": "Sytuacje związane z zapisem",
+          "head": [
+            "Sytuacja",
+            "Co się dzieje",
+            "Co zrobić"
+          ],
+          "rows": [
+            [
+              "Zamknę kartę lub przeglądarkę",
+              "Kopia została zapisana, praca czeka w sekcji „Kopie robocze”.",
+              "Otwórz aplikację i wybierz „Otwórz” przy kopii."
+            ],
+            [
+              "Otwieram tę samą ocenę w drugiej karcie",
+              "Ocena może być otwarta tylko w jednej karcie. Druga karta pokazuje komunikat, że jest otwarta gdzie indziej.",
+              "Przejdź do pierwszej karty i tam kontynuuj."
+            ],
+            [
+              "Pracuję w trybie prywatnym (incognito)",
+              "Przeglądarki zwykle usuwają dane trybu prywatnego po zamknięciu okna.",
+              "Przed zamknięciem okna zapisz plik JSON."
+            ],
+            [
+              "Czyszczę dane przeglądarki",
+              "Kopie robocze są danymi tej przeglądarki i mogą zostać usunięte razem z nimi.",
+              "Zapisz plik JSON przed czyszczeniem."
+            ],
+            [
+              "Przechodzę na inną przeglądarkę lub komputer",
+              "Kopii tam nie ma, każda przeglądarka ma własne.",
+              "Zapisz plik JSON i wczytaj go na drugim urządzeniu."
+            ],
+            [
+              "Zapiszę plik JSON",
+              "Kopia tej oceny znika, bo plik jest już aktualny.",
+              "Nic, tak ma być."
+            ]
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Rozwiązywanie problemów"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**„Nie można zapisać kopii roboczej w tej przeglądarce”.** Autozapis nie działa, najczęściej w trybie prywatnym lub gdy przeglądarka blokuje przechowywanie danych. Zapisuj plik JSON ręcznie ([[Ctrl+S]]). Dopóki autozapis nie działa, aplikacja pyta przed zastąpieniem arkusza („Odrzuć zmiany i kontynuuj” albo „Wróć do arkusza”), a przeglądarka ostrzega przy zamykaniu karty.",
+            "**„Ta ocena jest otwarta w innej karcie tej przeglądarki”.** Ocena jest używana w innej karcie lub oknie. Przejdź do niej. Jeśli tamta karta już nie istnieje, zamknij wszystkie karty OZ-PAD i spróbuj ponownie.",
+            "**Nie widzę swojej kopii na liście.** Sprawdź, czy pracujesz w tej samej przeglądarce i na tym samym urządzeniu, czy sekcja „Kopie robocze” nie jest zwinięta, czy nie zapisałeś wcześniej pliku JSON (wtedy kopia znika celowo) i czy nie czyściłeś danych przeglądarki.",
+            "**Kopia nie chce się otworzyć.** Aplikacja pokaże komunikat o błędzie. Wybierz „Pobierz JSON” przy tej kopii: zapisze plik z Twoją oceną bez otwierania kopii w arkuszu. Zachowaj pobrany plik w bezpiecznym miejscu i wczytaj go na stronie startowej. Jeśli się nie wczyta, plik nadal zawiera Twoje dane, więc go nie usuwaj."
+          ]
         }
       ]
     },
@@ -281,7 +642,49 @@
       "blocks": [
         {
           "t": "p",
-          "x": "Podsumowanie generujesz przyciskiem **Generuj podsumowanie** na końcu arkusza albo w panelu. Po zmianie ocen odśwież je przyciskiem **Aktualizuj podsumowanie**."
+          "x": "Podsumowanie generujesz przyciskiem **Generuj podsumowanie** na końcu arkusza albo w panelu. Po zmianie ocen odśwież je przyciskiem **Aktualizuj podsumowanie**. Podsumowanie powstaje z ocen wymagań. Oceny testów pokazuje jako szczegóły przy wymaganiach."
+        },
+        {
+          "t": "h3",
+          "x": "Status oceny"
+        },
+        {
+          "t": "p",
+          "x": "Status zależy od tego, czy są wymagania niespełnione i czy wszystkie wymagania zostały sprawdzone. Wymaganie niesprawdzone to takie bez oceny albo ocenione „Nie dotyczy” z powodem wskazującym, że nie dało się go zweryfikować (cztery powody z rozdziału „Ocenianie testów i wymagań”). Ocena jest **pełna**, gdy takich wymagań nie ma, a w przeciwnym razie **częściowa**."
+        },
+        {
+          "t": "table",
+          "caption": "Statusy w podsumowaniu",
+          "head": [
+            "Status",
+            "Kiedy"
+          ],
+          "rows": [
+            [
+              "ZGODNY (ocena pełna)",
+              "Wszystkie wymagania są sprawdzone, żadne nie jest niespełnione, a co najmniej jedno jest spełnione."
+            ],
+            [
+              "NIEZGODNY (ocena pełna)",
+              "Wszystkie wymagania są sprawdzone, a co najmniej jedno jest niespełnione."
+            ],
+            [
+              "NIEZGODNY (ocena częściowa)",
+              "Co najmniej jedno wymaganie jest niespełnione, a część wymagań jest niesprawdzona."
+            ],
+            [
+              "ZGODNY W SPRAWDZONYM ZAKRESIE",
+              "Żadne sprawdzone wymaganie nie jest niespełnione, ale część wymagań jest niesprawdzona. To nie jest stwierdzenie zgodności całości."
+            ],
+            [
+              "BRAK MAJĄCYCH ZASTOSOWANIE WYMAGAŃ",
+              "Wszystkie ocenione wymagania mają „Nie dotyczy”. Przy niesprawdzonych wymaganiach dopisek „W SPRAWDZONYM ZAKRESIE”."
+            ],
+            [
+              "BRAK OCENY",
+              "Nie oceniono żadnego wymagania. Podsumowanie się nie generuje."
+            ]
+          ]
         },
         {
           "t": "h3",
@@ -290,29 +693,43 @@
         {
           "t": "ul",
           "items": [
-            "**Status** oceny: ZGODNY, NIEZGODNY, ZGODNY W SPRAWDZONYM ZAKRESIE, BRAK OCENY albo BRAK MAJĄCYCH ZASTOSOWANIE WYMAGAŃ, z dopiskiem „ocena pełna” lub „ocena częściowa”.",
-            "Datę oceny i zakres.",
-            "Wymagania niespełnione wraz z niespełnionymi testami i komentarzami oraz wymagania spełnione z komentarzami.",
+            "Status oraz datę oceny.",
+            "Ostrzeżenia na górze: brak oceny wymagania przy ocenionych testach, brak powodu przy „Nie dotyczy” i brak uzasadnienia oceny innej niż proponowana.",
+            "Opis wyniku z nazwą produktu lub usługi.",
+            "**Wymagania dostępności (Art. 7–21):** wykryte niezgodności (z niespełnionymi testami, spełnionymi z komentarzem i wykluczonymi z opisem przyczyny), kryteria ocenione jako spełnione, kryteria niemające zastosowania (z powodem) i kryteria niepoddane ocenie.",
+            "**Obowiązki informacyjne (Art. 22, 23, 24, 26, 32, 33):** te same kategorie dla obowiązków dotyczących informacji i dokumentów, pokazane osobno.",
             "Oceny inne niż proponowane na podstawie testów, razem z informacją o uzasadnieniu.",
-            "Powody ocen „Nie dotyczy”.",
-            "Ostrzeżenia: brak oceny wymagania przy ocenionych testach, brak powodu „Nie dotyczy”, brak uzasadnienia oceny innej niż proponowana."
+            "**Wnioski** i przyciski pobierania."
           ]
-        },
-        {
-          "t": "p",
-          "x": "Ocena jest **pełna**, gdy wszystkie wymagania mają ocenę, a żadne nie jest niesprawdzone. W przeciwnym razie jest **częściowa**."
         },
         {
           "t": "h3",
           "x": "Pliki do pobrania"
         },
         {
-          "t": "ul",
-          "items": [
-            "**Pobierz ocenę z podsumowaniem (Excel):** arkusz z ocenami testów i wymagań oraz podsumowaniem, w którym obowiązki informacyjne (artykuły 22, 23, 24, 26, 32 i 33) są pokazane osobno.",
-            "**Pobierz podsumowanie (ODT):** dokument tekstowy do edycji w edytorze tekstu.",
-            "**Pobierz pusty arkusz Excel (do wypełnienia):** arkusz bez ocen do pracy poza aplikacją.",
-            "**Zapisz plik JSON:** stan oceny do dalszej pracy w aplikacji."
+          "t": "table",
+          "caption": "Pliki",
+          "head": [
+            "Przycisk",
+            "Co dostajesz"
+          ],
+          "rows": [
+            [
+              "Pobierz ocenę z podsumowaniem (Excel)",
+              "Arkusz z ocenami testów i wymagań oraz podsumowaniem."
+            ],
+            [
+              "Pobierz podsumowanie (ODT)",
+              "Dokument tekstowy do edycji w edytorze tekstu."
+            ],
+            [
+              "Pobierz pusty arkusz Excel (do wypełnienia)",
+              "Arkusz bez ocen do pracy poza aplikacją. Dostępny od razu po wygenerowaniu arkusza."
+            ],
+            [
+              "Zapisz plik JSON",
+              "Stan oceny do dalszej pracy w aplikacji."
+            ]
           ]
         },
         {
@@ -331,11 +748,11 @@
         },
         {
           "t": "p",
-          "x": "Otwiera się w nowej karcie z kafelka na stronie startowej albo z panelu. Pozwala przeglądać wymagania na dwa sposoby: **Według Ustawy** (artykuły i ustępy) oraz **Według Normy EN 301 549** (rozdziały normy). Kategorie wybierasz kafelkami. Pole wyszukiwania znajduje wymagania niezależnie od kolejności słów, wielkości liter, polskich znaków i odmiany, a kod klauzuli, np. C.9.1.4.3, traktuje jako całość."
+          "x": "Otwiera się w nowej karcie z kafelka na stronie startowej albo z panelu. Pozwala przeglądać wymagania na dwa sposoby: **Według Ustawy** (kategorie odpowiadają artykułom: np. Art. 7 Informacje o produkcie, Art. 12 Wymagania ogólne, Art. 22 Usługi wsparcia, Art. 32–33 Informacje o usługach) oraz **Według Normy EN 301 549** (rozdziały normy). Kategorie wybierasz kafelkami. Pole wyszukiwania znajduje wymagania niezależnie od kolejności słów, wielkości liter, polskich znaków i odmiany, a kod klauzuli, np. C.9.1.4.3, traktuje jako całość. Klawisz [[Esc]] czyści pole i wraca do przeglądania."
         },
         {
           "t": "p",
-          "x": "Otwarta z arkusza przeglądarka ma przycisk „Wróć do arkusza oceny”, który przywraca arkusz w miejscu, w którym skończyłeś pracę."
+          "x": "Otwarta z arkusza przeglądarka ma przycisk „Wróć do arkusza oceny”, który przywraca arkusz w miejscu, w którym skończyłeś pracę. Przeglądarka jest przydatna, gdy chcesz sprawdzić, jakie wymagania obejmuje dany rodzaj usługi albo które wymagania opierają się na konkretnej klauzuli normy, bez zakładania arkusza."
         },
         {
           "t": "h3",
@@ -344,6 +761,14 @@
         {
           "t": "p",
           "x": "Ikona znaku zapytania w nagłówku (i pozycja w panelu) otwiera okno ze słownikiem pojęć używanych w ustawie i w arkuszu."
+        },
+        {
+          "t": "h3",
+          "x": "Instrukcja"
+        },
+        {
+          "t": "p",
+          "x": "Ta instrukcja otwiera się z kafelka na stronie startowej albo z pozycji „Instrukcja użytkownika” w dolnej części panelu. W nowej karcie spis rozdziałów jest w panelu bocznym, a przyciski w górnej części strony pobierają ją jako plik ODT albo drukują (można zapisać jako PDF)."
         }
       ]
     },
@@ -361,7 +786,7 @@
             "[[Ctrl+S]] ([[Cmd+S]]): zapisz plik JSON.",
             "[[Ctrl+O]]: wczytaj plik JSON.",
             "[[Alt+M]]: otwórz lub zamknij panel.",
-            "[[Esc]]: zamknij okno albo panel."
+            "[[Esc]]: zamknij okno albo panel; w przeglądarce wymagań także wyczyść pole wyszukiwania."
           ]
         },
         {
@@ -370,21 +795,363 @@
         },
         {
           "t": "p",
-          "x": "Aplikacją można w całości sterować klawiaturą. Pierwszy element na stronie to odnośnik „Pomiń nawigację”. Zmiany stanu, np. filtr wyłączony po skoku do wymagania, są ogłaszane czytnikom ekranu. Motyw jasny lub ciemny przełączysz przyciskiem w nagłówku albo w panelu."
+          "x": "Aplikacją można w całości sterować klawiaturą. Pierwszy element na stronie to odnośnik „Pomiń nawigację”. Zmiany stanu, np. filtr wyłączony po skoku do wymagania, są ogłaszane czytnikom ekranu. Motyw jasny lub ciemny przełączysz przyciskiem w dolnej części panelu."
         },
         {
           "t": "h3",
           "x": "Najczęstsze problemy"
         },
         {
+          "t": "table",
+          "caption": "Problemy i rozwiązania",
+          "head": [
+            "Problem",
+            "Co zrobić"
+          ],
+          "rows": [
+            [
+              "Nie widzę kopii roboczej",
+              "Kopie są zapisane w konkretnej przeglądarce na konkretnym urządzeniu, a w trybie prywatnym mogą nie przetrwać zamknięcia okna. Wyczyszczenie danych przeglądarki je usuwa, dlatego zapisuj plik JSON."
+            ],
+            [
+              "Brakuje przycisków Excel i ODT z podsumowaniem",
+              "Najpierw wygeneruj podsumowanie."
+            ],
+            [
+              "Plik JSON się nie wczytuje",
+              "Użyj pliku zapisanego przez OZ-PAD (rozszerzenie .json), bez zmian w jego treści."
+            ],
+            [
+              "Wymagania znikły z listy",
+              "Sprawdź filtr „Pokaż” w panelu i ustaw „Wszystkie”."
+            ],
+            [
+              "Nie wiem, czy ocena jest pełna",
+              "Wygeneruj podsumowanie: dopisek „ocena częściowa” oznacza, że część wymagań nie ma oceny albo jest niesprawdzona."
+            ],
+            [
+              "Test mówi, żeby użyć narzędzia, którego nie mam",
+              "Przy teście są nazwy i ścieżki w programach. Jeśli nie możesz wykonać testu, oceń wymaganie jako „Nie dotyczy” z powodem, że nie dało się go zweryfikować, i opisz przyczynę w komentarzu."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-przygotowanie",
+      "title": "Poradnik kontroli: zakres i przygotowanie",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Cztery ostatnie rozdziały to rekomendacje praktyczne dla osoby prowadzącej kontrolę. Opierają się na przepisach ustawy, ale same nie są wymogiem ustawy ani normy. Podane w nich artykuły wskazują, skąd bierze się dany dokument lub obowiązek."
+        },
+        {
+          "t": "h3",
+          "x": "Krok 1. Ustal, czy ustawa dotyczy podmiotu i przedmiotu"
+        },
+        {
           "t": "ul",
           "items": [
-            "**Nie widzę kopii roboczej.** Kopie są zapisane w konkretnej przeglądarce na konkretnym urządzeniu, a w trybie prywatnym mogą nie przetrwać zamknięcia okna. Wyczyszczenie danych przeglądarki je usuwa, dlatego zapisuj plik JSON.",
-            "**Brakuje przycisków Excel i ODT z podsumowaniem.** Najpierw wygeneruj podsumowanie.",
-            "**Plik JSON się nie wczytuje.** Użyj pliku zapisanego przez OZ-PAD (rozszerzenie .json), bez zmian w jego treści.",
-            "**Wymagania znikły z listy.** Sprawdź filtr „Pokaż” w panelu i ustaw „Wszystkie”.",
-            "**Nie wiem, czy ocena jest pełna.** Wygeneruj podsumowanie: dopisek „ocena częściowa” oznacza, że część wymagań nie ma oceny albo jest niesprawdzona."
+            "**Przedmiot.** Ustawa obejmuje wymienione z nazwy produkty (Art. 3 ust. 1) i usługi (Art. 3 ust. 2). Jeśli to, co oceniasz, nie mieści się w żadnym z 20 profili, arkusz nie będzie właściwym narzędziem.",
+            "**Podmiot.** Za produkty odpowiadają producenci, upoważnieni przedstawiciele, importerzy i dystrybutorzy, a za usługi usługodawcy (Art. 2). Arkusz produktu obejmuje obowiązki producenta, więc ustal, kogo dotyczy badanie.",
+            "**Wyłączenia (Art. 4).** Ustawy nie stosuje się m.in. do usług oferowanych przez mikroprzedsiębiorców, do treści na stronach, które nie są finansowane ani tworzone przez dany podmiot i nie są pod jego kontrolą, do map i geoportali w określonym zakresie oraz do komunikacji miejskiej (z wyjątkiem terminali samoobsługowych z Art. 3 ust. 2 pkt 3 lit. e). Zapytaj, czy podmiot jest mikroprzedsiębiorcą, i zanotuj odpowiedź."
           ]
+        },
+        {
+          "t": "h3",
+          "x": "Krok 2. Ustal zakres i granice badania"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Zapisz w polu „Opis / Wersja / URL”, co dokładnie oceniasz: adres strony lub aplikacji, numer wersji, wersję oprogramowania urządzenia i datę badania. Po zmianach u kontrolowanego ocena odnosi się do wersji, którą widziałeś.",
+            "Ustal środowiska badania: przeglądarki, systemy, urządzenia i narzędzia wspomagające, których użyjesz. Zapisz ich wersje (np. w komentarzu pierwszego testu).",
+            "Zdecyduj, czy włączasz wymagania artykułu 19. Włącz je, jeśli produkt lub usługa ma funkcje, których nie obejmują wymagania z artykułów 7–18."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Krok 3. Poproś o dokumenty przed badaniem"
+        },
+        {
+          "t": "p",
+          "x": "Dokumenty kontrolowanego podmiotu mówią, co deklaruje, i pozwalają ustalić, na czym się skupić. Poproś o nie na początku, bo bez nich część wymagań ocenisz tylko ze spostrzeżeń, a nie z dowodów. Jeśli kontrolę prowadzi organ nadzoru, usługodawca ma obowiązek udzielać informacji koniecznych do wykazania zgodności (Art. 32 ust. 2 pkt 7)."
+        },
+        {
+          "t": "h3",
+          "x": "Dla usługi"
+        },
+        {
+          "t": "table",
+          "caption": "Dokumenty i informacje do uzyskania od usługodawcy",
+          "head": [
+            "Co",
+            "Podstawa",
+            "Do czego służy w kontroli"
+          ],
+          "rows": [
+            [
+              "Lista produktów i systemów używanych do oferowania i świadczenia usługi (strony, aplikacje, terminale, kioski, systemy płatnicze, urządzenia mobilne)",
+              "Art. 12 ust. 1",
+              "Wyznacza, które produkty podlegają wymaganiom z artykułów 7–11 i co oprócz stron trzeba będzie obejrzeć."
+            ],
+            [
+              "Regulamin świadczenia usług lub równoważny dokument z informacjami o usłudze, o tym, co jest niezbędne do korzystania z niej, i o tym, jak spełnia wymagania dostępności",
+              "Art. 32 ust. 2 pkt 1",
+              "Warstwa informacyjna: pokazuje deklarowane funkcje, kanały i rozwiązania. Od niej zacznij."
+            ],
+            [
+              "Informacje o procesie oferowania lub świadczenia usługi i jego monitorowaniu",
+              "Art. 32 ust. 2 pkt 2",
+              "Mapa procesów, z której wybierzesz próbkę do badania."
+            ],
+            [
+              "Własna ocena zgodności usługi z wymaganiami dostępności",
+              "Art. 32 ust. 1",
+              "Punkt odniesienia: porównujesz ją z własnymi ustaleniami."
+            ],
+            [
+              "Dokumentacja oceny, czy spełnienie wymagania oznacza zasadniczą zmianę właściwości usługi albo nieproporcjonalne obciążenie, wraz z datą oceny",
+              "Art. 21 ust. 2 i 5",
+              "Uzasadnia ewentualne wyłączenia. Dokumentacja jest przechowywana 5 lat, a ocena powtarzana nie rzadziej niż co 5 lat (Art. 21 ust. 6 i 10)."
+            ],
+            [
+              "Informacje o usługach wsparcia (pomoc techniczna, centrum obsługi telefonicznej, usługi przekazu, szkolenia)",
+              "Art. 22",
+              "Do oceny wymagań z sekcji „Usługi wsparcia”."
+            ],
+            [
+              "Informacja o stanie dostępności pomieszczeń i budynków wykorzystywanych do świadczenia usługi albo certyfikat dostępności",
+              "Art. 33 ust. 1",
+              "Do oceny wymagań z sekcji „Informacje o usługach”."
+            ],
+            [
+              "Dla usług przewozowych: podstawa uznania usługi za spełniającą wymagania informacyjne na podstawie przepisów szczególnych (m.in. o prawach pasażerów)",
+              "Art. 20 ust. 2",
+              "Wyjaśnia, które wymagania informacyjne uznaje się za spełnione bez odrębnego badania."
+            ]
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Dla produktu"
+        },
+        {
+          "t": "table",
+          "caption": "Dokumenty i materiały do uzyskania od producenta",
+          "head": [
+            "Co",
+            "Podstawa",
+            "Do czego służy w kontroli"
+          ],
+          "rows": [
+            [
+              "Egzemplarz produktu w wersji oferowanej do obrotu albo dostęp do niego, z numerem wersji oprogramowania",
+              "—",
+              "Do badania funkcji i interfejsu. Wersję zapisz w polu „Opis / Wersja / URL”."
+            ],
+            [
+              "Instrukcje, etykiety, ostrzeżenia oraz opakowanie, w tym informacja o miejscu publicznego udostępnienia instrukcji",
+              "Art. 7 ust. 1",
+              "Do wymagań z sekcji „Informacje o produkcie”."
+            ],
+            [
+              "Wykaz narzędzi wspomagających testowanych razem z produktem",
+              "Art. 7 ust. 1 pkt 2 lit. d",
+              "Pokazuje, z jakimi narzędziami producent deklaruje współpracę."
+            ],
+            [
+              "Dokumentacja techniczna: ogólny opis produktu oraz wykaz norm lub opisy rozwiązań przyjętych w celu spełnienia wymagań, z wyszczególnieniem zastosowanych części norm",
+              "Art. 23 ust. 3 i 4",
+              "Pokazuje, które klauzule normy producent stosował. Od niej zacznij badanie produktu."
+            ],
+            [
+              "Deklaracja zgodności, z informacją o niespełnianych wymaganiach, jeśli producent powołał się na wyłączenie",
+              "Art. 24 ust. 2 i 3",
+              "Deklarowany zakres zgodności. Sprawdź aktualność i datę."
+            ],
+            [
+              "Oznakowanie produktu oraz dane identyfikacyjne i dane kontaktowe producenta w języku polskim",
+              "Art. 23 ust. 6 pkt 2; Art. 26 ust. 1 i 2",
+              "Do wymagań z sekcji „Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja”."
+            ],
+            [
+              "Opis procedur utrzymania zgodności w produkcji seryjnej",
+              "Art. 25",
+              "Do wymagań z tej samej sekcji."
+            ],
+            [
+              "Dokumentacja oceny zasadniczej zmiany lub nieproporcjonalnego obciążenia, jeżeli producent się na nią powołuje",
+              "Art. 21 ust. 2 i 5",
+              "Uzasadnia deklarowane wyłączenia."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-kolejnosc",
+      "title": "Poradnik kontroli: kolejność badania",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Arkusz nie wymusza kolejności. Możesz przechodzić po wymaganiach w dowolnej, wybierając je z listy w panelu. Poniższa kolejność jest rekomendacją i zakłada, że najpierw ustalasz, co kontrolowany deklaruje, a dopiero potem to sprawdzasz."
+        },
+        {
+          "t": "h3",
+          "x": "Kontrola usługi"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "**Informacje o dostępności usługi (Art. 12 ust. 2 pkt 1 oraz Art. 32–33).** Zacznij od warstwy informacji, bo to tu usługodawca wskazuje, jakimi kanałami świadczy usługę (strona, aplikacja, placówka, telefon), jakie ma funkcje i produkty, z jakimi narzędziami wspomagającymi współpracuje i jak spełnia wymagania. Z tych informacji wypisz: kluczowe procesy do badania, listę produktów, deklarowane wyłączenia i obietnice, które trzeba będzie sprawdzić. Zanotuj je w komentarzach.",
+            "**Forma informacji (Art. 12 ust. 2 pkt 2).** Sprawdź, czy te same informacje (regulamin, instrukcje, umowy, dokumenty do pobrania) są dostępne w postaci elektronicznej w sposób postrzegalny, funkcjonalny, zrozumiały i kompatybilny. Dostępność formy dokumentów oceniasz tylko tutaj, a w wymaganiach branżowych ocenisz już samą treść.",
+            "**Strony i aplikacje (Art. 12 ust. 2 pkt 3).** Dobierz próbkę stron i ekranów według procesów z kroku 1 i przejdź testy z grup. To największa część badania.",
+            "**Produkty używane do świadczenia usługi (Art. 12 ust. 1).** Sprawdź, czy dla każdego produktu z listy usługodawca ma dane o zgodności (deklaracja, dokumentacja). Jeśli produkt jest własnością lub dostarcza go usługodawca (np. kiosk lub terminal), rozważ osobny arkusz produktu.",
+            "**Wymagania branżowe (Art. 13–18)** właściwe dla rodzaju usługi oraz **usługi wsparcia (Art. 22)**.",
+            "**Kryteria funkcjonalne (Art. 19)**, jeśli są włączone.",
+            "**Podsumowanie.** Wygeneruj je dopiero po przejściu wszystkich wymagań i sprawdzeniu filtra „Z błędami (do uzupełnienia)”."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Kontrola produktu"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "**Identyfikacja i dokumenty (Art. 23–26).** Zacznij od dokumentów producenta: dokumentacja techniczna i deklaracja zgodności mówią, które części normy producent stosował i czy powołał się na wyłączenia. To wyznacza, które wymagania sprawdzisz szczegółowo, a które tylko zweryfikujesz.",
+            "**Instrukcje, etykiety i opakowanie (Art. 7).** Zacznij od oględzin: to, co użytkownik widzi pierwsze, jest najłatwiejsze do porównania z deklaracjami.",
+            "**Funkcje i interfejs (Art. 8)** oraz wymagania szczególne dla rodzaju produktu (**Art. 9, 10 lub 11**). Badaj na produkcie w stanie, w jakim trafia do użytkownika, z narzędziami wspomagającymi z wykazu producenta.",
+            "**Usługi wsparcia (Art. 22)** związane z produktem.",
+            "**Kryteria funkcjonalne (Art. 19)**, jeśli są włączone.",
+            "**Podsumowanie.**"
+          ]
+        },
+        {
+          "t": "note",
+          "x": "W arkuszu produktu sekcja „Oznakowanie CE, deklaracja zgodności, produkcja seryjna i identyfikacja” jest przed kryteriami funkcjonalnymi, ale po wymaganiach Art. 7–9. Skorzystaj z listy wymagań w panelu, żeby zacząć od niej."
+        }
+      ]
+    },
+    {
+      "id": "p-badanie",
+      "title": "Poradnik kontroli: próbka, warunki i dowody",
+      "blocks": [
+        {
+          "t": "h3",
+          "x": "Dobór próbki"
+        },
+        {
+          "t": "p",
+          "x": "Strony i aplikacje mają zwykle zbyt wiele ekranów, żeby zbadać wszystkie. Dobierz próbkę według procesów, które kontrolowany sam wskazał w informacji o usłudze (krok 1 z poprzedniego rozdziału), i uzupełnij ją o elementy, które występują wszędzie."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Procesy od początku do końca:** np. wyszukanie, logowanie lub rejestracja, wybór oferty, koszyk, płatność, potwierdzenie, kontakt i pomoc. Dla wymagania Art. 12 ust. 2 pkt 3 przykłady procesów dla każdego rodzaju usługi są w opisie „Jak to rozumieć?”.",
+            "**Różne szablony stron:** strona główna, lista, szczegóły, formularz, dokument do pobrania. Błąd w szablonie powtarza się na wielu stronach.",
+            "**Elementy wspólne:** nawigacja, stopka, wyszukiwarka, okna dialogowe, komunikaty błędów.",
+            "**Dokumenty:** regulamin, polityka, umowa i instrukcja w formie, w jakiej użytkownik je dostaje."
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Zapisz w komentarzu, jakie strony lub ekrany wchodziły do próbki. Dzięki temu wynik będzie można powtórzyć i porównać przy następnej kontroli."
+        },
+        {
+          "t": "h3",
+          "x": "Warunki badania"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Badaj w jednym, opisanym środowisku. Jeśli zmieniasz przeglądarkę, system lub narzędzie wspomagające, zapisz to w komentarzu.",
+            "Używaj narzędzi wskazanych w teście, bo kroki i nazwy opcji w nich są opisane tak, jak widać je w polskim interfejsie.",
+            "Nie zmieniaj ustawień konta ani danych kontrolowanego, jeśli test tego nie wymaga. Płatności i zamówienia przeprowadzaj tylko na kontach testowych albo w trybie, który kontrolowany udostępnia do badania."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Co zapisywać jako dowód"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Komentarz testu: gdzie to wystąpiło (adres lub ekran), co zaobserwowałeś, w jakim środowisku, jak to odtworzyć.",
+            "Zrzuty ekranu i nagrania przechowuj poza aplikacją, bo w arkuszu nie ma pola na załączniki. W komentarzu wpisz nazwę pliku z dowodem, żeby dało się go odnaleźć.",
+            "Dla ocen innych niż propozycja napisz, który test lub który argument przemawia za wybraną oceną."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Kiedy „Nie dotyczy”, a kiedy „niesprawdzone”"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Nie dotyczy:** funkcja nie występuje w badanym produkcie lub usłudze albo wymaganie nie dotyczy tego rodzaju przedmiotu. To wynik badania.",
+            "**Niesprawdzone:** nie mogłeś zbadać wymagania (brak dostępu, brak narzędzia, brak informacji, funkcja niedostępna, badanie odłożone). Wybierz właściwy powód „Nie dotyczy”, bo wtedy podsumowanie ma status częściowy i nie sugeruje, że wszystko sprawdzono.",
+            "**Poza zakresem:** wymaganie świadomie wyłączyłeś z badania. Zapisz zakres w komentarzu."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Wyłączenia i powoływanie się na normę"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Art. 21 (zasadnicza zmiana, nieproporcjonalne obciążenie).** Jeśli kontrolowany powołuje się na wyłączenie, poproś o dokumentację oceny (Art. 21 ust. 5). Brak dokumentacji lub brak informacji dla organu (Art. 21 ust. 8) odnotuj w komentarzu. Ocenę wymagania wystawiasz Ty.",
+            "**Art. 20 (domniemanie zgodności z normą).** Jeśli kontrolowany deklaruje zgodność z normą zharmonizowaną, sprawdź, które jej części stosuje, i czy dotyczą badanego wymagania. Klauzule normy dla wymagania widzisz w sekcji „Powiązane klauzule”. Zgodność z normą dotyczy tylko zakresu, który ona obejmuje."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-wnioski",
+      "title": "Poradnik kontroli: wnioski i zakończenie",
+      "blocks": [
+        {
+          "t": "h3",
+          "x": "Przed generowaniem podsumowania"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Użyj filtra „Bez oceny” w panelu i sprawdź, czy każde wymaganie ma ocenę.",
+            "Użyj filtra „Z błędami (do uzupełnienia)”, żeby uzupełnić brakujące powody „Nie dotyczy” i uzasadnienia ocen innych niż propozycja.",
+            "Przejrzyj oceny „Nie dotyczy” z powodami niesprawdzenia: każda z nich robi z oceny pełnej ocenę częściową.",
+            "Sprawdź decyzję o artykule 19: jeśli przełącznik jest wyłączony, jego wymagań nie ma w postępie ani w podsumowaniu."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Jak czytać wynik"
+        },
+        {
+          "t": "p",
+          "x": "Status w podsumowaniu opisuje oceny, które wystawiłeś, a nie opinię prawną o produkcie lub usłudze. „Zgodny w sprawdzonym zakresie” nie oznacza zgodności całości. Przekazując wynik kontrolowanemu, podaj zakres badania (próbka, środowisko, wersja, data) i wskaż, które wymagania były niesprawdzone."
+        },
+        {
+          "t": "h3",
+          "x": "Co przekazać"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "**Plik Excel albo ODT z podsumowaniem** jako wynik kontroli.",
+            "**Plik JSON** zachowaj dla siebie, jako podstawę do kontroli powtórnej.",
+            "Zrzuty i nagrania, do których odwołują się komentarze, przekaż razem z podsumowaniem albo zachowaj w dokumentacji badania."
+          ]
+        },
+        {
+          "t": "h3",
+          "x": "Kontrola powtórna"
+        },
+        {
+          "t": "p",
+          "x": "Wczytaj zapisany plik JSON, zmień oceny tylko tam, gdzie kontrolowany wprowadził poprawki, i zaktualizuj w polu „Opis / Wersja / URL” numer wersji. Wygeneruj nowe podsumowanie. Jeśli zmienił się zakres usługi albo wersja produktu, rozważ nowy arkusz, żeby wynik nie opisywał dwóch różnych stanów jednocześnie."
         }
       ]
     }

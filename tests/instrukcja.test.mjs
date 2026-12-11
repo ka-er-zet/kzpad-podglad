@@ -18,9 +18,10 @@ test('dane instrukcji: każdy rozdział ma unikalny identyfikator, tytuł i niep
         assert.ok(c.id && c.title && c.blocks.length, `rozdział ${c.id}`);
         assert.ok(!ids.has(c.id), `powtórzony id ${c.id}`); ids.add(c.id);
         for (const b of c.blocks) {
-            assert.ok(['p', 'h3', 'ol', 'ul', 'note'].includes(b.t), `typ bloku ${b.t}`);
+            assert.ok(['p', 'h3', 'ol', 'ul', 'note', 'table'].includes(b.t), `typ bloku ${b.t}`);
             if (b.t === 'ol' || b.t === 'ul') assert.ok(b.items.length > 0);
-            else assert.ok(b.x && b.x.trim().length > 0);
+            if (b.t === 'table') { assert.ok(b.caption && b.head.length >= 2 && b.rows.length > 0); b.rows.forEach(r => assert.equal(r.length, b.head.length, `wiersz tabeli „${b.caption}”`)); }
+            else if (b.t !== 'ol' && b.t !== 'ul') assert.ok(b.x && b.x.trim().length > 0);
         }
     }
 });
@@ -146,10 +147,11 @@ test('plik ODT: poprawny pakiet z nagłówkami i wszystkimi rozdziałami', async
     const info = await p.evaluate(async (b64) => {
         const z = await JSZip.loadAsync(b64, { base64: true });
         const content = await z.file('content.xml').async('string');
-        return { headings: (content.match(/<text:h /g) || []).length, hasBold: content.includes('text:style-name="Strong"') };
+        return { headings: (content.match(/<text:h /g) || []).length, tables: (content.match(/<table:table /g) || []).length, hasBold: content.includes('text:style-name="Strong"') };
     }, buf.toString('base64'));
     assert.equal(info.headings, data.chapters.length + data.chapters.reduce((n, c) => n + c.blocks.filter(b => b.t === 'h3').length, 0));
     assert.ok(info.hasBold);
+    assert.equal(info.tables, data.chapters.reduce((n, c) => n + c.blocks.filter(b => b.t === 'table').length, 0), 'liczba tabel w ODT');
     // to samo z panelu
     const [dl2] = await Promise.all([p.waitForEvent('download'), p.click('#np-manual-slot [data-act="manual-odt"]')]);
     assert.match(dl2.suggestedFilename(), /\.odt$/);
