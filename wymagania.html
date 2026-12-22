@@ -96,14 +96,17 @@
                 <h1 id="browser-title" tabindex="-1" style="outline: none; text-align: center; margin-bottom: 2rem; font-size: 1.75rem;">Przeglądarka Wymagań</h1>
                 
                 <div class="browser-controls">
-                    <div class="view-switcher" role="radiogroup" aria-label="Wybierz sposób przeglądania">
-                        <button id="btn-view-legal" class="primary" role="radio" aria-checked="true" tabindex="0">
-                            <i data-lucide="scale" aria-hidden="true"></i> Według Ustawy
-                        </button>
-                        <button id="btn-view-technical" class="outline" role="radio" aria-checked="false" tabindex="-1">
-                            <i data-lucide="book-open" aria-hidden="true"></i> Według Normy EN&nbsp;301&nbsp;549
-                        </button>
-                    </div>
+                    <fieldset class="view-switcher">
+                        <legend class="sr-only">Układ wymagań</legend>
+                        <label>
+                            <input type="radio" name="browser-view" id="btn-view-legal" checked>
+                            <span><i data-lucide="scale" aria-hidden="true"></i> Według Ustawy</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="browser-view" id="btn-view-technical">
+                            <span><i data-lucide="book-open" aria-hidden="true"></i> Według Normy EN&nbsp;301&nbsp;549</span>
+                        </label>
+                    </fieldset>
                     
                     <div class="browser-search-container">
                         <label for="browser-search">Wyszukaj wymaganie</label>

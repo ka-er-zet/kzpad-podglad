@@ -159,19 +159,16 @@
         window.addEventListener('scroll', () => schedule(setTop), { passive: true });
         backdrop.addEventListener('click', () => { if (peek) closePeek(true); else setOpen(false, true); });
         panel.addEventListener('click', onPanelClick);
-        // Przełącznik układu w panelu: strzałki przenoszą wybór jak w przełączniku na stronie
-        panel.addEventListener('keydown', (e) => {
-            const r = e.target.closest && e.target.closest('.np-browse-radio');
-            if (!r || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
-            e.preventDefault();
-            const other = r.parentElement.querySelector('.np-browse-radio:not([data-bview="' + r.getAttribute('data-bview') + '"])');
-            if (other) other.click();
-        });
         // Logo (nagłówek na telefonie, panel, listwa ikon) otwiera widok startowy bez przeładowania strony:
         // otwarty arkusz zostaje w pamięci, a wraca się do niego z panelu. Kliknięcie z Ctrl/Cmd/Shift lub środkowym
         // przyciskiem działa jak zwykły link (nowa karta z aplikacją).
         document.addEventListener('click', onLogoClick);
-        panel.addEventListener('change', (e) => { if (e.target.id === 'np-filter') { filter = e.target.value; applyFilter(true); } });
+        panel.addEventListener('change', (e) => {
+            if (e.target.id === 'np-filter') { filter = e.target.value; applyFilter(true); }
+            // Układ wymagań w panelu przełącza ten sam przełącznik na stronie
+            const view = e.target.getAttribute('data-bview');
+            if (view) document.getElementById(view === 'legal' ? 'btn-view-legal' : 'btn-view-technical')?.click();
+        });
         document.addEventListener('keydown', (e) => {
             // Skrót Alt+M: przejście do menu z dowolnego miejsca (e.code — niezależnie od układu klawiatury)
             if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyM') {
@@ -485,13 +482,6 @@
             const cat = $$('#browser-category-grid .browser-category-card')[+bc.getAttribute('data-bcat')];
             closeIfModal();
             if (cat) cat.click();   // przeglądarka sama przenosi fokus na nagłówek kategorii
-            return;
-        }
-        const bv = e.target.closest('button[data-bview]');
-        if (bv) {
-            const v = bv.getAttribute('data-bview');
-            const target = document.getElementById(v === 'legal' ? 'btn-view-legal' : 'btn-view-technical');
-            if (target && target.getAttribute('aria-checked') !== 'true') target.click();
             return;
         }
         if (e.target.closest('button[data-bsearch]')) { closeIfModal(); focusBrowseSearch(); return; }
@@ -1142,11 +1132,10 @@
             items = cats.map((c, i) => `<li><a class="np-req-link np-browse-link np-browse-cat" href="#" data-bcat="${i}"><i data-lucide="${esc(c.dataset.icon || 'scale')}" class="np-browse-icon" aria-hidden="true"></i><span class="np-req-art">${esc((($('.browser-category-name', c) || {}).textContent || '').trim())}</span><i data-lucide="chevron-right" class="np-browse-chevron" aria-hidden="true"></i></a></li>`).join('');
         }
         // Układ wymagań (wg ustawy / wg normy): to samo, co przełącznik na stronie; stan czytamy z niego
-        const legal = !($('#btn-view-technical') && $('#btn-view-technical').getAttribute('aria-checked') === 'true');
-        const sw = `<div class="np-browse-switch" role="radiogroup" aria-label="Układ wymagań">${[['legal', 'Według ustawy'], ['technical', 'Według normy']].map(([v, t]) => {
-            const on = (v === 'legal') === legal;
-            return `<button type="button" role="radio" class="np-browse-radio" data-bview="${v}" aria-checked="${on}" tabindex="${on ? 0 : -1}">${t}</button>`;
-        }).join('')}</div>`;
+        const legal = !$('#btn-view-technical')?.checked;
+        const sw = `<fieldset class="np-browse-switch"><legend class="sr-only">Układ wymagań</legend>${[['legal', 'Według ustawy'], ['technical', 'Według normy']].map(([v, t]) =>
+            `<label class="np-browse-radio"><input type="radio" name="np-view" data-bview="${v}"${(v === 'legal') === legal ? ' checked' : ''}><span>${t}</span></label>`
+        ).join('')}</fieldset>`;
         // Przebudowa spisu nie może zabierać fokusu z przełącznika układu (wybór strzałkami, kilka przebudów z rzędu)
         const ae = document.activeElement, keep = ae && slot.contains(ae) && ae.getAttribute ? ae.getAttribute('data-bview') : null;
         // Spis bez zwijania: to cała zawartość panelu w tej karcie, więc nagłówek jest zwykłym nagłówkiem, nie przyciskiem

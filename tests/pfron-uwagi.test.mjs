@@ -47,6 +47,14 @@ test('nazwy: słownik i przełącznik układu mają jednolite, pełne etykiety',
     await b.waitForSelector('.np-browse-radio');
     const labels = await b.locator('.np-browse-radio').allInnerTexts();
     assert.deepEqual(labels.map((t) => t.trim()), ['Według ustawy', 'Według normy']);
+    // oba przełączniki (strona i panel) to natywne przyciski radiowe w fieldset
+    assert.equal(await b.locator('fieldset.view-switcher input[type="radio"]').count(), 2);
+    assert.equal(await b.locator('fieldset.np-browse-switch input[type="radio"]').count(), 2);
+    assert.equal(await b.locator('[role="radio"], [role="radiogroup"]').count(), 0);
+    await b.locator('#btn-view-legal').focus();
+    await b.keyboard.press('ArrowRight');
+    assert.equal(await b.locator('#btn-view-technical').isChecked(), true, 'strzałka zmienia wybór na stronie');
+    await b.waitForSelector('.np-browse-switch [data-bview="technical"]:checked');
 });
 
 test('widok wyboru przedmiotu oceny ma nagłówek h1', async () => {

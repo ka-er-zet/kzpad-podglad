@@ -532,12 +532,12 @@ test('karta przeglądarki: panel ze spisem kategorii i wymagań, bez akcji arkus
     assert.equal(await p.locator('#np-browse-slot [data-bcat]').count(), cats, 'spis kategorii = karty kategorii');
     // przełącznik układu w panelu: wg normy → kategorie C.*, strzałka wraca do ustawy
     await p.click('#np-browse-slot [data-bview="technical"]');
-    await p.waitForFunction(() => document.querySelector('#btn-view-technical').getAttribute('aria-checked') === 'true');
-    await p.waitForSelector('#np-browse-slot [data-bview="technical"][aria-checked="true"]');
+    await p.waitForFunction(() => document.querySelector('#btn-view-technical').checked);
+    await p.waitForSelector('#np-browse-slot [data-bview="technical"]:checked');
     assert.match(await p.locator('#np-browse-slot [data-bcat]').first().textContent(), /C\./, 'kategorie normy');
     assert.equal(await p.evaluate(() => document.activeElement.getAttribute('data-bview')), 'technical', 'fokus zostaje na przełączniku');
     await p.keyboard.press('ArrowLeft');
-    await p.waitForSelector('#np-browse-slot [data-bview="legal"][aria-checked="true"]');
+    await p.waitForSelector('#np-browse-slot [data-bview="legal"]:checked');
     assert.equal(await p.locator('#np-browse-slot [data-bcat]').count(), cats, 'ustawa: te same kategorie');
     await p.click('#np-browse-slot [data-bcat="2"]');
     await p.waitForSelector('#browser-requirements-list:not(.hidden) .browser-card');

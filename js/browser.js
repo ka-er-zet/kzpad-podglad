@@ -57,29 +57,10 @@ const Browser = {
         const btnLegal = document.getElementById('btn-view-legal');
         const btnTechnical = document.getElementById('btn-view-technical');
         const searchInput = document.getElementById('browser-search');
-        const switcher = document.querySelector('.view-switcher');
 
-        btnLegal?.addEventListener('click', () => this.switchView('legal'));
-        btnTechnical?.addEventListener('click', () => this.switchView('technical'));
-        
-        switcher?.addEventListener('keydown', (e) => {
-            const buttons = [btnLegal, btnTechnical].filter(Boolean);
-            const currentIdx = buttons.findIndex(b => b.getAttribute('aria-checked') === 'true');
-            let nextIdx = -1;
-
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                nextIdx = (currentIdx + 1) % buttons.length;
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                nextIdx = (currentIdx - 1 + buttons.length) % buttons.length;
-            }
-
-            if (nextIdx !== -1) {
-                e.preventDefault();
-                const nextBtn = buttons[nextIdx];
-                nextBtn.focus();
-                this.switchView(nextBtn.id === 'btn-view-legal' ? 'legal' : 'technical');
-            }
-        });
+        // Natywne przyciski radiowe: strzałki i kolejność Tab obsługuje przeglądarka
+        btnLegal?.addEventListener('change', () => this.switchView('legal'));
+        btnTechnical?.addEventListener('change', () => this.switchView('technical'));
 
         searchInput?.addEventListener('input', (e) => {
             this.searchQuery = e.target.value;
@@ -146,29 +127,12 @@ const Browser = {
         this.currentCategory = null;
         this.searchInCategory = false;
         
-        const btnLegal = document.getElementById('btn-view-legal');
-        const btnTechnical = document.getElementById('btn-view-technical');
+        const radio = document.getElementById(view === 'legal' ? 'btn-view-legal' : 'btn-view-technical');
         const searchInput = document.getElementById('browser-search');
 
         if (searchInput) searchInput.value = this.searchQuery || '';
-
-        if (view === 'legal') {
-            btnLegal.classList.replace('outline', 'primary');
-            btnLegal.setAttribute('aria-checked', 'true');
-            btnLegal.setAttribute('tabindex', '0');
-            btnTechnical.classList.replace('primary', 'outline');
-            btnTechnical.setAttribute('aria-checked', 'false');
-            btnTechnical.setAttribute('tabindex', '-1');
-            setPageTitle('Wymagania według Ustawy — Przeglądarka wymagań');
-        } else {
-            btnTechnical.classList.replace('outline', 'primary');
-            btnTechnical.setAttribute('aria-checked', 'true');
-            btnTechnical.setAttribute('tabindex', '0');
-            btnLegal.classList.replace('primary', 'outline');
-            btnLegal.setAttribute('aria-checked', 'false');
-            btnLegal.setAttribute('tabindex', '-1');
-            setPageTitle('Wymagania według Normy EN 301 549 — Przeglądarka wymagań');
-        }
+        if (radio) radio.checked = true;
+        setPageTitle(view === 'legal' ? 'Wymagania według Ustawy — Przeglądarka wymagań' : 'Wymagania według Normy EN 301 549 — Przeglądarka wymagań');
 
         this.renderCategories();
         // Fraza zostaje po przełączeniu układu: szukamy ponownie, już w nowym układzie
