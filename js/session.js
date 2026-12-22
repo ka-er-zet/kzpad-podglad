@@ -611,24 +611,6 @@
     }
 
     /**
-     * "Wróć do arkusza" ma realnie przenieść do arkusza: gdy użytkownik jest w przeglądarce wymagań,
-     * zamykamy ją i pokazujemy arkusz. W pozostałych widokach nie przewijamy strony.
-     */
-    function returnToSheet() {
-        // Przeglądarka wymagań albo instrukcja — którakolwiek jest otwarta, zostaje zamknięta
-        const open = ['browser-section', 'manual-section'].map(id => document.getElementById(id)).filter(el => el && !el.classList.contains('hidden'));
-        if (!open.length) return;
-        open.forEach(el => el.classList.add('hidden'));
-        const setup = document.getElementById('setup-section');
-        if (setup) setup.classList.remove('hidden');
-        const area = resultsArea();
-        if (typeof Browser !== 'undefined' && Browser.updateTitle && area) {
-            Browser.updateTitle(`Arkusz oceny: ${area.getAttribute('data-product-name') || ''}`.trim());
-        }
-        if (!goToLastPosition() && typeof scrollToLoadedAssessment === 'function') scrollToLoadedAssessment();
-    }
-
-    /**
      * Wyjście z widoku arkusza (przeglądarka wymagań, strona główna). Arkusz nie przepada (kopia
      * robocza), więc pytamy tylko wtedy, gdy autozapis nie działa.
      */
@@ -843,16 +825,6 @@
                 applyCollapsed(collapse);
             });
         }
-
-        // Droga powrotna z przeglądarki wymagań albo z instrukcji do istniejącego arkusza.
-        ['browser-back-to-sheet', 'manual-back-to-sheet'].forEach(id => {
-            const backBtn = document.getElementById(id);
-            if (!backBtn) return;
-            backBtn.addEventListener('click', () => {
-                returnToSheet();
-                backBtn.classList.add('hidden');
-            });
-        });
 
         // Ostrzeżenie przeglądarki przy przeładowaniu/zamknięciu karty — tylko gdy autozapis nie działa
         // (w przeciwnym razie praca jest w kopii roboczej).

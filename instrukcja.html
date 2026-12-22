@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrukcja użytkownika — Ocena zgodności z Polskim Aktem Dostępności</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/pico.min.css">
+    <!-- Ikony Lucide -->
+    <script src="js/lucide.min.js"></script>
+    <!-- JSZip do generowania ODT -->
+    <script src="js/jszip.min.js"></script>
+    <!-- Wspólne funkcje pomocnicze utils -->
+    <script src="js/version.js"></script>
+    <script src="js/utils.js"></script>
+    <link rel="stylesheet" href="css/wizard.css">
+    <link rel="stylesheet" href="css/nav-panel.css">
+    <link rel="stylesheet" href="css/manual.css">
+    <style>
+        /* Stylizacja przycisku zamknięcia (x) na wzór Edytora */
+        dialog article .close {
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 2rem !important;
+            height: 2rem !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: none !important;
+            opacity: 0.5;
+            transition: opacity 0.2s, background-color 0.2s;
+            border-radius: 50% !important;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            z-index: 10;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        dialog article .close:hover,
+        dialog article .close:focus {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.05) !important;
+        }
+        [data-theme="dark"] dialog article .close:hover,
+        [data-theme="dark"] dialog article .close:focus {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        dialog article .close:focus-visible {
+            outline: 2px solid var(--primary) !important;
+            outline-offset: 1px !important;
+        }
+        /* Miejsce na iksa w nagłówku */
+        dialog article header h2 {
+            margin-right: 2.5rem;
+            margin-bottom: 0;
+        }
+        /* Kontenery wyszukiwarki */
+        .glossary-search-wrap {
+            margin-bottom: 1.5rem;
+            padding: 0 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Kontener powiadomień Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Nagłówek -->
+    <header class="app-header">
+        <a href="#main-content" class="skip-link" id="skip-link" aria-label="Pomiń nawigację do treści głównej">Pomiń nawigację</a>
+        <div class="header-content">
+            <a href="index.html" id="app-logo" class="header-icon-container" aria-label="Strona główna aplikacji OZ-PAD">
+                <img src="img/eaa.svg" class="app-logo-svg" alt="" aria-hidden="true" />
+            </a>
+            <div>
+                <strong class="header-title">OZ-PAD</strong>
+            </div>
+        </div>
+        <nav class="header-actions" aria-label="Menu aplikacji">
+            <button class="outline secondary icon-btn theme-toggle" id="btn-show-glossary" aria-label="Słownik pojęć" data-icon-label="Słownik pojęć" title="Słownik pojęć">
+                <i data-lucide="help-circle" aria-hidden="true"></i>
+            </button>
+            <button class="outline secondary icon-btn theme-toggle" onclick="window.utils && window.utils.toggleTheme()" aria-label="Zmień motyw">
+                <i id="theme-icon" data-lucide="moon" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        <!-- Instrukcja użytkownika (treść z clauses_json/instrukcja.json renderuje js/manual.js) -->
+        <section id="manual-section" aria-labelledby="manual-title">
+            <header class="manual-header">
+                <h1 id="manual-title" tabindex="-1">Instrukcja użytkownika</h1>
+                <p id="manual-subtitle" class="manual-subtitle"></p>
+                <div class="manual-toolbar">
+                    <button type="button" id="manual-odt"><i data-lucide="file-text" aria-hidden="true"></i> Pobierz instrukcję (ODT)</button>
+                    <button type="button" id="manual-print" class="outline"><i data-lucide="printer" aria-hidden="true"></i> Drukuj lub zapisz jako PDF</button>
+                </div>
+            </header>
+            <nav id="manual-toc" class="manual-toc" aria-labelledby="manual-toc-h">
+                <h2 id="manual-toc-h">Spis rozdziałów</h2>
+                <ol id="manual-toc-list"></ol>
+            </nav>
+            <div id="manual-body" class="manual-body"><p>Ładowanie instrukcji…</p></div>
+        </section>
+
+    </main>
+
+    <!-- Modal ze szczegółami klauzuli -->
+    <dialog id="clauseModal" aria-label="Szczegóły klauzuli">
+        <article>
+            <header id="clauseModalHeader">
+                <div class="clause-body-title clause-modal-visual-title" aria-hidden="true">
+                    <div id="clauseModalVisualId" class="clause-title-id"></div>
+                    <div id="clauseModalVisualText" class="clause-title-text"></div>
+                </div>
+            </header>
+            <div id="clauseBody" class="modal-body" role="region" aria-label="Zawartość klauzuli" aria-busy="true">
+                <!-- Treść wstrzykiwana przez JS -->
+            </div>
+            <footer>
+                <button id="clauseCloseButton" type="button" onclick="handleCloseModal('clauseModal')">Zamknij</button>
+            </footer>
+        </article>
+    </dialog>
+
+    <!-- Modal słownika -->
+    <dialog id="glossaryModal" aria-label="Słownik pojęć">
+        <article>
+            <header>
+                <div id="glossaryTitle" class="glossary-modal-title" aria-hidden="true">Słownik pojęć</div>
+            </header>
+            <div id="glossaryBody" class="modal-body">
+                <!-- Treść wstrzykiwana przez JS -->
+            </div>
+            <footer>
+                <button onclick="handleCloseModal('glossaryModal')">Zamknij</button>
+            </footer>
+        </article>
+    </dialog>
+
+    <!-- Stopka -->
+    <footer class="app-footer">
+        <div class="footer-logos">
+            <div class="footer-row">
+                <img src="img/EU1.svg" alt="Logotyp: Fundusze Europejskie dla Rozwoju Społecznego." class="footer-logo">
+                <img src="img/EU2.svg" alt="Flaga Polski obok napis Rzeczpospolita Polska." class="footer-logo">
+                <img src="img/EU3.svg" alt="Flaga Unii Europejskiej obok napis Dofinansowane przez Unię Europejską." class="footer-logo">
+            </div>
+            <div class="footer-row">
+                <img src="img/pfron.svg" alt="Logotyp: Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych." class="footer-logo">
+                <img src="img/uke.svg" alt="Logotyp: UKE – Urząd Komunikacji Elektronicznej." class="footer-logo">
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/manual.js" defer></script>
+    <script src="js/wizard.js" defer></script>
+    <script src="js/nav-panel.js" defer></script>
+</body>
+</html>

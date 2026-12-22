@@ -8,24 +8,22 @@ let wizardSaveBound = false;
 // Lokalny akcesor pomocniczy Wizarda. Ewaluowany przy ładowaniu.
 const W = window.utils || {};
 
-// Przeglądarka wymagań otwiera się w nowej karcie (index.html#wymagania), żeby arkusz oceny został bez zmian.
-// Adres, z którym wczytano stronę, zapamiętujemy od razu — panel nawigacji podmienia go potem według widoku.
-const BROWSER_TAB = 'ozpad-wymagania';
-const MANUAL_TAB = 'ozpad-instrukcja';
-const START_HASH = location.hash;
+// Przeglądarka wymagań i instrukcja to osobne strony, otwierane w nowej karcie, żeby arkusz oceny został bez zmian.
+const PAGE_TABS = {
+    'wymagania.html': { name: 'ozpad-wymagania', leave: ['Przejście do przeglądarki wymagań zamknie widok arkusza.', 'Przejdź do przeglądarki'] },
+    'instrukcja.html': { name: 'ozpad-instrukcja', leave: ['Przejście do instrukcji zamknie widok arkusza.', 'Przejdź do instrukcji'] }
+};
+const openedTabs = {};
 
-/** Nowa karta z przeglądarką; stała nazwa sprawia, że ponowne wywołanie używa tej samej. */
-function openBrowserTab() {
-    const tab = window.open(location.href.split('#')[0] + '#wymagania', BROWSER_TAB);
-    if (tab) tab.focus();
-    return tab;
-}
-
-/** Instrukcja użytkownika otwiera się we własnej karcie, tak samo jak przeglądarka wymagań. */
-function openManualTab() {
-    const tab = window.open(location.href.split('#')[0] + '#instrukcja', MANUAL_TAB);
-    if (tab) tab.focus();
-    return tab;
+/** Otwiera stronę w jej karcie (ponownie: tylko ją przywołuje, bez przeładowania). Zablokowana nowa karta: przejście w tej samej. */
+async function openPage(file) {
+    const { name, leave } = PAGE_TABS[file];
+    if (openedTabs[file] && !openedTabs[file].closed) { openedTabs[file].focus(); return; }
+    // przed jakimkolwiek await — inaczej przeglądarka uzna nową kartę za niechcianą i ją zablokuje
+    const tab = window.open(file, name);
+    if (tab) { openedTabs[file] = tab; tab.focus(); return; }
+    if (window.Session && !(await Session.confirmLeave(leave[0], leave[1], 'Zostań w arkuszu'))) return;
+    location.assign(file);
 }
 
 /**
@@ -252,9 +250,11 @@ async function init() {
             });
         }
 
-        populateRadioList();
-        // Przycisk zawsze aktywny — walidacja odbywa się przy submicie
-        document.getElementById('generateBtn').disabled = false;
+        if (document.getElementById('setup-section')) {
+            populateRadioList();
+            // Przycisk zawsze aktywny — walidacja odbywa się przy submicie
+            document.getElementById('generateBtn').disabled = false;
+        }
         
         // Fokus na H1 przy starcie — wyłączone: powodowało pomijanie nagłówka
         // document.querySelector('h1').focus();
@@ -268,12 +268,11 @@ async function init() {
         setupWizardSave();
         setupSummaryButton();
         setupHero();
-        initBrowser();
         setupHeaderScrollHandler();
+        if (document.getElementById('browser-section')) Browser.init();
+        if (document.getElementById('manual-section') && window.Manual) Manual.init().then(() => window.lucide && lucide.createIcons(), () => { /* komunikat o błędzie jest już na stronie */ });
         // Kopia robocza: obsługa niezapisanych zmian i przywracania (pyta użytkownika)
         if (window.Session) Session.init();
-        if (START_HASH === '#wymagania' && window.showRequirementsBrowser) window.showRequirementsBrowser({ initial: true });
-        if (START_HASH === '#instrukcja' && window.showManual) window.showManual({ initial: true });
     } catch (err) {
         console.error("Błąd podczas inicjalizacji:", err);
     }
@@ -285,11 +284,8 @@ async function init() {
 function setupHero() {
     const heroNew = document.getElementById('hero-new-audit');
     const heroLoad = document.getElementById('hero-load-audit');
-    const heroBrowse = document.getElementById('hero-browse-requirements');
     const heroSection = document.getElementById('hero-section');
     const setupSection = document.getElementById('setup-section');
-    const browserSection = document.getElementById('browser-section');
-    const manualSection = document.getElementById('manual-section');
     const fileInput = document.getElementById('wizard-file-input');
 
     if (heroNew) {
@@ -297,10 +293,6 @@ function setupHero() {
             e.preventDefault();
             // Bieżąca ocena zostaje jako kopia robocza (session.js); pytamy tylko, gdy autozapis nie działa
             if (window.Session && !(await Session.startNew())) return;
-            // Ukryj inne sekcje jeśli otwarte
-            if (browserSection) browserSection.classList.add('hidden');
-            if (manualSection) manualSection.classList.add('hidden');
-            
             // Pokaż sekcję pod hero
             setupSection.classList.remove('hidden');
             
@@ -371,90 +363,8 @@ function setupHero() {
         });
     }
 
-    if (heroBrowse) {
-        // Widok przeglądarki na miejscu: w jej własnej karcie, przy adresie #wymagania, w historii
-        // i wtedy, gdy przeglądarka internetowa zablokuje nową kartę.
-        // initial = wejście z adresu (nowa karta): fokus zostaje na początku strony, więc Tab idzie: skiplink, panel, treść
-        const showBrowserHere = async ({ initial } = {}) => {
-            if (window.Session && !(await Session.confirmLeave('Przejście do przeglądarki wymagań zamknie widok arkusza.', 'Przejdź do przeglądarki', 'Zostań w arkuszu'))) return;
-            // Ukryj sekcję setup jeśli otwarta
-            if (setupSection) setupSection.classList.add('hidden');
-            
-            if (manualSection) manualSection.classList.add('hidden');
-            
-            // Pokaż przeglądarkę
-            browserSection.classList.remove('hidden');
-
-            // Jeśli istnieje arkusz oceny, daj drogę powrotną do niego (bez gubienia pracy)
-            const backBtn = document.getElementById('browser-back-to-sheet');
-            if (backBtn) backBtn.classList.toggle('hidden', !(window.Session && Session.hasSheet()));
-            
-            // Inicjalizacja widoku jeśli pusta
-            if (typeof Browser !== 'undefined' && !Browser.initialized) {
-                Browser.init();
-            }
-            
-            // Domyślny tytuł przeglądarki po wejściu z Hero
-            if (typeof Browser !== 'undefined' && Browser.updateTitle) {
-                const browserViewTitle = Browser.view === 'legal' ? 
-                    'Wymagania według Ustawy — Przeglądarka wymagań' : 
-                    'Wymagania według Normy EN 301 549 — Przeglądarka wymagań';
-                Browser.updateTitle(browserViewTitle);
-            }
-
-            // Przewiń
-            setTimeout(() => {
-                const header = document.querySelector('.app-header');
-                const headerOffset = header ? header.getBoundingClientRect().height : 0;
-                const top = browserSection.getBoundingClientRect().top + window.pageYOffset - headerOffset - 20;
-                window.scrollTo({ top, behavior: 'smooth' });
-
-                // Przenieś fokus na tytuł przeglądarki
-                const browserTitle = document.getElementById('browser-title');
-                if (browserTitle && !initial) browserTitle.focus({ preventScroll: true });
-            }, 100);
-        };
-        heroBrowse.addEventListener('click', (e) => {
-            e.preventDefault();
-            // przed jakimkolwiek await — inaczej przeglądarka uzna nową kartę za niechcianą i ją zablokuje
-            if (window.name === BROWSER_TAB || !openBrowserTab()) showBrowserHere();
-        });
-        window.showRequirementsBrowser = showBrowserHere;
-    }
-
-    const heroManual = document.getElementById('hero-open-manual');
-    if (heroManual && manualSection) {
-        // Widok instrukcji na miejscu: w jej własnej karcie, przy adresie #instrukcja, w historii i wtedy, gdy nową kartę zablokowano
-        const showManualHere = async ({ initial } = {}) => {
-            if (window.Session && !(await Session.confirmLeave('Przejście do instrukcji zamknie widok arkusza.', 'Przejdź do instrukcji', 'Zostań w arkuszu'))) return;
-            if (setupSection) setupSection.classList.add('hidden');
-            if (browserSection) browserSection.classList.add('hidden');
-            manualSection.classList.remove('hidden');
-
-            // Jeśli istnieje arkusz oceny, daj drogę powrotną do niego (bez gubienia pracy)
-            const backBtn = document.getElementById('manual-back-to-sheet');
-            if (backBtn) backBtn.classList.toggle('hidden', !(window.Session && Session.hasSheet()));
-
-            if (typeof Browser !== 'undefined' && Browser.updateTitle) Browser.updateTitle('Instrukcja użytkownika');
-            try { if (window.Manual) await Manual.init(); } catch (e) { /* komunikat o błędzie jest już w widoku */ }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-
-            setTimeout(() => {
-                const header = document.querySelector('.app-header');
-                const headerOffset = header ? header.getBoundingClientRect().height : 0;
-                const top = manualSection.getBoundingClientRect().top + window.pageYOffset - headerOffset - 20;
-                window.scrollTo({ top, behavior: 'smooth' });
-                const title = document.getElementById('manual-title');
-                if (title && !initial) title.focus({ preventScroll: true });
-            }, 100);
-        };
-        heroManual.addEventListener('click', (e) => {
-            e.preventDefault();
-            // przed jakimkolwiek await — inaczej przeglądarka uzna nową kartę za niechcianą i ją zablokuje
-            if (window.name === MANUAL_TAB || !openManualTab()) showManualHere();
-        });
-        window.showManual = showManualHere;
-    }
+    document.getElementById('hero-browse-requirements')?.addEventListener('click', (e) => { e.preventDefault(); openPage('wymagania.html'); });
+    document.getElementById('hero-open-manual')?.addEventListener('click', (e) => { e.preventDefault(); openPage('instrukcja.html'); });
 }
 
 /**
@@ -1085,13 +995,6 @@ const Browser = {
         if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 };
-
-/**
- * Pusta funkcja inicjalizująca - faktyczna inicjalizacja następuje w init() -> initBrowser()
- */
-function initBrowser() {
-    // Rejestracja globalna jeśli potrzebna
-}
 
 /**
  * Logika generowania podsumowania opisowego
@@ -2937,13 +2840,8 @@ function downloadWizardAssessment() {
 let restoringAssessment = false;
 
 function restoreAssessment(data) {
-    // Pokaż sekcję setup, ukryj browser
     const setupSection = document.getElementById('setup-section');
-    const browserSection = document.getElementById('browser-section');
     if (setupSection) setupSection.classList.remove('hidden');
-    if (browserSection) browserSection.classList.add('hidden');
-    const manualSectionR = document.getElementById('manual-section');
-    if (manualSectionR) manualSectionR.classList.add('hidden');
 
     // Sprawdzamy czy to format EARL (generowany przez Konfigurator)
     const graph = data['@graph'] || [];
@@ -3207,6 +3105,7 @@ function setupWizardSave() {
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 's') {
             e.preventDefault();
+            if (!document.getElementById('resultsArea')) return;   // na przeglądarce i instrukcji nie ma czego zapisywać
             if (isDownloadingWizard) return;
             isDownloadingWizard = true;
             downloadWizardAssessment();
@@ -3518,7 +3417,8 @@ function populateRadioList() {
     }
 }
 
-document.getElementById('auditForm').onsubmit = (e) => {
+const auditForm = document.getElementById('auditForm');
+if (auditForm) auditForm.onsubmit = (e) => {
     e.preventDefault();
     const selectedRadio = document.querySelector('input[name="product_choice"]:checked');
     const errorEl = document.getElementById('product-selection-error');

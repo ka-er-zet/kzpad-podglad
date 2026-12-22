@@ -1,10 +1,10 @@
-// Instrukcja użytkownika: widok #instrukcja w index.html (własna karta jak przeglądarka wymagań), spis w panelu, plik ODT.
+// Instrukcja użytkownika: osobna strona instrukcja.html (własna karta jak przeglądarka wymagań), spis w panelu, plik ODT.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, startServer, baseUrl, goTo } from './helpers.mjs';
+import { ROOT, startServer, baseUrl } from './helpers.mjs';
 
 let server, browser, url;
 before(async () => { server = await startServer(); browser = await chromium.launch(); url = baseUrl(server); });
@@ -26,11 +26,17 @@ test('dane instrukcji: każdy rozdział ma unikalny identyfikator, tytuł i niep
     }
 });
 
-test('osobna strona instrukcji nie istnieje: instrukcja jest widokiem aplikacji', () => {
-    for (const f of ['instrukcja.html', 'js/instrukcja.js', 'css/instrukcja.css']) assert.ok(!fs.existsSync(path.join(ROOT, f)), `${f} nie powinien istnieć`);
+test('strony: nagłówek, okna dialogowe i stopka są takie same jak w index.html', () => {
+    const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+    const top = (h) => h.slice(h.indexOf('<body>'), h.indexOf('<main')).replace(/\n *<input type="file"[^\n]*/, '');
+    const bottom = (h) => h.slice(h.indexOf('<!-- Modal ze szczegółami'), h.indexOf('<!-- Stopka -->') + h.slice(h.indexOf('<!-- Stopka -->')).indexOf('</footer>'));
+    for (const f of ['instrukcja.html', 'wymagania.html']) {
+        assert.equal(top(read(f)), top(read('index.html')), `${f}: nagłówek`);
+        assert.equal(bottom(read(f)), bottom(read('index.html')), `${f}: okna i stopka`);
+    }
 });
 
-test('karta instrukcji: widok #instrukcja, spis rozdziałów w panelu, bez akcji arkusza, bez błędów', async () => {
+test('karta instrukcji: instrukcja.html, spis rozdziałów w panelu, bez akcji arkusza, bez błędów', async () => {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     const errors = [];
@@ -38,13 +44,12 @@ test('karta instrukcji: widok #instrukcja, spis rozdziałów w panelu, bez akcji
     // rejestracja Service Workera jest w testach zablokowana (serviceWorkers: 'block'), więc jej komunikat pomijamy
     p.on('console', (m) => { if (m.type() === 'error' && !/Service Worker/.test(m.text())) errors.push(m.text()); });
     await p.addInitScript(() => { window.name = 'ozpad-instrukcja'; });
-    await p.goto(url + '#instrukcja');
+    await p.goto(new URL('instrukcja.html', url).href);
     await p.waitForSelector('.manual-chapter');
     await p.waitForSelector('#np-manual-slot .np-browse-link');
     await p.waitForSelector('#np-manual-slot [data-mtarget]');   // wejście z adresu nie przenosi fokusu do treści
     const vis = (sel) => p.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.offsetParent !== null), sel);
     assert.equal(await p.evaluate(() => document.body.dataset.npView), 'manual');
-    assert.equal(await p.evaluate(() => location.hash), '#instrukcja');
     assert.equal(await vis('#hero-section'), false, 'widok startowy ukryty');
     assert.equal(await vis('#browser-section'), false);
     assert.equal(await vis('#np-panel [data-act="new"]'), false, 'Nowy arkusz ukryty');
@@ -80,7 +85,7 @@ test('zwykła karta: kafelek i pozycja panelu otwierają instrukcję w nowej kar
     assert.equal(await p.locator('#np-manual-slot .np-browse-link').count(), 0, 'spis instrukcji tylko w jej karcie');
     const [t1] = await Promise.all([ctx.waitForEvent('page'), p.click('#hero-open-manual')]);
     await t1.waitForSelector('.manual-chapter');
-    assert.match(t1.url(), /#instrukcja$/);
+    assert.match(t1.url(), /instrukcja\.html$/);
     assert.equal(await t1.evaluate(() => window.name), 'ozpad-instrukcja');
     assert.equal(await p.evaluate(() => document.body.dataset.npView), 'start', 'wyjściowa karta bez zmian');
     // pozycja panelu używa tej samej nazwy karty, więc zamiast drugiej karty wraca ta sama (jak przeglądarka wymagań)
@@ -91,44 +96,29 @@ test('zwykła karta: kafelek i pozycja panelu otwierają instrukcję w nowej kar
     await ctx.close();
 });
 
-test('widok w tej samej karcie (np. zablokowana nowa karta): wejście z historią, spis na stronie, powrót do arkusza', async () => {
+test('zablokowana nowa karta: instrukcja otwiera się w tej samej, Wstecz wraca do aplikacji', async () => {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1400, height: 900 } });
     const p = await ctx.newPage();
     await p.goto(url);
     await p.waitForSelector('#np-panel', { state: 'attached' });
-    await p.evaluate(() => { window.open = () => null; });   // jak przy zablokowanych oknach
+    await p.evaluate(() => { window.open = () => null; });
     await p.click('#hero-open-manual');
-    await p.waitForSelector('#manual-section:not(.hidden) .manual-chapter');
-    assert.equal(await p.evaluate(() => document.body.dataset.npView), 'manual');
-    assert.equal(await p.evaluate(() => location.hash), '#instrukcja');
-    assert.equal(await p.evaluate(() => { const e = document.getElementById('manual-toc'); return e.offsetParent !== null; }), true, 'spis na stronie widoczny, gdy panel go nie pokazuje');
-    assert.equal(await p.locator('#manual-toc-list a').count(), data.chapters.length);
+    await p.waitForURL(/instrukcja\.html$/);
+    await p.waitForSelector('.manual-chapter');
     await p.goBack();
-    await p.waitForFunction(() => document.body.dataset.npView === 'start');
-    await p.goForward();
-    await p.waitForFunction(() => document.body.dataset.npView === 'manual');
+    await p.waitForSelector('#hero-new-audit');
+    assert.match(p.url(), /index\.html/);
     await ctx.close();
 });
 
-test('z instrukcji da się wrócić do otwartego arkusza oceny', async () => {
-    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1400, height: 900 } });
+test('dawne adresy #instrukcja i #wymagania prowadzą do nowych stron', async () => {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
     const p = await ctx.newPage();
-    await p.goto(url);
-    await goTo(p, 'new');
-    await p.waitForSelector('input[name="product_choice"]', { state: 'attached' });
-    await p.locator('input[name="product_choice"][value="p11"]').check({ force: true });
-    await p.fill('#wizard-product-name', 'Strona testowa');
-    await p.fill('#wizard-product-desc', 'Opis');
-    await p.fill('#wizard-auditor-name', 'Anna Tester');
-    await p.click('#generateBtn');
-    await p.waitForSelector('.requirement-row', { state: 'attached' });
-    await p.evaluate(() => { window.open = () => null; });
-    await p.evaluate(() => document.getElementById('hero-open-manual').click());
-    await p.waitForSelector('#manual-section:not(.hidden) .manual-chapter');
-    assert.equal(await p.evaluate(() => !document.getElementById('manual-back-to-sheet').classList.contains('hidden')), true, 'jest przycisk powrotu');
-    await p.click('#manual-back-to-sheet');
-    await p.waitForFunction(() => document.body.dataset.npView === 'sheet');
-    assert.equal(await p.evaluate(() => document.getElementById('manual-section').classList.contains('hidden')), true);
+    for (const [hash, file] of [['#instrukcja', 'instrukcja.html'], ['#wymagania', 'wymagania.html']]) {
+        await p.goto('about:blank');
+        await p.goto(url + hash);
+        await p.waitForURL((u) => u.pathname.endsWith(file));
+    }
     await ctx.close();
 });
 
@@ -136,7 +126,7 @@ test('plik ODT: poprawny pakiet z nagłówkami i wszystkimi rozdziałami', async
     const ctx = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: true, viewport: { width: 1400, height: 900 } });
     const p = await ctx.newPage();
     await p.addInitScript(() => { window.name = 'ozpad-instrukcja'; });
-    await p.goto(url + '#instrukcja');
+    await p.goto(new URL('instrukcja.html', url).href);
     await p.waitForSelector('#manual-odt');
     await p.waitForSelector('.manual-chapter');
     const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#manual-odt')]);

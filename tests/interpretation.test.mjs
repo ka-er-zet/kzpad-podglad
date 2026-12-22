@@ -64,7 +64,7 @@ test('przeglądarka wymagań: wszystkie sekcje kart rozwijalne i zwinięte; wg u
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
-    await p.goto(url + '#wymagania');
+    await p.goto(new URL('wymagania.html', url).href);
     await p.waitForSelector('.browser-category-card');
     const closed = () => p.evaluate(() => {
         const bs = [...document.querySelectorAll('#browser-requirements-list .browser-card .interpretation-toggle')];

@@ -55,15 +55,18 @@ export async function goTo(page, act) {
     // Przeglądarka wymagań otwiera się w nowej karcie; testy widoku na miejscu symulują jej zablokowanie
     // (samą nową kartę sprawdza osobny test w nav-panel.test.mjs).
     if (act === 'browse') await page.evaluate(() => { window.open = () => null; });
-    if (tile && await page.locator(tile).isVisible()) { await page.click(tile); return; }
+    // przeglądarka wymagań to osobna strona: po przejściu czekamy, aż się wczyta
+    const arrived = async () => { if (act === 'browse') { await page.waitForURL(/wymagania\.html/); await page.waitForSelector('.browser-category-card'); await page.waitForSelector('#np-panel .np-browse-link', { state: 'attached' }); } };
+    if (tile && await page.locator(tile).isVisible()) { await page.click(tile); await arrived(); return; }
     // listwa ikon (panel zwinięty lub średni ekran): akcja wprost z listwy
     const railBtn = page.locator(`#np-rail [data-rail="${act}"]`);
-    if (await railBtn.isVisible()) { await railBtn.click(); return; }
+    if (await railBtn.isVisible()) { await railBtn.click(); await arrived(); return; }
     const opened = await page.evaluate(() => document.body.classList.contains('np-open'));
     if (!opened) await page.click('.np-menu-btn');
     const group = page.locator('#np-panel [data-group="main"] .np-group-toggle');
     if (await group.getAttribute('aria-expanded') !== 'true') await group.click();
-    await page.click(`#np-panel [data-act="${act === 'browse' ? 'browse' : act}"]`);
+    await page.click(`#np-panel [data-act="${act}"]`);
+    await arrived();
 }
 
 /** Nowa ocena: wybór profilu, dane kreatora i wygenerowanie arkusza. */

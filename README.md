@@ -46,7 +46,7 @@ Aplikacja ma cztery widoki, z adresami w pasku przeglądarki, więc działają p
 | Start | `#start` | Kafelki: nowy arkusz, wczytanie zapisanego stanu, przeglądarka wymagań oraz (gdy istnieją kopie robocze) rozwijany kafelek „Kopie robocze” |
 | Nowy arkusz | `#nowy-arkusz` | Formularz wyboru przedmiotu oceny |
 | Arkusz oceny | `#arkusz` | Wypełnianie oceny i podsumowanie |
-| Przeglądarka wymagań | `#wymagania` | Przeglądanie i wyszukiwanie wymagań ustawy i normy |
+| Przeglądarka wymagań | `wymagania.html` | Przeglądanie i wyszukiwanie wymagań ustawy i normy |
 
 #### Panel nawigacji (menu)
 Panel zastępuje dawne przyciski w nagłówku. Otwiera się przyciskiem **Menu** lub skrótem **Alt+M** (z dowolnego miejsca w aplikacji; ponowne Alt+M zwija panel, a Esc wraca do treści).

@@ -390,10 +390,10 @@ test('gdy autozapis działa: przeglądarka wymagań, ikona aplikacji i zamknięc
     const ctx = await newContext(); const p = await ctx.newPage();
     const dialogs = []; p.on('dialog', (d) => { dialogs.push(d.type()); d.dismiss(); });
     await dirtySheet(p);
-    await goTo(p, 'browse');
-    await p.waitForSelector('#browser-section:not(.hidden)');
+    const [b] = await Promise.all([ctx.waitForEvent('page'), p.evaluate(() => { openPage('wymagania.html'); })]);
+    await b.waitForSelector('.browser-category-card');
     assert.equal(await dialogOpen(p).count(), 0);
-    await p.click('#browser-back-to-sheet');
+    await b.close();
     // Logo otwiera widok startowy bez przeładowania: arkusz zostaje w pamięci, nic nie pyta
     const logo = await visibleOf(p, APP_LOGO);
     const marker = await p.evaluate(() => (window.__noReload = Math.random()));
@@ -438,32 +438,6 @@ test('bez kopii roboczych sekcja „Kopie robocze” jest ukryta', async () => {
     await ctx.close();
 });
 
-test('w przeglądarce wymagań jest przycisk powrotu do arkusza, który zachowuje oceny', async () => {
-    const ctx = await newContext(); const p = await ctx.newPage();
-    await dirtySheet(p);
-    const before = stripTimes(await snapshot(p));
-    await goTo(p, 'browse');
-    await p.waitForSelector('#browser-section:not(.hidden)');
-    assert.equal(await p.locator('#browser-back-to-sheet').isVisible(), true);
-    // strzałka ozdobna jest ukryta przed czytnikami: nazwa przycisku to sam tekst
-    await p.getByRole('button', { name: 'Wróć do arkusza oceny', exact: true }).waitFor();
-    await p.click('#browser-back-to-sheet');
-    // widok przełącza panel w następnej klatce (obserwator zmian), więc czekamy na stan zamiast sprawdzać od razu
-    await p.locator('#resultsArea .requirement-row').first().waitFor({ state: 'visible', timeout: 2000 });
-    assert.equal(await p.locator('#browser-section').isVisible(), false);
-    assert.deepEqual(stripTimes(await snapshot(p)), before, 'oceny bez zmian');
-    await ctx.close();
-});
-
-test('bez arkusza przycisk powrotu w przeglądarce wymagań jest ukryty', async () => {
-    const ctx = await newContext(); const p = await ctx.newPage();
-    await p.goto(url);
-    await goTo(p, 'browse');
-    await p.waitForSelector('#browser-section:not(.hidden)');
-    assert.equal(await p.locator('#browser-back-to-sheet').isVisible(), false);
-    await ctx.close();
-});
-
 test('kafelek „Kopie robocze” rozwija i zwija listę w swoim wnętrzu; stan jest zapamiętany', async () => {
     const ctx = await newContext(); const p1 = await ctx.newPage();
     await dirtySheet(p1, { name: 'Zwijanie' });
@@ -502,7 +476,7 @@ test('bez kopii roboczych kafelek jest ukryty', async () => {
     await ctx.close();
 });
 
-test('powrót z przeglądarki wymagań i otwarcie kopii przenoszą do ostatnio edytowanego miejsca', async () => {
+test('otwarcie kopii przenosi do ostatnio edytowanego miejsca', async () => {
     const ctx = await newContext(); const p = await ctx.newPage();
     await dirtySheet(p, { name: 'Miejsce' });
     // komentarz do testu w zwiniętej sekcji, daleko w arkuszu
@@ -512,13 +486,6 @@ test('powrót z przeglądarki wymagań i otwarcie kopii przenoszą do ostatnio e
     await target.fill('tu skończyłem');
     await target.evaluate((ta) => { let d = ta.closest('details'); while (d) { d.open = false; d = d.parentElement.closest('details'); } });
     await p.evaluate(() => window.scrollTo(0, 0));
-
-    await goTo(p, 'browse');
-    await p.waitForSelector('#browser-section:not(.hidden)');
-    await p.click('#browser-back-to-sheet');
-    await p.waitForFunction((n) => document.activeElement && document.activeElement.name === n, name);
-    assert.equal(await target.isVisible(), true, 'zwinięte sekcje rozwinięte, pole widoczne');
-    assert.equal(await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), true, 'pole w widocznym obszarze');
 
     await p.evaluate(() => Session.flush());
     await p.goto('about:blank');

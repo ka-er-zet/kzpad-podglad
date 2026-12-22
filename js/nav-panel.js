@@ -4,7 +4,7 @@
      (jedno zachowanie); zwinięcie zapamiętywane w przeglądarce.
    - Węższy lub niski ekran: panel wysuwany nad treścią (okno modalne: fokus w panelu, Esc zamyka, reszta strony nieaktywna).
    - Zawartość: Opcje główne, Kopie robocze (gdy są), Arkusz oceny (postęp, akcje, podsumowanie, nawigacja po arkuszu).
-   - Widoki panelu głównego (start / nowy arkusz / arkusz / przeglądarka) mają adresy (#start, #nowy-arkusz, #arkusz, #wymagania),
+   - Widoki panelu głównego (start / nowy arkusz / arkusz ) mają adresy (#start, #nowy-arkusz, #arkusz),
      więc działają Wstecz / Dalej w przeglądarce.
    Panel nie zmienia logiki oceny: korzysta z funkcji i elementów wizard.js oraz session.js. */
 (function () {
@@ -39,8 +39,6 @@
     // Od 768 px (i > 500 px wysokości) zamiast nagłówka z przyciskiem „Menu” jest listwa ikon; panel przypięty tylko na szerokim
     const RAIL = window.matchMedia('(min-width: 768px) and (min-height: 501px)');
     const LOGO_SEL = '#app-logo, .np-brand-link, .np-rail-logo';
-    const BROWSER_TAB = 'ozpad-wymagania';   // nazwa karty przeglądarki wymagań (jak w wizard.js)
-    const MANUAL_TAB = 'ozpad-instrukcja';   // nazwa karty instrukcji użytkownika (jak w wizard.js)
     const LS_PANEL = 'oz-pad:panel-collapsed';
     const LS_GROUPS = 'oz-pad:panel-groups';
 
@@ -55,6 +53,8 @@
     const browseMode = () => document.body.classList.contains('np-browse-mode');
     // Karta instrukcji: ten sam tryb karty (np-browse-mode), ale spis w panelu to rozdziały instrukcji, a nie kategorie wymagań
     const manualMode = () => document.body.classList.contains('np-manual-mode');
+    // Karta otwarta z aplikacji (nazwy jak w wizard.js); wejście z adresu w zwykłej karcie nią nie jest
+    const ownTab = () => browseMode() && window.name === (manualMode() ? 'ozpad-instrukcja' : 'ozpad-wymagania');
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -87,9 +87,9 @@
             </div>`;
     }
 
-    // W karcie przeglądarki wymagań przycisk niczego nowego nie otwiera, więc nie obiecuje nowej karty
-    const browseLabel = () => (window.name === 'ozpad-wymagania' ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowa karta)');
-    const manualLabel = () => (window.name === 'ozpad-instrukcja' ? 'Instrukcja użytkownika' : 'Instrukcja użytkownika (nowa karta)');
+    // Na własnej stronie przycisk niczego nowego nie otwiera, więc nie obiecuje nowej karty
+    const browseLabel = () => (document.getElementById('browser-section') ? 'Przeglądarka wymagań' : 'Przeglądarka wymagań (nowa karta)');
+    const manualLabel = () => (document.getElementById('manual-section') ? 'Instrukcja użytkownika' : 'Instrukcja użytkownika (nowa karta)');
 
     function item(act, icon, label, extra = '') {
         return `<li><button type="button" class="np-item" data-act="${act}"${extra}><i data-lucide="${icon}" aria-hidden="true"></i><span>${label}</span></button></li>`;
@@ -509,11 +509,10 @@
             e.preventDefault();
             const id = link.getAttribute('data-target');
             closeIfModal();
-            const fromBrowser = !hiddenEl('browser-section') || !hiddenEl('manual-section');
             goSheet(false);
             // Po powrocie z przeglądarki aplikacja sama przenosi do ostatnio edytowanego pola — skok z panelu musi być po nim
             const jump = () => { if (typeof scrollToRequirement === 'function') scrollToRequirement(id); };
-            if (fromBrowser) setTimeout(jump, 450); else requestAnimationFrame(jump);
+            requestAnimationFrame(jump);
             return;
         }
         const draftBtn = e.target.closest('[data-draft-index]');
@@ -539,8 +538,9 @@
         if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         closeIfModal();
-        // Karta przeglądarki to osobny moduł: logo otwiera aplikację w nowej karcie, a ta karta zostaje, jak była
-        if (browseMode()) { window.open(a.getAttribute('href') || 'index.html', '_blank', 'noopener'); return; }
+        // Przeglądarka i instrukcja to osobne strony: z ich własnej karty logo otwiera aplikację w nowej, a ta zostaje, jak była
+        if (ownTab()) { window.open(a.getAttribute('href') || 'index.html', '_blank', 'noopener'); return; }
+        if (browseMode()) { location.assign(a.getAttribute('href') || 'index.html'); return; }
         showView('start', true);
     }
 
@@ -550,13 +550,13 @@
         forcedView = null;
         switch (act) {
             case 'glossary': click('btn-show-glossary'); break;
-            case 'manual': click('hero-open-manual'); break;
+            case 'manual': if (!document.getElementById('manual-section')) openPage('instrukcja.html'); break;
             case 'manual-odt': if (window.Manual) Manual.downloadOdt(); break;
             case 'manual-print': window.print(); break;
             case 'theme': if (window.utils && window.utils.toggleTheme) window.utils.toggleTheme(); break;
             case 'new': click('hero-new-audit'); break;
             case 'load': click('wizard-file-input'); break;
-            case 'browse': click('hero-browse-requirements'); break;
+            case 'browse': if (!document.getElementById('browser-section')) openPage('wymagania.html'); break;
             case 'json': if (typeof downloadWizardAssessment === 'function') downloadWizardAssessment(); break;
             case 'xlsx-blank': if (typeof downloadWizardSpreadsheet === 'function') downloadWizardSpreadsheet(false, { blank: true }); break;
             case 'xlsx': if (typeof downloadWizardSpreadsheet === 'function') downloadWizardSpreadsheet(true); break;
@@ -628,7 +628,7 @@
         return 'start';
     }
     // Adresy widoków (historia przeglądarki: Wstecz / Dalej, odświeżenie, link do widoku)
-    const VIEW_HASH = { start: 'start', new: 'nowy-arkusz', sheet: 'arkusz', browser: 'wymagania', manual: 'instrukcja' };
+    const VIEW_HASH = { start: 'start', new: 'nowy-arkusz', sheet: 'arkusz' };   // przeglądarka i instrukcja to osobne strony
     const HASH_VIEW = Object.fromEntries(Object.entries(VIEW_HASH).map(([k, v]) => [v, k]));
     // Widok startowy nie ma tytułu szczegółowego: karta nazywa się po prostu nazwą narzędzia
     function setTitle(v) {
@@ -649,19 +649,18 @@
         const v = computeView();
         document.body.dataset.npView = v;
         // Własna karta przeglądarki wymagań albo instrukcji: panel pokazuje ich spis zamiast akcji arkusza
-        const ownTab = (v === 'browser' && window.name === BROWSER_TAB) || (v === 'manual' && window.name === MANUAL_TAB);
-        document.body.classList.toggle('np-browse-mode', ownTab);
-        document.body.classList.toggle('np-manual-mode', v === 'manual' && window.name === MANUAL_TAB);
+        document.body.classList.toggle('np-browse-mode', v === 'browser' || v === 'manual');
+        document.body.classList.toggle('np-manual-mode', v === 'manual');
         schedule(buildBrowse);
         schedule(buildManual);
         $$(LOGO_SEL).forEach(a => {
             if (!a.hasAttribute('aria-label')) return;
             const base = a.getAttribute('aria-label').replace(/ \(nowa karta\)$/, '');
-            a.setAttribute('aria-label', browseMode() ? base + ' (nowa karta)' : base);
+            a.setAttribute('aria-label', ownTab() ? base + ' (nowa karta)' : base);
         });
         const changed = v !== lastView;
         if (changed && lastView !== null && (v === 'new' || v === 'browser')) window.scrollTo(0, 0);
-        if (changed) {
+        if (changed && VIEW_HASH[v]) {
             // Wpis w historii tylko dla zmian, które nie są skutkiem Wstecz/Dalej
             const h = '#' + VIEW_HASH[v];
             if (location.hash !== h) {
@@ -702,8 +701,6 @@
     /** Powrót do arkusza z dowolnego widoku (z przeglądarki — jej własnym przyciskiem, żeby zadziałała logika aplikacji). */
     function goSheet(focus) {
         if (!sheetVisible()) return false;
-        if (!hiddenEl('browser-section')) { const back = document.getElementById('browser-back-to-sheet'); if (back) back.click(); }
-        if (!hiddenEl('manual-section')) { const back = document.getElementById('manual-back-to-sheet'); if (back) back.click(); }
         forcedView = null;
         updateView();
         if (computeView() !== 'sheet') { forcedView = 'sheet'; updateView(); }
@@ -720,8 +717,6 @@
             if (v === 'start') showView('start', true);
             else if (v === 'sheet') { if (!goSheet(true)) showView('start', true); }
             else if (v === 'new') { forcedView = null; const ss = document.getElementById('setup-section'); if (ss && !ss.classList.contains('hidden')) { forcedView = 'new'; updateView(); window.scrollTo(0, 0); focusHeading('new'); } else document.getElementById('hero-new-audit').click(); }
-            else if (v === 'browser') { if (window.showRequirementsBrowser) window.showRequirementsBrowser(); }
-            else if (v === 'manual') { if (window.showManual) window.showManual(); }
         } finally {
             setTimeout(() => { fromHistory = false; }, 300);
         }

@@ -3,6 +3,8 @@ const CACHE_NAME = `OZ-PAD-v${self.APP_VERSION}`;
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
+    './instrukcja.html',
+    './wymagania.html',
     './manifest.json',
     './favicon.ico',
     './favicon.svg',
@@ -124,9 +126,7 @@ self.addEventListener('fetch', (event) => {
     if (event.request.mode === 'navigate') {
         event.respondWith(
             fetch(event.request)
-                .catch(() => {
-                    return caches.match('./index.html');
-                })
+                .catch(async () => (await caches.match(cacheKey(event.request))) || caches.match('./index.html'))
         );
         return;
     }

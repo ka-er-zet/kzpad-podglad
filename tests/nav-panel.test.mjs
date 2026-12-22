@@ -501,7 +501,7 @@ test('przeglądarka wymagań otwiera się w nowej karcie, a arkusz zostaje bez z
         p.context().waitForEvent('page'),
         p.click('#np-panel [data-act="browse"]'),
     ]);
-    await win.waitForSelector('#browser-section:not(.hidden)');
+    await win.waitForSelector('.browser-category-card');
     await win.waitForFunction(() => document.body.dataset.npView === 'browser');
     assert.equal(await view(p), 'sheet', 'w pierwszej karcie dalej arkusz');
     // drugie kliknięcie używa tej samej karty
@@ -517,10 +517,10 @@ test('karta przeglądarki: panel ze spisem kategorii i wymagań, bez akcji arkus
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.addInitScript(() => { window.name = 'ozpad-wymagania'; });
-    await p.goto(url + '#wymagania');
+    await p.goto(new URL('wymagania.html', url).href);
     await p.waitForSelector('.browser-category-card');
     await p.waitForSelector('#np-browse-slot .np-browse-link');
-    await p.waitForTimeout(300);   // opóźnione przewinięcie przy wejściu z adresu (fokus zostaje na początku strony)
+    await p.waitForTimeout(300);   // panel i spis dorysowują się po wczytaniu danych
     const vis = (sel) => p.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.offsetParent !== null), sel);
     assert.equal(await vis('#np-panel [data-act="new"]'), false, 'Nowy arkusz ukryty');
     assert.equal(await vis('#np-panel [data-act="load"]'), false, 'Wczytaj JSON ukryty');

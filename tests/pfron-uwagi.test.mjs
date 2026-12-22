@@ -43,7 +43,7 @@ test('nazwy: słownik i przełącznik układu mają jednolite, pełne etykiety',
     // przełącznik układu w panelu karty przeglądarki wymagań (okno o nazwie 'ozpad-wymagania')
     const b = await newPage();
     await b.addInitScript(() => { window.name = 'ozpad-wymagania'; });
-    await b.goto(url + '#wymagania');
+    await b.goto(new URL('wymagania.html', url).href);
     await b.waitForSelector('.np-browse-radio');
     const labels = await b.locator('.np-browse-radio').allInnerTexts();
     assert.deepEqual(labels.map((t) => t.trim()), ['Według ustawy', 'Według normy']);
@@ -61,7 +61,7 @@ test('widok wyboru przedmiotu oceny ma nagłówek h1', async () => {
 test('instrukcja: tabele bez przewijania nie są punktami Tab; po Enter na spisie Tab idzie dalej w treści rozdziału', async () => {
     const p = await newPage();
     await p.addInitScript(() => { window.name = 'ozpad-instrukcja'; });
-    await p.goto(url + '#instrukcja');
+    await p.goto(new URL('instrukcja.html', url).href);
     await p.waitForSelector('#manual-body .manual-chapter');
     assert.equal(await p.locator('#manual-body .manual-table-wrap[tabindex]').count(), 0, 'szeroki ekran: tabele się nie przewijają');
     // wąski ekran: tabele mają minimalną szerokość, przewijają się i muszą być osiągalne klawiaturą
@@ -77,11 +77,11 @@ test('instrukcja: tabele bez przewijania nie są punktami Tab; po Enter na spisi
     assert.equal(await p.evaluate(() => !!document.activeElement.closest('.manual-table-wrap')), false);
 });
 
-for (const [karta, hash, nazwa] of [['instrukcja', '#instrukcja', 'ozpad-instrukcja'], ['przeglądarka', '#wymagania', 'ozpad-wymagania']]) {
+for (const [karta, plik, nazwa] of [['instrukcja', 'instrukcja.html', 'ozpad-instrukcja'], ['przeglądarka', 'wymagania.html', 'ozpad-wymagania']]) {
     test(`${karta}: Tab od wejścia na stronę idzie przez skiplink, cały panel, a dopiero potem treść`, async () => {
         const p = await newPage();
         await p.addInitScript((n) => { window.name = n; }, nazwa);
-        await p.goto(url + hash);
+        await p.goto(new URL(plik, url).href);
         await p.waitForSelector('#np-panel .np-browse-link');
         await p.waitForTimeout(400);
         const seq = [];
