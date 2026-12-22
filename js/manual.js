@@ -45,12 +45,18 @@
             case 'table': {
                 const head = `<thead><tr>${b.head.map(h => `<th scope="col">${toHtml(h)}</th>`).join('')}</tr></thead>`;
                 const rows = b.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${toHtml(c)}</th>` : `<td>${toHtml(c)}</td>`).join('')}</tr>`).join('');
-                return `<div class="manual-table-wrap" role="region" aria-label="${esc(b.caption)}" tabindex="0"><table class="manual-table"><caption>${esc(b.caption)}</caption>${head}<tbody>${rows}</tbody></table></div>`;
+                return `<div class="manual-table-wrap" role="region" aria-label="${esc(b.caption)}"><table class="manual-table"><caption>${esc(b.caption)}</caption>${head}<tbody>${rows}</tbody></table></div>`;
             }
             default: return '';
         }
     }
     const chapterId = (c) => `manual-ch-${c.id}`;
+    /** Tabela dostaje punkt Tab (tabindex) tylko wtedy, gdy się przewija poziomo (WCAG 2.1.1); inaczej Tab omija ją i idzie dalej w treści. */
+    function syncTableTabStops() {
+        document.querySelectorAll('#manual-body .manual-table-wrap').forEach(w => {
+            if (w.scrollWidth > w.clientWidth + 1) w.setAttribute('tabindex', '0'); else w.removeAttribute('tabindex');
+        });
+    }
     function render(d) {
         const ver = (self.APP_VERSION || '').toString();
         const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
@@ -60,7 +66,10 @@
         set('manual-body', d.chapters.map((c, i) =>
             `<section class="manual-chapter" id="${esc(chapterId(c))}" aria-labelledby="${esc(chapterId(c))}-h" data-mtitle="${esc(c.title)}"><h2 id="${esc(chapterId(c))}-h" tabindex="-1">${i + 1}. ${esc(c.title)}</h2>${c.blocks.map(blockHtml).join('')}</section>`
         ).join(''));
+        syncTableTabStops();
+        if (!tabStopsBound) { tabStopsBound = true; window.addEventListener('resize', syncTableTabStops); }
     }
+    let tabStopsBound = false;
     /** Wczytuje i wyświetla treść (raz). Zwraca dane instrukcji. */
     function init() {
         if (docData) return Promise.resolve(docData);

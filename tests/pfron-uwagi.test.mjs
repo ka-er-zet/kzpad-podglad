@@ -57,3 +57,22 @@ test('widok wyboru przedmiotu oceny ma nagłówek h1', async () => {
     assert.equal(await p.locator('h1:visible').count(), 1);
     assert.equal(await p.locator('h1:visible').innerText(), 'Arkusz oceny zgodności z PAD');
 });
+
+test('instrukcja: tabele bez przewijania nie są punktami Tab; po Enter na spisie Tab idzie dalej w treści rozdziału', async () => {
+    const p = await newPage();
+    await p.addInitScript(() => { window.name = 'ozpad-instrukcja'; });
+    await p.goto(url + '#instrukcja');
+    await p.waitForSelector('#manual-body .manual-chapter');
+    assert.equal(await p.locator('#manual-body .manual-table-wrap[tabindex]').count(), 0, 'szeroki ekran: tabele się nie przewijają');
+    // wąski ekran: tabele mają minimalną szerokość, przewijają się i muszą być osiągalne klawiaturą
+    await p.setViewportSize({ width: 500, height: 800 });
+    await p.waitForFunction(() => document.querySelectorAll('#manual-body .manual-table-wrap[tabindex="0"]').length > 0);
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.waitForFunction(() => document.querySelectorAll('#manual-body .manual-table-wrap[tabindex]').length === 0);
+    // Enter na pkcie 6 spisu → fokus na nagłówku rozdziału; Tab nie może skoczyć do tabeli z rozdziału 7
+    await p.locator('#np-manual-slot a[data-mtarget="manual-ch-nawigacja"]').focus();
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'manual-ch-nawigacja-h');
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => !!document.activeElement.closest('.manual-table-wrap')), false);
+});
