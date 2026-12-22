@@ -61,7 +61,7 @@ Zawartość panelu:
 *   **Logo OZ-PAD** (w panelu, na listwie ikon i w nagłówku na telefonie) otwiera widok startowy bez przeładowania strony. Otwarty arkusz zostaje w pamięci, a wraca się do niego z grupy „Arkusz oceny” w panelu. Kliknięcie logo z Ctrl/Cmd lub środkowym przyciskiem myszy otwiera aplikację w nowej karcie.
 *   **Kopie robocze** (gdy istnieją; domyślnie zwinięte).
 *   **Arkusz oceny** (gdy arkusz jest otwarty): pasek **postępu** widoczny także po zwinięciu grupy, zapis pliku JSON, pusty arkusz Excel, grupa **Podsumowanie oceny** (generowanie podsumowania, Excel, ODT) oraz **Nawigacja po arkuszu**.
-*   **Stopka panelu:** słownik pojęć i pomoc, przełącznik motywu jasny/ciemny.
+*   **Stopka panelu:** słownik pojęć, przełącznik motywu jasny/ciemny.
 
 **Nawigacja po arkuszu** to spis rozdziałów i wymagań ze statusem każdej oceny (spełnione, niespełnione, nie dotyczy, brak oceny; status oznaczony ikoną i tekstem, nie tylko kolorem). Filtr „Pokaż” zawęża listę do: wszystkich, bez oceny, niespełnionych albo wymagających uzasadnienia.
 

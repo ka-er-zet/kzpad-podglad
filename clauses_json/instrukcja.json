@@ -122,7 +122,7 @@
       "blocks": [
         {
           "t": "p",
-          "x": "Strona startowa ma kafelki: **Nowy arkusz oceny**, **Wczytaj zapisany stan**, **Przeglądarka wymagań** i **Instrukcja użytkownika**. Przeglądarka wymagań i instrukcja otwierają się w nowej karcie. Jeśli masz kopie robocze, pojawiają się pod kafelkami w sekcji „Kopie robocze”."
+          "x": "Strona startowa ma kafelki: **Nowy arkusz oceny**, **Wczytaj zapisany stan**, **Przeglądarka wymagań**, **Instrukcja użytkownika** i **Słownik pojęć**. Przeglądarka wymagań i instrukcja otwierają się w nowej karcie, słownik w oknie dialogowym. Jeśli masz kopie robocze, pojawiają się pod kafelkami w sekcji „Kopie robocze”."
         },
         {
           "t": "h3",
@@ -468,7 +468,7 @@
             "**Arkusz oceny:** postęp („N/M wymagań ocenionych”), zapis pliku JSON i pusty arkusz Excel.",
             "**Wymagania:** lista wymagań arkusza z ikoną stanu przy każdym. Wybranie pozycji przenosi do wymagania.",
             "**Podsumowanie i eksport:** generowanie podsumowania oraz pobieranie plików.",
-            "Na dole: **Instrukcja użytkownika**, **Słownik pojęć i pomoc** oraz przełącznik motywu jasnego i ciemnego."
+            "Na dole: **Instrukcja użytkownika**, **Słownik pojęć** oraz przełącznik motywu jasnego i ciemnego."
           ]
         },
         {
@@ -756,11 +756,11 @@
         },
         {
           "t": "h3",
-          "x": "Słownik pojęć i pomoc"
+          "x": "Słownik pojęć"
         },
         {
           "t": "p",
-          "x": "Ikona znaku zapytania w nagłówku (i pozycja w panelu) otwiera okno ze słownikiem pojęć używanych w ustawie i w arkuszu."
+          "x": "Kafelek na stronie startowej, pozycja w panelu i ikona znaku zapytania otwierają okno ze słownikiem pojęć używanych w ustawie i w arkuszu."
         },
         {
           "t": "h3",
