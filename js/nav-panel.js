@@ -138,7 +138,7 @@
             <ul class="np-list np-foot">
                 ${item('browse', 'library-big', browseLabel())}
                 ${item('manual', 'book-open', manualLabel())}
-                ${item('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
+                ${item('glossary', 'circle-help', 'Słownik pojęć')}
                 ${item('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
         header.after(panel); // w kolejności fokusu zaraz po nagłówku, przed treścią
@@ -321,7 +321,7 @@
             <ul class="np-rail-list np-rail-foot">
                 ${railBtn('browse', 'library-big', browseLabel())}
                 ${railBtn('manual', 'book-open', manualLabel())}
-                ${railBtn('glossary', 'circle-help', 'Słownik pojęć i pomoc')}
+                ${railBtn('glossary', 'circle-help', 'Słownik pojęć')}
                 ${railBtn('theme', 'moon', 'Przełącz motyw')}
             </ul>`;
         panel.before(rail);
@@ -1148,7 +1148,7 @@
         }
         // Układ wymagań (wg ustawy / wg normy): to samo, co przełącznik na stronie; stan czytamy z niego
         const legal = !($('#btn-view-technical') && $('#btn-view-technical').getAttribute('aria-checked') === 'true');
-        const sw = `<div class="np-browse-switch" role="radiogroup" aria-label="Układ wymagań">${[['legal', 'Wg ustawy'], ['technical', 'Wg normy']].map(([v, t]) => {
+        const sw = `<div class="np-browse-switch" role="radiogroup" aria-label="Układ wymagań">${[['legal', 'Według ustawy'], ['technical', 'Według normy']].map(([v, t]) => {
             const on = (v === 'legal') === legal;
             return `<button type="button" role="radio" class="np-browse-radio" data-bview="${v}" aria-checked="${on}" tabindex="${on ? 0 : -1}">${t}</button>`;
         }).join('')}</div>`;

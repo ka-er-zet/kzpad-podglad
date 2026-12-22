@@ -3185,6 +3185,15 @@ function setupWizardSave() {
         fileInput.addEventListener('change', handleWizardFileLoad);
     }
 
+    // Kafelek na stronie startowej: druga droga do słownika (WCAG 2.4.5); fokus wraca na kafelek
+    const heroGlossary = document.getElementById('hero-open-glossary');
+    if (heroGlossary) {
+        heroGlossary.addEventListener('click', (e) => {
+            e.preventDefault();
+            showGlossary(heroGlossary);
+        });
+    }
+
      if (glossaryBtn) {
         glossaryBtn.addEventListener('click', (e) => {
             e.preventDefault();

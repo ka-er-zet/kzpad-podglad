@@ -1887,6 +1887,10 @@ fieldset[aria-invalid="true"] {
     padding: 0 !important;
 }
 
+.hero-grid > li.hero-glossary {
+    grid-column: 1 / -1;
+}
+
 .hero-grid > li::before {
     content: none !important;
     /* Usuwa kropki w niektórych resetach CSS */

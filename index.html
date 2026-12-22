@@ -87,7 +87,7 @@
             </div>
         </div>
         <nav class="header-actions" aria-label="Menu aplikacji">
-            <button class="outline secondary icon-btn theme-toggle" id="btn-show-glossary" aria-label="Słownik pojęć i pomoc" data-icon-label="Słownik pojęć i pomoc" title="Słownik pojęć i pomoc">
+            <button class="outline secondary icon-btn theme-toggle" id="btn-show-glossary" aria-label="Słownik pojęć" data-icon-label="Słownik pojęć" title="Słownik pojęć">
                 <i data-lucide="help-circle" aria-hidden="true"></i>
             </button>
             <button class="outline secondary icon-btn theme-toggle" onclick="window.utils && window.utils.toggleTheme()" aria-label="Zmień motyw">
@@ -150,6 +150,18 @@
                         <span class="hero-card-content">
                             <p class="hero-card-title">Instrukcja użytkownika</p>
                             <p>Dowiedz się, jak przeprowadzić ocenę, zapisać pracę i pobrać wynik. Otwiera się w nowej karcie.</p>
+                        </span>
+                    </a>
+                </li>
+
+                <li class="hero-glossary">
+                    <a href="#" class="hero-card" id="hero-open-glossary" aria-haspopup="dialog">
+                        <span class="hero-card-icon" aria-hidden="true">
+                            <i data-lucide="circle-help" aria-hidden="true"></i>
+                        </span>
+                        <span class="hero-card-content">
+                            <p class="hero-card-title">Słownik pojęć</p>
+                            <p>Zapoznaj się z definicjami terminów używanych w narzędziu oceny. Otwiera się w oknie dialogowym.</p>
                         </span>
                     </a>
                 </li>
@@ -239,7 +251,7 @@
 
         <!-- Konfiguracja (ukryta na starcie) -->
         <div id="setup-section" class="hidden">
-            <h2 id="setup-title" tabindex="-1" style="outline: none; text-align: center; margin: 4rem 0 2rem;">Arkusz oceny zgodności z PAD</h2>
+            <h1 id="setup-title" tabindex="-1" style="outline: none; text-align: center; margin: 4rem 0 2rem; font-size: 1.75rem;">Arkusz oceny zgodności z PAD</h1>
             
             <section class="product-select-container" aria-labelledby="product-select-title">
                 <h2 id="product-select-title" class="requirement-id">Przedmiot oceny</h2>

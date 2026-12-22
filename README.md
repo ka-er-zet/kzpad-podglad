@@ -128,7 +128,7 @@ Dostępna ze strony startowej i z panelu. Wymagania można przeglądać według 
 
 ### Słownik
 
-Słownik pojęć zastosowanych w narzędziu i opisach wymagań jest dostępny w każdej chwili z panelu („Słownik pojęć i pomoc”) lub z ikony pomocy na listwie. 
+Słownik pojęć zastosowanych w narzędziu i opisach wymagań jest dostępny w każdej chwili z panelu („Słownik pojęć”), z kafelka na stronie startowej lub z ikony pomocy na listwie. 
 
 ---
 
