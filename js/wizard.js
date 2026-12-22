@@ -272,8 +272,8 @@ async function init() {
         setupHeaderScrollHandler();
         // Kopia robocza: obsługa niezapisanych zmian i przywracania (pyta użytkownika)
         if (window.Session) Session.init();
-        if (START_HASH === '#wymagania' && window.showRequirementsBrowser) window.showRequirementsBrowser();
-        if (START_HASH === '#instrukcja' && window.showManual) window.showManual();
+        if (START_HASH === '#wymagania' && window.showRequirementsBrowser) window.showRequirementsBrowser({ initial: true });
+        if (START_HASH === '#instrukcja' && window.showManual) window.showManual({ initial: true });
     } catch (err) {
         console.error("Błąd podczas inicjalizacji:", err);
     }
@@ -374,7 +374,8 @@ function setupHero() {
     if (heroBrowse) {
         // Widok przeglądarki na miejscu: w jej własnej karcie, przy adresie #wymagania, w historii
         // i wtedy, gdy przeglądarka internetowa zablokuje nową kartę.
-        const showBrowserHere = async () => {
+        // initial = wejście z adresu (nowa karta): fokus zostaje na początku strony, więc Tab idzie: skiplink, panel, treść
+        const showBrowserHere = async ({ initial } = {}) => {
             if (window.Session && !(await Session.confirmLeave('Przejście do przeglądarki wymagań zamknie widok arkusza.', 'Przejdź do przeglądarki', 'Zostań w arkuszu'))) return;
             // Ukryj sekcję setup jeśli otwarta
             if (setupSection) setupSection.classList.add('hidden');
@@ -410,7 +411,7 @@ function setupHero() {
 
                 // Przenieś fokus na tytuł przeglądarki
                 const browserTitle = document.getElementById('browser-title');
-                if (browserTitle) browserTitle.focus({ preventScroll: true });
+                if (browserTitle && !initial) browserTitle.focus({ preventScroll: true });
             }, 100);
         };
         heroBrowse.addEventListener('click', (e) => {
@@ -424,7 +425,7 @@ function setupHero() {
     const heroManual = document.getElementById('hero-open-manual');
     if (heroManual && manualSection) {
         // Widok instrukcji na miejscu: w jej własnej karcie, przy adresie #instrukcja, w historii i wtedy, gdy nową kartę zablokowano
-        const showManualHere = async () => {
+        const showManualHere = async ({ initial } = {}) => {
             if (window.Session && !(await Session.confirmLeave('Przejście do instrukcji zamknie widok arkusza.', 'Przejdź do instrukcji', 'Zostań w arkuszu'))) return;
             if (setupSection) setupSection.classList.add('hidden');
             if (browserSection) browserSection.classList.add('hidden');
@@ -444,7 +445,7 @@ function setupHero() {
                 const top = manualSection.getBoundingClientRect().top + window.pageYOffset - headerOffset - 20;
                 window.scrollTo({ top, behavior: 'smooth' });
                 const title = document.getElementById('manual-title');
-                if (title) title.focus({ preventScroll: true });
+                if (title && !initial) title.focus({ preventScroll: true });
             }, 100);
         };
         heroManual.addEventListener('click', (e) => {

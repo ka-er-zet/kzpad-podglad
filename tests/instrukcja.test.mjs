@@ -41,7 +41,7 @@ test('karta instrukcji: widok #instrukcja, spis rozdziałów w panelu, bez akcji
     await p.goto(url + '#instrukcja');
     await p.waitForSelector('.manual-chapter');
     await p.waitForSelector('#np-manual-slot .np-browse-link');
-    await p.waitForFunction(() => document.activeElement && document.activeElement.id === 'manual-title');
+    await p.waitForSelector('#np-manual-slot [data-mtarget]');   // wejście z adresu nie przenosi fokusu do treści
     const vis = (sel) => p.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.offsetParent !== null), sel);
     assert.equal(await p.evaluate(() => document.body.dataset.npView), 'manual');
     assert.equal(await p.evaluate(() => location.hash), '#instrukcja');

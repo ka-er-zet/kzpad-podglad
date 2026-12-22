@@ -76,3 +76,25 @@ test('instrukcja: tabele bez przewijania nie są punktami Tab; po Enter na spisi
     await p.keyboard.press('Tab');
     assert.equal(await p.evaluate(() => !!document.activeElement.closest('.manual-table-wrap')), false);
 });
+
+for (const [karta, hash, nazwa] of [['instrukcja', '#instrukcja', 'ozpad-instrukcja'], ['przeglądarka', '#wymagania', 'ozpad-wymagania']]) {
+    test(`${karta}: Tab od wejścia na stronę idzie przez skiplink, cały panel, a dopiero potem treść`, async () => {
+        const p = await newPage();
+        await p.addInitScript((n) => { window.name = n; }, nazwa);
+        await p.goto(url + hash);
+        await p.waitForSelector('#np-panel .np-browse-link');
+        await p.waitForTimeout(400);
+        const seq = [];
+        for (let i = 0; i < 80; i++) {
+            await p.keyboard.press('Tab');
+            seq.push(await p.evaluate(() => {
+                const e = document.activeElement;
+                return e.id === 'skip-link' ? 'skip' : e.closest('#np-panel') ? 'panel' : e.closest('#main-content') ? 'treść' : 'inne';
+            }));
+            if (seq.at(-1) === 'treść') break;
+        }
+        assert.equal(seq[0], 'skip', seq.join(' '));
+        assert.equal(seq.at(-1), 'treść', seq.join(' '));
+        assert.ok(seq.slice(1, -1).length > 5 && seq.slice(1, -1).every((z) => z === 'panel'), seq.join(' '));
+    });
+}

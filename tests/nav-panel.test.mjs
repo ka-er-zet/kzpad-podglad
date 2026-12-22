@@ -520,7 +520,7 @@ test('karta przeglądarki: panel ze spisem kategorii i wymagań, bez akcji arkus
     await p.goto(url + '#wymagania');
     await p.waitForSelector('.browser-category-card');
     await p.waitForSelector('#np-browse-slot .np-browse-link');
-    await p.waitForFunction(() => document.activeElement && document.activeElement.id === 'browser-title');   // fokus startowy przeglądarki (ustawiany z opóźnieniem)
+    await p.waitForTimeout(300);   // opóźnione przewinięcie przy wejściu z adresu (fokus zostaje na początku strony)
     const vis = (sel) => p.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.offsetParent !== null), sel);
     assert.equal(await vis('#np-panel [data-act="new"]'), false, 'Nowy arkusz ukryty');
     assert.equal(await vis('#np-panel [data-act="load"]'), false, 'Wczytaj JSON ukryty');
