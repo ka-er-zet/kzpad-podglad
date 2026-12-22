@@ -1,5 +1,5 @@
 /**
- * Widok instrukcji użytkownika (#manual-section w index.html). Treść jest w clauses_json/instrukcja.json
+ * Instrukcja użytkownika (instrukcja.html). Treść jest w clauses_json/instrukcja.json
  * (jedno źródło dla widoku, pliku ODT i wydruku). Znaczniki w tekście: **pogrubienie**, [[klawisz]].
  * Bloki: p, h3, ol, ul, note, table ({caption, head:[...], rows:[[...]]}; pierwsza kolumna to nagłówki wierszy). Spis rozdziałów w panelu bocznym buduje nav-panel.js z nagłówków .manual-chapter.
  */
@@ -34,7 +34,7 @@
         return tokens(text).map(k => k.t === 'b' ? `<strong>${esc(k.s)}</strong>` : k.t === 'kbd' ? `<kbd>${esc(k.s)}</kbd>` : esc(k.s)).join('');
     }
 
-    // ---- widok --------------------------------------------------------------------------------------------
+    // ---- strona -------------------------------------------------------------------------------------------
     function blockHtml(b) {
         switch (b.t) {
             case 'p': return `<p>${toHtml(b.x)}</p>`;
@@ -181,6 +181,7 @@
         const odt = document.getElementById('manual-odt'), pr = document.getElementById('manual-print');
         if (odt) odt.addEventListener('click', downloadOdt);
         if (pr) pr.addEventListener('click', () => window.print());
+        init().then(() => window.lucide && lucide.createIcons(), () => { /* komunikat o błędzie jest już na stronie */ });
     });
     window.Manual = { init, downloadOdt, print: () => window.print(), isLoaded: () => !!docData, buildOdt };
 })();

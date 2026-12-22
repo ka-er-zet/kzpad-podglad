@@ -7,14 +7,17 @@
 
 ## 1. Architektura systemu
 
-OZ-PAD to aplikacja webowa typu **Single Page Application (SPA)**, w całości oparta na technologiach front-end. Nie posiada back-endu ani bazy danych po stronie serwera. Całość logiki działa w przeglądarce użytkownika.
+OZ-PAD to aplikacja webowa w całości oparta na technologiach front-end. Nie posiada back-endu ani bazy danych po stronie serwera. Całość logiki działa w przeglądarce użytkownika. Ma trzy strony: arkusz oceny (`index.html`), przeglądarkę wymagań (`wymagania.html`) i instrukcję (`instrukcja.html`); nagłówek, okna dialogowe i stopka są w nich identyczne (pilnuje tego test).
 
 ### Moduły
 
 | Plik | Rola |
 |---|---|
-| `index.html` + `js/wizard.js` | Moduł oceny — główna ścieżka pracy użytkownika (arkusz, podsumowanie, przeglądarka wymagań, eksporty XLSX i JSON) |
-| `js/nav-panel.js` + `css/nav-panel.css` | Panel nawigacji (menu boczne, listwa ikon), widoki z adresami `#start`, `#nowy-arkusz`, `#arkusz` (przeglądarka i instrukcja to osobne strony `wymagania.html`, `instrukcja.html`), skrót Alt+M |
+| `js/common.js` | Część wspólna stron: dane klauzul i słownika, okna klauzuli i słownika, powiadomienia, motyw, tytuł karty |
+| `index.html` + `js/wizard.js` | Moduł oceny — główna ścieżka pracy użytkownika (arkusz, podsumowanie, eksporty XLSX i JSON) |
+| `wymagania.html` + `js/browser.js` | Przeglądarka wymagań (wg ustawy i wg normy, wyszukiwanie) |
+| `instrukcja.html` + `js/manual.js` | Instrukcja użytkownika (treść z `clauses_json/instrukcja.json`, eksport ODT, wydruk) |
+| `js/nav-panel.js` + `css/nav-panel.css` | Panel nawigacji (menu boczne, listwa ikon), widoki arkusza z adresami `#start`, `#nowy-arkusz`, `#arkusz`, skrót Alt+M |
 | `js/session.js` | Kopie robocze ocen (autozapis w IndexedDB), ochrona przed utratą pracy, blokada tej samej oceny w dwóch kartach |
 | `js/search.js` + `js/minisearch.js` | Wyszukiwarka przeglądarki wymagań (MiniSearch + własny stemmer polski) |
 | `editor.html` + `js/editor.js` | Moduł edycji danych (administracyjny) |
@@ -32,13 +35,18 @@ OZ-PAD to aplikacja webowa typu **Single Page Application (SPA)**, w całości o
 clauses_json/*.json
        │
        ▼
+   common.js          ← klauzule, słownik, mapowanie
+       │
+       ├──► browser.js   → wymagania.html (wyszukiwanie: search.js + minisearch.js)
+       │
+       ├──► manual.js    → instrukcja.html
+       │
+       ▼
    wizard.js          ← stan audytu w DOM i w pamięci przeglądarki
        │
        ├──► session.js   → kopie robocze w IndexedDB (autozapis)
        │
        ├──► nav-panel.js → panel, postęp, filtr, widoki (korzysta z elementów wizard.js)
-       │
-       ├──► search.js    → indeks wyszukiwania wymagań (budowany z clauses.json i mapping.json)
        │
        ├──► wizard.js    → eksport XLSX (przez ExcelJS)
        │                 → eksport JSON (EARL, stan audytu)
@@ -48,7 +56,7 @@ clauses_json/*.json
        └──► index.html   → prezentacja wyników użytkownikowi
 ```
 
-Eksport XLSX i JSON jest zaimplementowany w `wizard.js`, a `exporter.js` obsługuje wyłącznie ODT. `nav-panel.js` i `session.js` nie mają własnej logiki oceny: wywołują funkcje globalne `wizard.js` (np. `downloadWizardAssessment`, `downloadWizardSpreadsheet`, `generateDescriptiveSummary`, `downloadSummaryODT`).
+Eksport XLSX i JSON jest zaimplementowany w `wizard.js`, a `exporter.js` obsługuje wyłącznie ODT. `nav-panel.js` i `session.js` nie mają własnej logiki oceny: wywołują funkcje globalne `common.js` i `wizard.js` (np. `downloadWizardAssessment`, `downloadWizardSpreadsheet`, `generateDescriptiveSummary`, `downloadSummaryODT`).
 
 Moduł edytora (`editor.js`) pracuje niezależnie od modułu oceny. Wczytuje pliki JSON bezpośrednio z dysku lub z serwera, umożliwia ich edycję i pobieranie zmodyfikowanych wersji.
 

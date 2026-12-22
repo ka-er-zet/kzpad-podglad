@@ -426,7 +426,6 @@
                 'Wróć do arkusza',
                 'cancel'
             );
-            if (!ok) returnToSheet();
             return { ok, kept: false };
         }
 
@@ -438,7 +437,7 @@
                 'Anuluj',
                 'confirm'
             );
-            if (!ok) { returnToSheet(); return { ok: false, kept: false }; }
+            if (!ok) return { ok: false, kept: false };
             lsSet(INFO_SEEN_KEY, '1');
         }
         return { ok: true, kept: true };

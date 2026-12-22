@@ -158,12 +158,15 @@ test('kopia bez nazwy, opisu i osoby (np. z wcześniejszej wersji) daje się otw
 
 test('„Nowy arkusz” przy niezapisanej ocenie: za pierwszym razem okno informacyjne, potem tylko komunikat', async () => {
     const ctx = await newContext(); const p = await ctx.newPage();
+    const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
     await dirtySheet(p, { name: 'Ocena A' });
 
     await goTo(p, 'new');
     await dialogOpen(p).waitFor();
     assert.equal(await dialogTitle(p).textContent(), 'Kopie robocze ocen');
     await p.click('#dialog-cancel'); // Anuluj
+    await p.waitForTimeout(100);
+    assert.deepEqual(errors, [], 'anulowanie bez błędów skryptu');
     assert.equal(await p.locator('#resultsArea').isVisible(), true, 'anulowanie zostawia arkusz');
     assert.equal(await p.evaluate(() => Session.hasUnsavedChanges()), true);
 

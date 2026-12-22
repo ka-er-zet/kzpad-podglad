@@ -6,7 +6,7 @@
    - Zawartość: Opcje główne, Kopie robocze (gdy są), Arkusz oceny (postęp, akcje, podsumowanie, nawigacja po arkuszu).
    - Widoki panelu głównego (start / nowy arkusz / arkusz ) mają adresy (#start, #nowy-arkusz, #arkusz),
      więc działają Wstecz / Dalej w przeglądarce.
-   Panel nie zmienia logiki oceny: korzysta z funkcji i elementów wizard.js oraz session.js. */
+   Panel nie zmienia logiki oceny: korzysta z funkcji i elementów common.js, wizard.js, browser.js oraz session.js. */
 (function () {
     'use strict';
 
@@ -53,7 +53,7 @@
     const browseMode = () => document.body.classList.contains('np-browse-mode');
     // Karta instrukcji: ten sam tryb karty (np-browse-mode), ale spis w panelu to rozdziały instrukcji, a nie kategorie wymagań
     const manualMode = () => document.body.classList.contains('np-manual-mode');
-    // Karta otwarta z aplikacji (nazwy jak w wizard.js); wejście z adresu w zwykłej karcie nią nie jest
+    // Karta otwarta z aplikacji (nazwy jak w common.js); wejście z adresu w zwykłej karcie nią nie jest
     const ownTab = () => browseMode() && window.name === (manualMode() ? 'ozpad-instrukcja' : 'ozpad-wymagania');
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -640,7 +640,7 @@
             const name = (nameInput && nameInput.value.trim()) || (area && area.getAttribute('data-product-name')) || '';
             detail = name ? `Arkusz oceny: ${name}` : 'Arkusz oceny';
         }
-        if (typeof Browser !== 'undefined' && Browser.updateTitle) Browser.updateTitle(detail);
+        setPageTitle(detail);
     }
     const VIEW_HEADING = { start: 'hero-title', new: 'setup-title', sheet: 'selectedProductName', browser: 'browser-title', manual: 'manual-title' };
     let fromHistory = false;
@@ -672,7 +672,7 @@
         }
         // Tytuł karty zależy od widoku i od otwartej oceny, więc odświeżamy go przy każdym wywołaniu
         // (np. po wczytaniu kopii roboczej nazwa produktu pojawia się już po zmianie widoku).
-        // Przeglądarka wymagań ustawia własny tytuł (kategoria, widok ustawy/normy) w Browser.
+        // Przeglądarka i instrukcja mają własne tytuły (browser.js, instrukcja.html).
         if (v !== 'browser' && v !== 'manual') setTitle(v);
         lastView = v;
         $$('[data-act]', panel).forEach(b => b.removeAttribute('aria-current'));
